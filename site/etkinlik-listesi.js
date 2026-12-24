@@ -26,6 +26,9 @@ window.ETKINLIKLER = {
   'dunyamiz': { ad: 'Dünyamız – Çalışma Kitabım', hazirlayan: 'Elif Yıldıztepe',
     eski: 'DUUTGBbkSMbqQB95R1vcjF',
     pdf: [['Dünyamız Çalışma Kitabım', 'Dunyamiz_Calisma_Kitabim.pdf']], cevrimdisi: [['Dünyamız', 'Dunyamiz_Etkilesimli.html']] },
+  'hareketini-yap': { ad: 'Hareketini Yap, İsmini Söyle (Maarifin Kalbinde Oyun)', hazirlayan: 'Elif Yıldıztepe',
+    eski: '',
+    pdf: [['Hareketini Yap, İsmini Söyle', 'Hareketini_Yap_Ismini_Soyle.pdf']], cevrimdisi: [['Hareketini Yap, İsmini Söyle', 'Hareketini_Yap_Ismini_Soyle_Etkilesimli.html']] },
   'gece-gunduz': { ad: 'Gece ve Gündüz – Dünya’nın Hareketleri', hazirlayan: 'Elif Yıldıztepe',
     eski: '5eAdyDR3wghEKPECSbQpgK',
     pdf: [['Gece ve Gündüz', 'Gece_Gunduz_ve_Dunyanin_Hareketleri.pdf']], cevrimdisi: [['Gece ve Gündüz', 'Gece_Gunduz_Etkilesimli.html']] }
