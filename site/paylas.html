@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Öğretmen paylaşım paneli · Öğrenme Pusulası</title>
+<link rel="icon" href="/pusula.svg">
+<style>
+*{box-sizing:border-box}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef6f8;color:#12334c;max-width:900px;margin:0 auto;padding:16px}
+a{color:#12334c}
+h1{font-size:27px;margin:8px 0 2px}h2{font-size:21px;margin:0 0 10px}
+.ust{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.kart{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 1px 3px #12334c22}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],textarea,select{display:block;width:100%;font:inherit;padding:11px 12px;border:2px solid #c9d6df;border-radius:11px;background:#fff;color:inherit}
+textarea{resize:vertical}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.sec{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 16px;min-height:48px;cursor:pointer;background:#12334c;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.acik,.sec.acik{background:#e3edf2;color:#12334c}
+button.yesil{background:#17803d}button.kirmizi{background:#b3261e}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.secimler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sec{position:relative;flex-direction:column;gap:2px;padding:12px 6px;text-align:center}
+.sec input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.sec b{font-size:22px}.sec small{font-weight:400;font-size:13px;opacity:.9}
+.onizle{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.oz{background:#f3f7f9;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.oz canvas,.oz img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #d6e2ea}
+.oz .ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oz .ar{display:flex;gap:4px}.oz .ar button{min-height:36px;padding:4px 8px;font-size:13px;flex:1;background:#e3edf2;color:#12334c}
+.secenek{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:12px}
+.secenek input{width:24px;height:24px;flex:none;margin-top:2px}
+#durum{min-height:1.5em;font-weight:700}
+.ok{color:#17663a}.hata{color:#b3261e}
+.bar{height:12px;background:#e3edf2;border-radius:7px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:#17803d;transition:width .15s}
+.not{font-size:14.5px;color:#46606f}
+.liste{display:flex;flex-direction:column;gap:10px}
+.oge{display:grid;grid-template-columns:70px 1fr;gap:12px;align-items:start;background:#f6f9fb;border-radius:12px;padding:10px}
+.oge .k{width:70px;height:90px;border-radius:8px;background:#d93a2b;color:#fff;display:grid;place-items:center;font-weight:800;overflow:hidden}
+.oge .k img{width:100%;height:100%;object-fit:cover}
+.oge b{display:block}.oge .m{font-size:14px;color:#46606f}
+.oge .d{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.oge .d button,.oge .d a{min-height:40px;padding:6px 12px;font-size:14px}
+.rozet{display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+.bekliyor{background:#fff1c7;color:#7a5200}.yayinda{background:#d8f3e1;color:#17663a}
+.sekmeler{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.sekmeler button[aria-pressed=true]{background:#12334c;color:#fff}.sekmeler button{background:#e3edf2;color:#12334c}
+@media(max-width:620px){.secimler{grid-template-columns:1fr 1fr}.iki{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ust"><p><a href="/">← Ana sayfa</a></p><p id="kim" class="not"></p></div>
+<h1>Öğretmen paylaşım paneli</h1>
+<p class="not">Yetkili öğretmenler PDF, çalışma kâğıdı ve etkinlik fotoğrafı paylaşır. Paylaşımlar <b>ana yönetici onayladıktan sonra</b> sitede görünür.</p>
+<p id="durum" role="status" aria-live="polite">Bağlantı kontrol ediliyor…</p>
+<div id="giris" hidden><button id="girisDugme" type="button">Google ile giriş yap</button></div>
+
+<form id="form" hidden>
+  <div class="kart">
+    <h2>1. Paylaşım bilgisi</h2>
+    <label for="baslik">Başlık</label><input type="text" id="baslik" maxlength="200" required placeholder="Ör. Kış mevsimi boyama sayfası">
+    <label for="aciklama">Açıklama (isteğe bağlı)</label><textarea id="aciklama" rows="3" maxlength="2000" placeholder="Hangi beceri için, nasıl kullanılır?"></textarea>
+    <div class="iki">
+      <div><label for="sinif">Sınıf düzeyi</label><select id="sinif"><option>Tümü</option><option>Okul öncesi</option><option>1. sınıf</option><option>2. sınıf</option><option>3. sınıf</option><option>4. sınıf</option><option>Ortaokul</option><option>Lise</option><option>Özel eğitim</option></select></div>
+      <div><label for="kategori">Kategori</label><select id="kategori"><option>Çalışma kâğıdı</option><option>Etkinlik</option><option>Materyal</option><option>Oyun</option><option>Duyuru</option></select></div>
+    </div>
+    <p class="not" id="paylasan"></p>
+  </div>
+  <div class="kart">
+    <h2>2. Dosya</h2>
+    <div class="secimler">
+      <label class="sec"><input type="file" id="fPdf" accept="application/pdf,.pdf"><b>📄</b>PDF yükle<small>Bilgisayar ya da telefondan</small></label>
+      <label class="sec"><input type="file" id="fKamera" accept="image/*" capture="environment"><b>📷</b>Kamerayla çek<small>Etkinlik fotoğrafı</small></label>
+      <label class="sec acik"><input type="file" id="fGaleri" accept="image/jpeg,image/png,image/webp" multiple><b>🖼️</b>Galeriden seç<small>Bir ya da birden çok</small></label>
+      <label class="sec acik"><input type="file" id="fKagit" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp"><b>📝</b>Çalışma kâğıdı<small>PDF ya da fotoğraf</small></label>
+    </div>
+    <div class="onizle" id="onizle"></div>
+    <label class="secenek" id="birlestirSatir" hidden><input type="checkbox" id="birlestir" checked><span>Fotoğrafları sırasıyla tek bir PDF yap (çok sayfalı çalışma kâğıdı için önerilir)</span></label>
+    <p class="not">En çok 20 MB. Fotoğraflar küçültülür, konum ve cihaz bilgileri silinir.</p>
+    <label class="secenek"><input type="checkbox" id="kvkk" required><span><b>Kişisel veri yok:</b> Dosyada öğrenci adı, yüzü, numarası ya da başka bir kişisel bilgi bulunmuyor.</span></label>
+  </div>
+  <button id="gonder" type="submit" style="width:100%">Onaya gönder</button>
+  <div class="bar" id="barKutu" hidden><i id="bar"></i></div>
+</form>
+
+<div class="kart" id="benimKutu" hidden>
+  <h2>Paylaşımlarım</h2>
+  <div class="liste" id="benim"></div>
+</div>
+
+<div class="kart" id="yonetimKutu" hidden>
+  <h2>Yönetici: paylaşım onayı</h2>
+  <div class="sekmeler"><button type="button" id="sBekleyen" aria-pressed="true">Onay bekleyenler</button><button type="button" id="sYayinda" aria-pressed="false">Yayındakiler</button></div>
+  <div class="liste" id="yonetim"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const KOVA = 'ogretmen-paylasimlari', MAX = 20 * 1024 * 1024;
+const durum = (m, c) => { $('durum').textContent = m; $('durum').className = c || ''; };
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let db, cfg, oturum, ben = null;
+const dosyalar = []; // {file, tur:'pdf'|'img', url}
+
+// ---------- Ön izleme ----------
+async function pdfKucuk(src, kap) {
+  try {
+    const doc = await pdfjsLib.getDocument(src).promise, p = await doc.getPage(1), v0 = p.getViewport({ scale: 1 }), v = p.getViewport({ scale: 360 / v0.width });
+    const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; kap.replaceChildren(c);
+    await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise; return doc.numPages;
+  } catch (_) { kap.textContent = 'PDF'; return 0; }
+}
+function ciz() {
+  const k = $('onizle'); k.replaceChildren();
+  dosyalar.forEach((d, i) => {
+    const o = document.createElement('div'); o.className = 'oz';
+    const g = document.createElement('div');
+    if (d.tur === 'img') { const im = document.createElement('img'); im.src = d.url; im.alt = 'Ön izleme'; g.append(im); }
+    else { const c = document.createElement('canvas'); g.append(c); d.url = d.url || URL.createObjectURL(d.file); pdfKucuk(d.url, g).then(n => { if (n) ad.textContent = d.file.name + ' · ' + n + ' sayfa'; }); }
+    const ad = document.createElement('div'); ad.className = 'ad'; ad.textContent = d.tur === 'img' ? (i + 1) + '. fotoğraf' : d.file.name;
+    const ar = document.createElement('div'); ar.className = 'ar';
+    if (i > 0) { const y = document.createElement('button'); y.type = 'button'; y.textContent = '◀'; y.setAttribute('aria-label', 'Öne al'); y.onclick = () => { [dosyalar[i - 1], dosyalar[i]] = [dosyalar[i], dosyalar[i - 1]]; ciz(); }; ar.append(y); }
+    const s = document.createElement('button'); s.type = 'button'; s.textContent = 'Kaldır'; s.onclick = () => { if (d.url) URL.revokeObjectURL(d.url); dosyalar.splice(i, 1); ciz(); }; ar.append(s);
+    o.append(g, ad, ar); k.append(o);
+  });
+  $('birlestirSatir').hidden = dosyalar.filter(x => x.tur === 'img').length < 2;
+}
+function ekle(list) {
+  for (const f of list) {
+    const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    if (!pdf && !/^image\//.test(f.type)) { durum('Yalnızca PDF ya da fotoğraf eklenebilir.', 'hata'); continue; }
+    if (f.size > (pdf ? MAX : 40 * 1024 * 1024)) { durum(f.name + ' çok büyük (en çok 20 MB).', 'hata'); continue; }
+    if (pdf && dosyalar.some(x => x.tur === 'pdf')) { durum('Bir paylaşımda tek PDF olabilir. Diğer PDF için ayrı paylaşım yapın.', 'hata'); continue; }
+    if (pdf && dosyalar.some(x => x.tur === 'img') || !pdf && dosyalar.some(x => x.tur === 'pdf')) { durum('PDF ile fotoğrafları ayrı paylaşımlarda gönderin.', 'hata'); continue; }
+    dosyalar.push(pdf ? { file: f, tur: 'pdf' } : { file: f, tur: 'img', url: URL.createObjectURL(f) });
+  }
+  ciz();
+}
+['fPdf', 'fKamera', 'fGaleri', 'fKagit'].forEach(id => $(id).addEventListener('change', e => { ekle(e.target.files); e.target.value = ''; }));
+
+// Fotoğrafı küçült ve yeniden kodla (EXIF/konum bilgisi silinir)
+function kucult(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? ok({ blob: b, w: c.width, h: c.height }) : no(Error('Fotoğraf işlenemedi.')), 'image/jpeg', 0.86);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); no(Error('Bu fotoğraf açılamadı. JPG ya da PNG deneyin.')); };
+    img.src = u;
+  });
+}
+const veriUrl = b => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+async function fotoPdf(list) {
+  const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  for (let i = 0; i < list.length; i++) {
+    const { blob, w, h } = await kucult(list[i].file); if (i) pdf.addPage('a4', 'portrait');
+    const k = Math.min(198 / w, 285 / h); pdf.addImage(await veriUrl(blob), 'JPEG', (210 - w * k) / 2, (297 - h * k) / 2, w * k, h * k);
+  }
+  return pdf.output('blob');
+}
+// İlerleme göstergeli yükleme (Supabase Storage)
+function yukle(yol, blob, tur, ilerle) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', cfg.url.replace(/\/+$/, '') + '/storage/v1/object/' + KOVA + '/' + yol);
+    x.setRequestHeader('Authorization', 'Bearer ' + oturum.access_token); x.setRequestHeader('apikey', cfg.key);
+    x.setRequestHeader('Content-Type', tur); x.setRequestHeader('x-upsert', 'false'); x.setRequestHeader('cache-control', 'max-age=3600');
+    x.upload.onprogress = e => { if (e.lengthComputable) ilerle(e.loaded / e.total); };
+    x.onload = () => x.status >= 200 && x.status < 300 ? ok() : no(Error(/size|large|413/i.test(x.responseText) || x.status === 413 ? 'Dosya çok büyük (en çok 20 MB).' : x.status === 403 || x.status === 401 ? 'Bu hesabın yükleme yetkisi yok.' : 'Dosya yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'));
+    x.onerror = () => no(Error('Bağlantı koptu. Tekrar deneyin.'));
+    x.send(blob);
+  });
+}
+const rastgele = () => Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const baslik = $('baslik').value.trim();
+  if (baslik.length < 2) { durum('Başlık yazın.', 'hata'); $('baslik').focus(); return; }
+  if (!dosyalar.length) { durum('Bir PDF ya da fotoğraf ekleyin.', 'hata'); return; }
+  if (!$('kvkk').checked) { durum('Kişisel veri onay kutusunu işaretleyin.', 'hata'); return; }
+  $('gonder').disabled = true; $('barKutu').hidden = false; const bar = p => $('bar').style.width = Math.round(p * 100) + '%'; bar(0);
+  try {
+    const { data } = await db.auth.getSession(); oturum = data.session; if (!oturum) throw Error('Oturum kapandı. Yeniden giriş yapın.');
+    const isler = []; // {blob, tur, ek, baslik}
+    const pdfler = dosyalar.filter(x => x.tur === 'pdf'), fotolar = dosyalar.filter(x => x.tur === 'img');
+    for (const p of pdfler) isler.push({ blob: p.file, tur: 'application/pdf', ek: 'pdf', baslik });
+    if (fotolar.length) {
+      if (fotolar.length > 1 && $('birlestir').checked) { durum('Fotoğraflar PDF’e çevriliyor…'); isler.push({ blob: await fotoPdf(fotolar), tur: 'application/pdf', ek: 'pdf', baslik }); }
+      else for (let i = 0; i < fotolar.length; i++) { durum('Fotoğraf hazırlanıyor…'); const { blob } = await kucult(fotolar[i].file); isler.push({ blob, tur: 'image/jpeg', ek: 'jpg', baslik: baslik + (fotolar.length > 1 ? ' (' + (i + 1) + ')' : '') }); }
+    }
+    for (let i = 0; i < isler.length; i++) {
+      const s = isler[i]; if (s.blob.size > MAX) throw Error('Dosya 20 MB’tan büyük. Daha az sayfa ya da daha küçük dosya deneyin.');
+      const yol = oturum.user.id + '/' + rastgele() + '.' + s.ek;
+      durum(`Yükleniyor… (${i + 1}/${isler.length})`);
+      await yukle(yol, s.blob, s.tur, p => bar((i + p * 0.95) / isler.length));
+      const { error } = await db.from('pusula_paylasimlar').insert({ title: s.baslik, description: $('aciklama').value.trim(), file_path: yol, category: $('kategori').value, sinif: $('sinif').value, dosya_turu: s.tur, boyut: s.blob.size });
+      if (error) { await db.storage.from(KOVA).remove([yol]).catch(() => {}); throw Error('Kayıt oluşturulamadı: ' + (error.message || '')); }
+    }
+    bar(1); durum(ben.rol === 'yonetici' ? 'Gönderildi. Aşağıdaki “Onay bekleyenler” listesinden yayımlayabilirsiniz.' : 'Gönderildi. Ana yönetici onayladıktan sonra sitede görünecek.', 'ok');
+    dosyalar.forEach(x => x.url && URL.revokeObjectURL(x.url)); dosyalar.length = 0; ciz(); $('baslik').value = ''; $('aciklama').value = ''; $('kvkk').checked = false;
+    listele();
+  } catch (err) { durum(err.message || 'Bir sorun oldu.', 'hata'); }
+  finally { $('gonder').disabled = false; setTimeout(() => { $('barKutu').hidden = true; bar(0); }, 1500); }
+});
+
+// ---------- Listeler ----------
+const tarih = t => new Date(t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+async function imzali(yollar) { if (!yollar.length) return {}; const { data } = await db.storage.from(KOVA).createSignedUrls(yollar, 3600); const m = {}; (data || []).forEach(x => { if (x.signedUrl) m[x.path] = x.signedUrl; }); return m; }
+function satir(r, url, dugmeler) {
+  const o = document.createElement('div'); o.className = 'oge';
+  const k = document.createElement('div'); k.className = 'k';
+  if (/^image\//.test(r.dosya_turu) && url) { const im = document.createElement('img'); im.src = url; im.alt = ''; k.append(im); } else k.textContent = 'PDF';
+  const s = document.createElement('div');
+  const b = document.createElement('b'); b.textContent = r.title;
+  const rz = document.createElement('span'); rz.className = 'rozet ' + (r.approved ? 'yayinda' : 'bekliyor'); rz.textContent = r.approved ? 'Yayında' : 'Onay bekliyor'; b.append(rz);
+  const m = document.createElement('div'); m.className = 'm'; m.textContent = [r.ogretmen, r.sinif, r.category, tarih(r.created_at), r.boyut ? (r.boyut / 1048576).toFixed(1) + ' MB' : ''].filter(Boolean).join(' · ');
+  s.append(b, m);
+  if (r.description) { const a = document.createElement('div'); a.className = 'm'; a.textContent = r.description; s.append(a); }
+  const d = document.createElement('div'); d.className = 'd';
+  if (url) { const a = document.createElement('a'); a.className = 'sec acik'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ön izle ↗'; d.append(a); }
+  d.append(...dugmeler); s.append(d); o.append(k, s); return o;
+}
+const dugme = (t, sinif, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (sinif) b.className = sinif; b.onclick = async () => { b.disabled = true; try { await f(); } catch (e) { durum(e.message || 'İşlem yapılamadı.', 'hata'); } b.disabled = false; }; return b; };
+async function sil(r) {
+  if (!confirm('“' + r.title + '” kalıcı olarak silinsin mi? Bu işlem geri alınamaz.')) return;
+  const { error } = await db.from('pusula_paylasimlar').delete().eq('id', r.id); if (error) throw Error('Silinemedi: ' + error.message);
+  await db.storage.from(KOVA).remove([r.file_path]); durum('Silindi.', 'ok'); listele();
+}
+let sekme = 'bekleyen';
+async function listele() {
+  const { data: benim } = await db.from('pusula_paylasimlar').select('*').eq('user_id', oturum.user.id).order('created_at', { ascending: false });
+  const u1 = await imzali((benim || []).map(r => r.file_path));
+  $('benimKutu').hidden = false; $('benim').replaceChildren(...(benim && benim.length ? benim.map(r => satir(r, u1[r.file_path], r.approved ? [] : [dugme('Geri çek', 'acik', () => sil(r))])) : [Object.assign(document.createElement('p'), { className: 'not', textContent: 'Henüz paylaşımınız yok.' })]));
+  if (ben.rol !== 'yonetici') return;
+  $('yonetimKutu').hidden = false;
+  const { data: hepsi } = await db.from('pusula_paylasimlar').select('*').eq('approved', sekme === 'yayinda').order('created_at', { ascending: false }).limit(200);
+  const u2 = await imzali((hepsi || []).map(r => r.file_path));
+  $('yonetim').replaceChildren(...(hepsi && hepsi.length ? hepsi.map(r => satir(r, u2[r.file_path], [
+    r.approved ? dugme('Yayından kaldır', 'acik', async () => { const { error } = await db.from('pusula_paylasimlar').update({ approved: false }).eq('id', r.id); if (error) throw Error(error.message); durum('Yayından kaldırıldı.', 'ok'); listele(); })
+               : dugme('✓ Onayla ve yayımla', 'yesil', async () => { const { error } = await db.from('pusula_paylasimlar').update({ approved: true }).eq('id', r.id); if (error) throw Error(error.message); durum('Yayımlandı.', 'ok'); listele(); }),
+    dugme('Sil', 'kirmizi', () => sil(r))])) : [Object.assign(document.createElement('p'), { className: 'not', textContent: sekme === 'yayinda' ? 'Yayında paylaşım yok.' : 'Onay bekleyen paylaşım yok.' })]));
+}
+$('sBekleyen').onclick = () => { sekme = 'bekleyen'; $('sBekleyen').setAttribute('aria-pressed', 'true'); $('sYayinda').setAttribute('aria-pressed', 'false'); listele(); };
+$('sYayinda').onclick = () => { sekme = 'yayinda'; $('sYayinda').setAttribute('aria-pressed', 'true'); $('sBekleyen').setAttribute('aria-pressed', 'false'); listele(); };
+
+// ---------- Giriş ----------
+(async () => {
+  try {
+    const r = await fetch('/api/content?config=1'); if (!r.ok) throw Error('Bağlantı yapılandırması alınamadı.');
+    cfg = await r.json(); db = supabase.createClient(cfg.url, cfg.key);
+    $('girisDugme').onclick = () => { try { localStorage.setItem('pusulaDon', '/paylas.html'); } catch (_) {} return db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/paylas.html' } }); };
+    const { data } = await db.auth.getSession(); oturum = data.session;
+    if (!oturum) { $('giris').hidden = false; durum('Yetkili Google hesabınızla giriş yapın.'); return; }
+    db.auth.onAuthStateChange((_e, s) => { if (s) oturum = s; });
+    $('kim').textContent = oturum.user.email + ' · ';
+    const cik = document.createElement('a'); cik.href = '#'; cik.textContent = 'Çıkış'; cik.onclick = async e => { e.preventDefault(); await db.auth.signOut(); location.reload(); }; $('kim').append(cik);
+    const { data: o } = await db.from('pusula_ogretmenler').select('ad,rol').maybeSingle();
+    if (!o) { durum('Bu Google hesabı paylaşım yetkisine sahip değil. Ana yöneticiyle iletişime geçin.', 'hata'); return; }
+    ben = o; $('form').hidden = false; $('paylasan').textContent = 'Paylaşan: ' + o.ad + (o.rol === 'yonetici' ? ' (ana yönetici)' : ' (editör)');
+    durum('Hoş geldiniz, ' + o.ad + '.', 'ok'); listele();
+  } catch (e) { durum(e.message || 'Bağlantı kurulamadı.', 'hata'); }
+})();
+})();
+</script>
+</body>
+</html>

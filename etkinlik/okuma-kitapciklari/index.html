@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okuma Kitapçıkları (Etkileşimli)</title>
+<style>
+@font-face{font-family:'Okul';font-weight:100 900;font-display:swap;src:url('okul.woff2') format('woff2')}
+:root{--ink:#16233a;--mut:#5b6b80;--bg:#f4f6fb;--line:#dbe2ec;--acc:#1d4ed8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Okul',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.ust{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.ust h1{font-size:18px;margin:0;flex:1;min-width:180px}
+.ust .btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.ust .btn:hover{border-color:var(--acc)}
+.ust .btn[aria-pressed=false]{opacity:.6}
+main{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+/* kütüphane */
+.raf{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.kapakk{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.kapakk:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(20,40,80,.1)}
+.kapakk .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kapakk .mini img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+.kapakk h2{margin:0;font-size:20px}
+.kapakk p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.kapakk .ac{align-self:flex-start;background:var(--acc);color:#fff;border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px}
+.not{color:var(--mut);font-size:13px;margin-top:18px;line-height:1.5}
+/* sayfa */
+.sayfa{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px;--c:#0f766e}
+.bas{background:var(--c);color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bas .harf{font-size:26px;font-weight:900}
+.hc{display:flex;gap:6px;flex-wrap:wrap}
+.hc button{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;padding:4px 10px;font-size:18px;font-weight:800}
+.hc button:hover,.hc button.on{background:#fff;color:var(--c)}
+.hc i{font-style:normal;opacity:.7;align-self:center}
+.kartlar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kart{border:2px solid var(--c);border-radius:14px;background:#fff;padding:8px 6px 6px;text-align:center;transition:transform .12s}
+.kart:hover{transform:scale(1.03)}
+.kart img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.kart b{display:block;font-size:20px;margin-top:2px}
+.kart.on{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.kart.dogru{outline:4px solid #16a34a}.kart.yanlis{animation:sars .35s}
+@keyframes sars{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.kel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kel button{background:color-mix(in srgb,var(--c) 6%,#fff);border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;font-size:19px;font-weight:700}
+.kel button:hover{border-color:var(--c)}
+.hece-on{color:var(--c);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.cum{margin-top:14px;border:2px solid var(--c);border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--c) 5%,#fff)}
+.cum h3{margin:0 0 6px;font-size:15px;color:var(--c)}
+.cum button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:6px 8px;font-size:21px;font-weight:700;line-height:1.4}
+.cum button:hover{background:#fff}
+.cum .w.on{background:var(--c);color:#fff;border-radius:6px;padding:0 3px}
+.alt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button,.oyunbtn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:800;font-size:16px}
+.nav button:disabled{opacity:.35;cursor:default}
+.oyunbtn{background:var(--c);color:#fff;border-color:var(--c)}
+.sec{font-size:14px;color:var(--mut)}
+.mesaj{min-height:0;font-weight:800;font-size:17px;margin:10px 0 0}
+.mesaj:not(:empty){position:sticky;bottom:12px;z-index:4;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;box-shadow:0 6px 18px rgba(20,40,80,.12)}
+.mesaj.iyi{color:#15803d}.mesaj.uyar{color:#b45309}
+.oyun{margin-top:12px;border:2px dashed var(--c);border-radius:14px;padding:12px}
+.oyun .ust2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.yildiz{font-size:22px;letter-spacing:2px}
+.dl{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dl b{margin-right:auto}
+.dl button{border:1.5px solid var(--acc);color:var(--acc);background:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px}
+.kunye{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+.kunye b{color:var(--ink)}
+/* kitap 2 */
+.bol{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.bol h2{margin:0 0 4px;font-size:18px;color:#1d4ed8}
+.bol .yon{margin:0 0 10px;color:var(--mut);font-size:14px;font-style:italic}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.satir{display:flex;gap:10px;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px;font-size:21px;font-weight:800}
+.satir:hover{border-color:#1d4ed8}
+.m{color:#1d4ed8}.r{color:#dc2626}
+.secim{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;background:#fff7ed;border:2px dashed #ea580c;border-radius:12px;padding:10px;margin-bottom:10px}
+.secim button{border:1.5px solid #fdba74;background:#fff;color:#9a3412;border-radius:10px;padding:6px 14px;font-size:20px;font-weight:900}
+.secim button.on{background:#ea580c;color:#fff}
+.bosluk{display:flex;align-items:center;gap:6px;justify-content:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;font-size:20px;font-weight:800;background:#fff}
+.bosluk .yer{min-width:52px;border-bottom:3px solid #94a3b8;text-align:center;color:#1d4ed8}
+.bosluk.dogru{border-color:#16a34a;background:#f0fdf4}.bosluk.serbest{border-color:#64748b}
+.bosluk.yanlis{animation:sars .35s}
+.mkart{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:640px){.kartlar,.mkart{grid-template-columns:repeat(2,1fr)}.kel,.grid4{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.cum button{font-size:19px}}
+</style></head>
+<body>
+<div class="ust"><h1 id="baslik">Okuma Kitapçıkları</h1>
+<button class="btn" id="geri" hidden>← Kitaplar</button>
+<button class="btn" id="ses" aria-pressed="true">🔊 Ses açık</button></div>
+<main id="ana"></main>
+<script>
+const SAYFALAR=[{"etiket": "R-r", "hece": "ra re ri ro ru rı rö rü", "resim": ["para", "sarı", "fare", "kare"], "satir": [["ara", "iri", "ruja", "sarıya"], ["ora", "rita", "arı", "yarıya"], ["para", "riya", "sarı", "yarışa"], ["kara", "bari", "karı", "karışa"], ["tara", "baro", "yarı", "rüya"], ["yarasa", "roka", "zarı", "rüyama"], ["üre", "roma", "ları", "orta"], ["kare", "rota", "rıza", "arka"], ["fare", "roza", "barışa", "arpa"], ["reha", "uru", "başarı", "arsa"]], "cumle": ["baba bana sarı araba al.", "Oya bak iri iri arı.", "rıza arsaya yarışa gel.", "fare kare kaşarı aldı.", "İsa salataya roka al."]}, {"etiket": "K-k", "hece": "ka ke ki ko ku kı kö kü", "resim": ["küre", "kedi", "ok", "kola"], "satir": [["kare", "kiri", "oku", "kıta"], ["kere", "iki", "kura", "kına"], ["keke", "kola", "kuru", "körü"], ["kedi", "kova", "kısa", "kökü"], ["keki", "koro", "çakı", "küre"], ["kira", "koku", "takı", "oklava"]], "cumle": ["Oya kitaba bak, oku.", "şakir bak, iki kurbağa.", "Oya bak, karga uçacak.", "ela una bak, oklava al.", "İsa kolaya kapak al."]}, {"etiket": "Ç-ç", "hece": "ça çe çi ço çu çı çö çü", "resim": ["taç", "ağaç", "çam", "çadır"], "satir": [["çarık", "çomak", "açı", "kıraç"], ["çadır", "çorak", "çırak", "amaç"], ["akçe", "çomar", "çıkar", "maçka"], ["keçe", "çukur", "çörek", "kaçma"], ["üçe", "koçu", "çürük", "kaçsa"], ["çekik", "çınar", "çürür", "ataç"], ["çeker", "saçı", "kırbaç", "ertaç"], ["keçi", "maçı", "araç", "ağaç"]], "cumle": ["rıza oraya bak üç keçi var.", "ela ağaçta iki sarı erik var.", "ertaç akşama ilaç içer, yatar.", "ela, İsa'ya çorba içir.", "bahar geldi, ağaçlar çiçek açar."]}, {"etiket": "T-t", "hece": "ta te ti to tu tı tö tü", "resim": ["papatya", "saat", "taksi", "domates"], "satir": [["takı", "eti", "attı", "battı"], ["tarığa", "tike", "kaçtı", "kubat"], ["ata", "tomar", "yatına", "sattı"], ["tekir", "toka", "tımara", "esat"], ["karete", "topaç", "satıra", "kesat"], ["tere", "tuba", "kötü", "katkı"], ["ete", "tuna", "ütü", "katsa"], ["kete", "tura", "kütü", "çatla"]], "cumle": ["utku sarı atkı taktı.", "tarık, ela'ya kısa etek aldı.", "tuna, fatma'ya toka taktı.", "tuba üç papatya kopardı.", "tekir kedi eti kokladı."]}, {"etiket": "S-s", "hece": "sa se si so su sı sö sü", "resim": ["makas", "pasta", "taksi", "yastık"], "satir": [["kase", "suya", "baskı", "kasma"], ["kese", "sosu", "basra", "kasnak"], ["köse", "surat", "esas", "kastı"], ["sema", "sumak", "aras", "taslak"], ["asi", "sıcak", "rastık", "tasma"], ["simaya", "babası", "maske", "ananas"], ["sesi", "arası", "temas", "hasta"], ["site", "ısırık", "kasket", "paspas"]], "cumle": ["utku arabaya lastik taktı.", "sema ıslak paspasa bastı.", "ela sosu makarnaya kattı.", "İsa çok hasta, ona çorba içir.", "babası sema'ya süt ısıttı."]}, {"etiket": "Y-y", "hece": "ya ye yi yo yu yı yö yü", "resim": ["çay", "yumak", "yıldız", "yastık"], "satir": [["üye", "kuyu", "yürü", "kaymak"], ["yeter", "koyu", "köyü", "akçay"], ["yedi", "suyu", "yürek", "yatay"], ["iyi", "yutak", "bayrak", "onay"], ["yitik", "yular", "subay", "sunay"], ["yola", "sayı", "baytar", "yayla"], ["karyola", "ayı", "sayfa", "ayna"], ["yuva", "yıka", "koray", "öykü"]], "cumle": ["kedi sarı yumakla oynadı.", "yuvarlak kuyuya bak, su çek.", "seray açık çay içti.", "suna kaymak yedi, süt içti.", "Atatürk bayrak açtı."]}, {"etiket": "M-m", "hece": "ma me mi mo mu mı mö mü", "resim": ["mısır", "lamba", "mantar", "elma"], "satir": [["mera", "kömürü", "kuram", "çapam"], ["kamera", "bamya", "kamçı", "sıvam"], ["merak", "samba", "makam", "kıvam"], ["meriç", "susam", "rakam", "lamba"], ["miras", "param", "atam", "salam"], ["miço", "rampa", "ortam", "selam"], ["mola", "bayram", "tutam", "yardım"], ["kamu", "ikram", "hamsi", "amca"]], "cumle": ["kümesteki kaza arpa ver.", "meriç akşam üç mısır yedi.", "sümeyra üç simit yedi.", "emir çeyrek ekmek kesti.", "Atatürk samsuna ayak bastı."]}, {"etiket": "D - d ve L - l", "hece": "da de di do du dı dö dü • la le li lo lu lı lö lü", "resim": ["domates", "radyo", "elma", "balina"], "satir": [["damak", "dedi", "sıla", "balo"], ["dakika", "diyet", "mola", "kolu"], ["damat", "verdi", "lale", "lıkır"], ["soda", "diyar", "yele", "salı"], ["dayı", "geldi", "leke", "tatlı"], ["dere", "hadi", "kule", "halı"], ["demir", "kedi", "lider", "lüleli"], ["dede", "fadime", "balina", "balta"]], "cumle": ["demet domatesi mutfaktaki dolaba koydu.", "kadir üç bardak su içti.", "sıla listeye sütlaç ekledi.", "lale oltayla balık tuttu.", "küçük hazal masal okudu."]}, {"etiket": "N - n ve Ş - ş", "hece": "na ne ni no nu nı nö nü • şa şe şi şo şu şı şö şü", "resim": ["keman", "mantar", "şeker", "şemsiye"], "satir": [["nadir", "hastane", "başarı", "aşure"], ["nane", "kestane", "işaret", "şurası"], ["nerede", "niyet", "şerit", "komşu"], ["neli", "nimet", "şeker", "turşu"], ["neye", "nine", "şekil", "şule"], ["nedim", "yeni", "köşe", "koşu"], ["sene", "nikel", "meşe", "çarşı"], ["tane", "nisa", "neşeli", "şömine"]], "cumle": ["annem pazardan iki tane ananas aldı.", "yarın akşam dolunay çıkacak.", "şermin şişeye iki litre su doldurdu.", "yeşim kendine mor şemsiye aldı.", "şirin beşer beşer saydı."]}, {"etiket": "H - h, B - b, Z - z, G - g, V - v, P - p", "hece": "ha..hü • ba..bü • za..zü • ga..gü • va..vü • pa..pü", "resim": ["bardak", "kelebek", "kiraz", "gitar"], "satir": [["bahane", "barış", "zarar", "gazete"], ["baharat", "bakır", "zeki", "gemi"], ["hediye", "bere", "zeka", "gitar"], ["hekim", "bilet", "gazete", "sevgi"], ["hesap", "bilim", "müze", "vakit"], ["sürahi", "bulut", "sebze", "kivi"], ["hikaye", "burun", "kiraz", "para"], ["bahçe", "börek", "kuzu", "kitap"]], "cumle": ["babam anneme çok pahalı hediye aldı.", "bebek biberonla süt içti.", "gamze kirazları kulaklarına taktı.", "ezgi gitar kursuna başladı.", "vedat kivi ve kavun yedi."]}];
+const ONLY=null;
+const RESIM={};
+const PDF={hece:"Hece_Yontemiyle_Okuma_Yazma_2.pdf",msesi:"BaSaRa_2_Kitap_M_Sesi.pdf"};
+const HTML={hece:"Hece_Yontemiyle_Okuma_Yazma_2_Etkilesimli.html",msesi:"BaSaRa_2_Kitap_M_Sesi_Etkilesimli.html"};
+const RENK=['#0f766e','#1d4ed8','#b45309','#7c3aed','#be123c','#15803d','#0369a1','#a21caf','#c2410c','#334155'];
+const IMG=w=>RESIM[w]||('img/'+({'sarı':'sari','küre':'kure','taç':'tac','ağaç':'agac','çadır':'cadir','yastık':'yastik','çay':'cay','yıldız':'yildiz','güneş':'gunes','mısır':'misir','şeker':'seker','şemsiye':'semsiye','çam':'cam'}[w]||w)+'.jpg');
+const $=id=>document.getElementById(id);
+function h(t,a,...k){const e=document.createElement(t);for(const[x,v]of Object.entries(a||{})){if(v==null||v===false)continue;if(x==='class')e.className=v;else if(x==='text')e.textContent=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const c of k.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+const karis=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const tr=s=>s.toLocaleLowerCase('tr-TR');
+
+/* ---- Ses ---- */
+let ses=true,tts=null,ttsOff=false;
+(async()=>{try{tts=window.claude&&claude.use?await claude.use("tts"):null}catch(_){tts=null}})();
+function sus(){try{tts&&tts.stop().catch(()=>{})}catch(_){}try{speechSynthesis.cancel()}catch(_){}}
+function soyle(t){if(!ses)return;
+ if(tts&&!ttsOff){tts.speak(t,{language:"tr",rate:.85}).catch(e=>{if(e&&e.code==="not_granted")ttsOff=true});return}
+ if(!("speechSynthesis" in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(_){}
+let AC=null;function ton(iyi){if(!ses)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=iyi?880:220;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(iyi?.35:.25));o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.4);if(iyi){const o2=AC.createOscillator(),g2=AC.createGain();o2.frequency.value=1320;g2.gain.setValueAtTime(.09,AC.currentTime+.12);g2.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.5);o2.connect(g2).connect(AC.destination);o2.start(AC.currentTime+.12);o2.stop(AC.currentTime+.55)}}catch(_){}}
+$("ses").onclick=e=>{ses=!ses;e.currentTarget.setAttribute('aria-pressed',ses);e.currentTarget.textContent=ses?'🔊 Ses açık':'🔇 Ses kapalı';if(!ses)sus()};
+
+/* ---- Heceleme ---- */
+const UNLU='aeıioöuüâîû';
+function hecele(w){const c=[...w],v=c.map(x=>UNLU.includes(tr(x)));const s=[];let bas=0;
+ const vi=v.map((x,i)=>x?i:-1).filter(i=>i>=0);if(vi.length<2)return [w];
+ for(let k=1;k<vi.length;k++){const a=vi[k-1],b=vi[k],ns=b-a-1;const kes=ns===0?b:b-1;s.push(c.slice(bas,kes).join(''));bas=kes}
+ s.push(c.slice(bas).join(''));return s}
+function heceliGoster(el,w){const hs=hecele(w);el.replaceChildren(...hs.map(x=>h('span',{text:x})));let i=0;const sp=[...el.children];
+ const t=setInterval(()=>{sp.forEach(s=>s.classList.remove('hece-on'));if(i<sp.length){sp[i].classList.add('hece-on');i++}else{clearInterval(t);el.textContent=w}},420)}
+function cumleOku(btn,metin){const ks=metin.split(/(\s+)/);btn.replaceChildren(...ks.map(k=>/\s/.test(k)?k:h('span',{class:'w',text:k})));soyle(metin);
+ const ws=[...btn.querySelectorAll('.w')];let i=0;const ad=()=>{ws.forEach(w=>w.classList.remove('on'));if(i<ws.length){ws[i].classList.add('on');const d=380+ws[i].textContent.length*85;i++;setTimeout(ad,d)}else btn.textContent=metin};ad()}
+
+/* ---- İndirme ---- */
+let dl=null;(async()=>{try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(_){dl=null}})();
+async function indir(f,btn,ms){if(!dl){const a=h('a',{href:f,download:f,target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove();return}
+ const t=btn.textContent;btn.disabled=true;btn.textContent='Hazırlanıyor…';
+ try{const r=await fetch(f);if(!r.ok)throw 0;await dl.save({filename:f,data:await r.blob()});ms&&ms('İndirildi.','iyi')}catch(e){if(!(e&&e.code==='declined'))ms&&ms('İndirilemedi. Biraz sonra tekrar dene.','uyar')}finally{btn.disabled=false;btn.textContent=t}}
+function dlKutu(k,ms){if(ONLY)return null;return h('div',{class:'dl'},h('b',{text:'İndir'}),h('button',{text:'⬇ PDF kitapçık',onclick:e=>indir(PDF[k],e.currentTarget,ms)}),h('button',{text:'⬇ Etkileşimli kitap (internetsiz)',onclick:e=>indir(HTML[k],e.currentTarget,ms)}))}
+const KUNYE=()=>h('p',{class:'kunye',html:'Etkileşimli kitap hazırlayan: <b>Elif Yıldıztepe</b> · PDF kitapçık hazırlayan: <b>Özlem Şerife Bilgin</b> · Öğrenme Pusulası'});
+
+/* ---- Kütüphane ---- */
+function kutuphane(){$("baslik").textContent='Okuma Kitapçıkları';$("geri").hidden=true;const m=$("ana");
+ m.replaceChildren(h('div',{class:'raf'},
+  h('button',{class:'kapakk',onclick:()=>git('hece-2/1')},h('div',{class:'mini'},['güneş','kelebek','kedi','yıldız'].map(w=>h('img',{src:IMG(w),alt:w}))),h('h2',{text:'Hece Yöntemiyle Okuma Yazma – 2'}),h('p',{text:'R, K, Ç, T, S, Y, M, D, L, N, Ş, H, B, Z, G, V, P sesleri: heceler, kelimeler, okuma cümleleri ve dinle-bul oyunları. 11 sayfa.'}),h('span',{class:'ac',text:'Kitabı aç →'})),
+  h('button',{class:'kapakk',onclick:()=>git('m-sesi')},h('div',{class:'mini'},['masa','mama','cami','çam'].map(w=>h('img',{src:IMG(w),alt:w}))),h('h2',{text:'BaSaRa 2. Kitap – M Sesi Etkinlikleri'}),h('p',{text:'Açık ve kapalı heceler, eksik hece tamamlama, heceden kelimeye köprü ve kısa cümle okuma.'}),h('span',{class:'ac',text:'Kitabı aç →'}))),
+  h('p',{class:'not',text:'Her kelimeye, heceye ve cümleye dokununca sesli okunur. Okunan hece ve kelime ekranda işaretlenir.'}),KUNYE())}
+
+/* ---- Kitap 1 ---- */
+function kitap1(n){const top=SAYFALAR.length+1;n=Math.max(1,Math.min(top,n));$("baslik").textContent='Hece Yöntemiyle Okuma Yazma – 2';$("geri").hidden=!!ONLY;
+ const m=$("ana");const mes=h('p',{class:'mesaj',role:'status','aria-live':'polite'});const ms=(t,c)=>{mes.className='mesaj '+(c||'');mes.textContent=t};
+ let sayfa;
+ if(n===1){sayfa=h('div',{class:'sayfa',style:'--c:#1d4ed8'},h('div',{class:'bas'},h('span',{class:'harf',text:'Hece Yöntemiyle Okuma Yazma – 2'})),
+   h('p',{style:'color:var(--mut);margin:12px 2px 0',text:'Resimlere dokun, adını dinle. Sonra sayfaları sırayla gez: önce heceleri, sonra kelimeleri, en son cümleleri oku.'}),
+   h('div',{class:'kartlar'},['güneş','kelebek','kitap','kalem','ağaç','kedi','ev','yıldız'].map(w=>kartEl(w,ms))))}
+ else{const p=SAYFALAR[n-2],c=RENK[(n-2)%RENK.length];
+  const hc=h('div',{class:'hc'},p.hece.split(' ').map(x=>x==='•'?h('i',{text:'•'}):h('button',{text:x,onclick:e=>{if(/\.\./.test(x)){const[a,b]=x.split('..');soyle(a+' ... '+b)}else soyle(x);flash(e.currentTarget)}})));
+  sayfa=h('div',{class:'sayfa',style:'--c:'+c},h('div',{class:'bas'},h('span',{class:'harf',text:p.etiket}),hc),
+   h('div',{class:'kartlar'},p.resim.map(w=>kartEl(w,ms))),
+   h('div',{class:'kel'},p.satir.flat().map(w=>h('button',{text:w,onclick:e=>{soyle(w);heceliGoster(e.currentTarget,w)}}))),
+   h('div',{class:'cum'},h('h3',{text:'Okuma Cümleleri (dokun, dinle)'}),p.cumle.map(s=>h('button',{text:s,onclick:e=>cumleOku(e.currentTarget,s)}))));
+  sayfa.append(oyunPanel(p,c,ms))}
+ const sel=h('select',{'aria-label':'Sayfa seç',onchange:e=>git('hece-2/'+e.target.value)},Array.from({length:top},(_,i)=>h('option',{value:i+1,text:i===0?'Kapak':`${i+1}. ${SAYFALAR[i-1].etiket}`,selected:i+1===n})));
+ m.replaceChildren(sayfa,mes,h('div',{class:'alt'},h('div',{class:'nav'},h('button',{text:'◀ Önceki',disabled:n===1,onclick:()=>git('hece-2/'+(n-1))}),h('span',{class:'sec'},sel),h('button',{text:'Sonraki ▶',disabled:n===top,onclick:()=>git('hece-2/'+(n+1))}))),dlKutu('hece',ms),KUNYE());
+ scrollTo({top:0,behavior:'instant'})}
+function flash(el){el.classList.add('on');setTimeout(()=>el.classList.remove('on'),600)}
+function kartEl(w,ms){const b=h('b',{text:w});return h('button',{class:'kart',onclick:e=>{soyle(w);heceliGoster(b,w);flash(e.currentTarget)}},h('img',{src:IMG(w),alt:w}),b)}
+function oyunPanel(p,c,ms){const kutu=h('div',{class:'oyun',hidden:true});const btn=h('button',{class:'oyunbtn',text:'🎮 Dinle ve bul oyunu',onclick:()=>{kutu.hidden=!kutu.hidden;if(!kutu.hidden)basla()}});
+ function basla(){const sorular=[...karis(p.resim).map(w=>({t:'r',w})),...karis(p.hece.split(' ').filter(x=>x!=='•'&&!/\.\./.test(x))).slice(0,4).map(w=>({t:'h',w}))];let i=0,puan=0;
+  const ust=h('div',{class:'ust2'}),alan=h('div');kutu.replaceChildren(ust,alan);
+  function soru(){if(i>=sorular.length){alan.replaceChildren(h('p',{class:'mesaj iyi',text:`Bravo! ${puan} / ${sorular.length} doğru.`}),h('button',{class:'oyunbtn',text:'↻ Yeniden oyna',onclick:basla}));soyle('Bravo! Oyun bitti.');return}
+   const q=sorular[i];ust.replaceChildren(h('b',{text:q.t==='r'?'Dinle, resmi bul.':'Dinle, heceyi bul.'}),h('span',{class:'yildiz',text:'⭐'.repeat(puan)+'☆'.repeat(sorular.length-puan)}),h('button',{class:'oyunbtn',text:'🔊 Tekrar dinle',onclick:()=>soyle(q.w)}));
+   let ilk=true;const sec=x=>e=>{const el=e.currentTarget;if(x===q.w){ton(true);if(ilk)puan++;el.classList.add('dogru');ms('Aferin! '+q.w,'iyi');soyle('Aferin! '+q.w);i++;setTimeout(soru,1100)}else{ton(false);ilk=false;el.classList.add('yanlis');setTimeout(()=>el.classList.remove('yanlis'),400);ms('Bir daha dinle.','uyar');soyle(q.w)}};
+   if(q.t==='r')alan.replaceChildren(h('div',{class:'kartlar'},karis(p.resim).map(w=>h('button',{class:'kart',onclick:sec(w)},h('img',{src:IMG(w),alt:'resim'})))));
+   else{const hs=karis([...new Set([q.w,...karis(p.hece.split(' ').filter(x=>x!=='•'&&!/\.\./.test(x)&&x!==q.w)).slice(0,3)])]);alan.replaceChildren(h('div',{class:'kartlar'},hs.map(x=>h('button',{class:'kart',style:'padding:18px 6px',onclick:sec(x)},h('b',{style:'font-size:32px',text:x})))))}
+   setTimeout(()=>soyle(q.t==='r'?q.w+' nerede?':q.w),250)}
+  soru()}
+ return h('div',{class:'alt'},btn,kutu)}
+
+/* ---- Kitap 2: M sesi ---- */
+function kitap2(){$("baslik").textContent='BaSaRa 2. Kitap – M Sesi';$("geri").hidden=!!ONLY;const m=$("ana");
+ const mes=h('p',{class:'mesaj',role:'status','aria-live':'polite'});const ms=(t,c)=>{mes.className='mesaj '+(c||'');mes.textContent=t};
+ const V=['a','e','ı','i','o','ö','u','ü'];
+ const s1=h('div',{class:'grid4'},V.map((v,i)=>h('button',{class:'satir',onclick:()=>soyle(`m${v}. m${v}, m${v}, m${v}`),html:`m + ${v} → <span class="${i%2?'r':'m'}">m${v}</span>`})));
+ const ters=[['ma','am'],['me','em'],['mı','ım'],['mi','im'],['mo','om'],['mö','öm'],['mu','um'],['mü','üm']];
+ const s2=h('div',{class:'grid4'},ters.map(([a,b])=>h('button',{class:'satir',onclick:()=>soyle(a+' ... '+b),html:`<span class="m">${a}</span> ➔ <span class="r">${b}</span>`})));
+ const SEC=['ma','me','mi','mo','mu','am'];let secili=null;
+ const secim=h('div',{class:'secim'},SEC.map(x=>h('button',{text:x,onclick:e=>{secili=x;[...secim.children].forEach(c=>c.classList.toggle('on',c===e.currentTarget));soyle(x)}})));
+ const E=[{on:'',son:'sa',ok:{ma:'masa',mu:'musa'}},{on:'',son:'ya',ok:{ma:'maya'}},{on:'ca',son:'',ok:{mi:'cami'}},{on:'',son:'la',ok:{mo:'mola'}},{on:'',son:'ra',ok:{me:'mera',mi:'mira',mo:'mora'}},{on:'',son:'za',serbest:true},{on:'ç',son:'',ok:{am:'çam'}},{on:'t',son:'',ok:{am:'tam'}}];
+ const s3=h('div',{class:'grid4'},E.map((q,i)=>{const yer=h('span',{class:'yer',text:'\u00a0'});const b=h('button',{class:'bosluk',onclick:()=>{if(!secili){ms('Önce kutudan bir hece seç.','uyar');return}
+   yer.textContent=secili;if(q.serbest){b.className='bosluk serbest';ms('Bu kelimeyi öğretmeninle birlikte oku.','');soyle(q.on+secili+q.son);return}
+   const k=q.ok[secili];if(k){b.className='bosluk dogru';ton(true);ms('Aferin! '+k,'iyi');soyle(k)}else{b.className='bosluk yanlis';ton(false);ms('Bu hece olmadı. Başka bir hece dene.','uyar');setTimeout(()=>{b.className='bosluk';yer.textContent='\u00a0'},700)}}},
+   h('small',{text:(i+1)+'.'}),q.on?q.on:null,yer,q.son?q.son:null);return b}));
+ const kopru=[['ma','sa','masa'],['ka','mu','kamu'],['mi','na','mina'],['me','ra','mera'],['sa','mi','sami'],['mu','sa','musa'],['mo','la','mola'],['na','me','name']];
+ const s4=h('div',{class:'grid2'},kopru.map(([a,b,w])=>h('button',{class:'satir',onclick:()=>soyle(`${a}. ${b}. ${w}.`),html:`<span class="m">${a}</span> - <span class="r">${b}</span> ➔ <b>${w}</b>`})));
+ const son=[['ta','tam'],['ki','kim'],['ka','kam'],['si','sim'],['sa','sam'],['re','rem']];
+ const s5=h('div',{class:'grid2'},son.map(([a,w])=>h('button',{class:'satir',onclick:()=>soyle(`${a}. ${w}.`),html:`<span class="m">${a}</span> + <span class="r">m</span> = <b>${w}</b>`})));
+ const cum=['Sami masaya bak.','Musa arabaya gel.','Mina, mora bak.','Mira mama al.','Sami mola ver.'];
+ const s6=h('div',{class:'cum',style:'--c:#1d4ed8'},cum.map(s=>h('button',{text:s,onclick:e=>cumleOku(e.currentTarget,s)})));
+ const bol=(t,y,...k)=>h('section',{class:'bol'},h('h2',{text:t}),h('p',{class:'yon',text:y}),...k);
+ m.replaceChildren(h('div',{class:'mkart',style:'--c:#1d4ed8'},['masa','mama','cami','çam'].map(w=>kartEl(w,ms))),
+  bol('1. Açık Hece Oluşturma ve Ritmik Okuma','Heceye dokun; hece üç kez ritmik okunur. Sen de birlikte oku.',s1),
+  bol('2. Kapalı Hece ve Ters Hece','Önce mavi heceyi, sonra kırmızı heceyi dinle. "m" sesinin yeri değişince hece nasıl değişiyor?',s2),
+  bol('3. Eksik Heceyi Tamamla','Kutudan bir hece seç, sonra boşluğa dokun. Doğru heceyi bulunca kelime okunur.',secim,s3),
+  bol('4. Heceden Kelimeye Köprü','Dokun: önce heceler tek tek, sonra kelime okunur.',s4),
+  bol('5. Son Sesi Değiştirme','Açık hecenin sonuna "m" sesi gelince yeni hece oluşur. Dokun ve dinle.',s5),
+  bol('6. Kısa Cümle Okuma','Cümleye dokun; kelimeler okunurken işaretlenir. Sonra defterine yaz.',s6),
+  mes,dlKutu('msesi',ms),KUNYE());scrollTo({top:0,behavior:'instant'})}
+
+/* ---- Yönlendirme ---- */
+function git(y){location.hash=y}
+function ciz(){sus();const y=decodeURIComponent(location.hash.slice(1));
+ if(ONLY==='msesi'||(!ONLY&&y==='m-sesi'))return kitap2();
+ if(ONLY==='hece'||y.startsWith('hece-2'))return kitap1(parseInt(y.split('/')[1]||'1',10)||1);
+ kutuphane()}
+$("geri").onclick=()=>git('');
+addEventListener('hashchange',ciz);
+addEventListener('keydown',e=>{const y=location.hash.slice(1);if(!(ONLY==='hece'||y.startsWith('hece-2')))return;const n=parseInt(y.split('/')[1]||'1',10)||1;if(e.key==='ArrowRight')git('hece-2/'+Math.min(SAYFALAR.length+1,n+1));if(e.key==='ArrowLeft')git('hece-2/'+Math.max(1,n-1))});
+ciz();
+</script></body></html>

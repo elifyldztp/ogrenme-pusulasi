@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Güzel Yazı Çalışmaları (Etkileşimli)</title>
+<style>
+@font-face{font-family:'Andika';font-weight:400;font-display:swap;src:url('andika-400.woff2') format('woff2')}
+@font-face{font-family:'Andika';font-weight:700;font-display:swap;src:url('andika-700.woff2') format('woff2')}
+:root{--ana:#0f6e73;--ana2:#e6f4f3;--yaz:#1d2b3a;--cizgi:#d7e3ee;--sari:#ffd75e;--kirmizi:#d9534f}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Andika',system-ui,sans-serif;color:var(--yaz);background:#f4f8fb}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--cizgi);display:flex;align-items:center;gap:10px;padding:10px 16px}
+header h1{font-size:19px;margin:0;flex:1;color:var(--ana)}
+.btn{border:2px solid var(--ana);background:#fff;color:var(--ana);border-radius:12px;padding:8px 14px;font-weight:700}
+.btn.dolu{background:var(--ana);color:#fff}
+.btn:disabled{opacity:.5}
+main{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+.raf{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:start}
+.raf .kapak{width:100%;border-radius:16px;box-shadow:0 8px 24px rgba(20,50,80,.15);display:block}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.kart{background:#fff;border:2px solid var(--cizgi);border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;text-align:left;color:inherit}
+.kart:hover{border-color:var(--ana)}
+.kart img{width:46px;height:46px}
+.kart b{display:block;font-size:17px}
+.kart small{color:#5a6675}
+.yildiz{color:#e0a800;letter-spacing:1px}
+.kutu{background:#fff;border:1.5px solid var(--cizgi);border-radius:16px;padding:14px 16px;margin-top:16px}
+.kutu h2{margin:0 0 8px;font-size:18px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kun{text-align:center;color:#5a6675;font-size:14px;margin-top:18px}
+.kun b{color:var(--yaz)}
+.ust{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ust img{width:58px;height:58px}
+.ust h2{margin:0;font-size:26px;color:var(--ana);flex:1}
+.no{background:var(--ana);color:#fff;border-radius:10px;padding:2px 10px;font-weight:700}
+.arac{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--cizgi);border-radius:14px;padding:8px 10px;margin-bottom:12px}
+.arac .renk{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--cizgi);padding:0}
+.arac .renk[aria-pressed=true]{box-shadow:0 0 0 3px var(--ana)}
+.arac label{display:flex;gap:6px;align-items:center;font-weight:700}
+.sayfa{background:#fff;border:1.5px solid var(--cizgi);border-radius:18px;padding:14px 14px 18px}
+.sat{display:flex;align-items:center;gap:8px;margin:2px 0}
+.sat .alan{position:relative;flex:1;min-width:0;touch-action:none}
+.sat .alan svg{display:block;width:100%;height:auto}
+.sat canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sat .yan{display:flex;flex-direction:column;gap:4px}
+.sat .yan button{width:40px;height:34px;border-radius:10px;border:1.5px solid var(--cizgi);background:#fff;font-size:16px;padding:0}
+.sat .yan button:hover{border-color:var(--ana)}
+.sat.bitti .alan{outline:2px solid #9bd3a8;border-radius:6px}
+.sorular{margin-top:16px}
+.soru{background:#f8fbfd;border:1.5px solid var(--cizgi);border-radius:14px;padding:10px 12px;margin:10px 0}
+.soru p{margin:0 0 8px;font-weight:700;font-size:19px;display:flex;gap:8px;align-items:center}
+.soru p button{border:1.5px solid var(--cizgi);background:#fff;border-radius:10px;width:36px;height:32px;padding:0}
+.secs{display:flex;flex-wrap:wrap;gap:8px}
+.secs button{border:2px solid #9aa8b8;background:#fff;border-radius:14px;padding:8px 16px;font-size:19px;font-weight:700;color:var(--yaz)}
+.secs button.dogru{background:#e3f6e8;border-color:#2e9e57;color:#17653a}
+.secs button.yanlis{animation:sars .35s;border-color:var(--kirmizi)}
+@keyframes sars{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.yaz{margin-top:8px;position:relative;touch-action:none}
+.yaz svg{display:block;width:100%;height:auto}
+.yaz canvas{position:absolute;inset:0;width:100%;height:100%}
+.gez{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.mesaj{position:sticky;bottom:12px;z-index:4;margin:12px auto 0;max-width:420px;text-align:center;font-weight:700;font-size:18px;background:#fff;border:2px solid #9bd3a8;border-radius:14px;padding:8px 14px;box-shadow:0 8px 20px rgba(20,50,80,.15)}
+.mesaj:empty{display:none}
+@media (max-width:700px){.raf{grid-template-columns:1fr}.raf .kapak{max-width:300px;margin:0 auto}.ust h2{font-size:21px}.sat .yan button{width:34px}}
+</style></head><body>
+<header><h1 id="baslik">Güzel Yazı Çalışmaları</h1><button class="btn" id="ses" aria-pressed="true">🔊 Ses açık</button></header>
+<main id="ana"></main>
+<div class="mesaj" id="mesaj" role="status" aria-live="polite"></div>
+<script>const VERI=[{"b": "Kırmızı Eldiven", "r": "1f9e4", "c": ["Kar yağıyordu.", "Ece parka gitti.", "Salıncakta bir eldiven vardı.", "Eldiven kırmızıydı.", "Ece etrafına baktı.", "Ali tek eldivenle oynuyordu.", "Ece eldiveni ona verdi."], "s": [["Ece nereye gitti?", "parka", "okula", "eve"], ["Eldiven ne renkti?", "kırmızı", "mavi", "sarı"], ["Ece eldiveni kime verdi?", "Ali'ye", "annesine", "öğretmenine"]]}, {"b": "Minik Tohum", "r": "1f331", "c": ["Efe bir saksı aldı.", "İçine toprak koydu.", "Toprağa bir fasulye ekti.", "Her sabah su verdi.", "Bir gün toprağa baktı.", "Minik bir filiz çıkmıştı.", "Filizin iki yaprağı vardı."], "s": [["Efe ne ekti?", "fasulye", "domates", "çiçek"], ["Efe ne zaman su verdi?", "her sabah", "her akşam", "hiç vermedi"], ["Filizin kaç yaprağı vardı?", "iki", "üç", "bir"]]}, {"b": "Pamuk ve Kutu", "r": "1f431", "c": ["Duru bir kutu buldu.", "Kutuyu yere koydu.", "Pamuk koşarak geldi.", "Kutuya bir pati uzattı.", "Sonra içine atladı.", "Duru kapağı açık bıraktı.", "Pamuk kutuda uyudu."], "s": [["Duru ne buldu?", "bir kutu", "bir top", "bir kalem"], ["Kutuya kim atladı?", "Pamuk", "Duru", "bir kuş"], ["Pamuk nerede uyudu?", "kutuda", "yatakta", "bahçede"]]}, {"b": "Uçan Şapka", "r": "1f9e2", "c": ["Mert sahilde yürüyordu.", "Birden rüzgâr çıktı.", "Mavi şapkası uçtu.", "Şapka bir dala takıldı.", "Mert dala yetişemedi.", "Babası şapkayı aldı.", "Mert şapkasını taktı."], "s": [["Mert nerede yürüyordu?", "sahilde", "parkta", "okulda"], ["Şapka nereye takıldı?", "bir dala", "çatıya", "bir çite"], ["Şapkayı kim aldı?", "babası", "annesi", "Mert"]]}, {"b": "Karlı Bir Gün", "r": "26c4", "c": ["Suna erkenden uyandı.", "Bahçe bembeyazdı.", "Suna iki kar topu yaptı.", "Topları üst üste koydu.", "Burnu için havuç buldu.", "İki zeytinden göz yaptı.", "Kardan adam hazırdı!"], "s": [["Suna kaç kar topu yaptı?", "iki", "üç", "bir"], ["Kardan adamın burnu neydi?", "havuç", "zeytin", "düğme"], ["Suna gözler için ne kullandı?", "zeytin", "havuç", "taş"]]}, {"b": "Simit Kokusu", "r": "1f96f", "c": ["Deniz fırına girdi.", "İçerisi mis gibi kokuyordu.", "Deniz iki simit aldı.", "Eve koştu.", "Bir simidi ablasına verdi.", "Ablası da süt getirdi.", "Birlikte kahvaltı ettiler."], "s": [["Deniz nereden simit aldı?", "fırından", "marketten", "okuldan"], ["Deniz kaç simit aldı?", "iki", "bir", "üç"], ["Sütü kim getirdi?", "ablası", "Deniz", "annesi"]]}, {"b": "Sarı Yaprak", "r": "1f342", "c": ["Elif okuldan dönüyordu.", "Önüne sarı bir yaprak düştü.", "Elif yaprağı eve götürdü.", "Onu bir kâğıda yapıştırdı.", "Altına iki ayak çizdi.", "Bir de gaga ekledi.", "Yaprak bir kuş oldu!"], "s": [["Elif nereden dönüyordu?", "okuldan", "parktan", "marketten"], ["Yaprak ne renkti?", "sarı", "yeşil", "kırmızı"], ["Yaprak neye dönüştü?", "bir kuşa", "bir kelebeğe", "bir çiçeğe"]]}, {"b": "Tık Tık Tık", "r": "1fa9f", "c": ["Ada yatağına girdi.", "Tık tık tık!", "Ses camdan geliyordu.", "Ada perdeyi açtı.", "Dışarıda rüzgâr vardı.", "İnce bir dal cama vuruyordu.", "Ada gülümsedi ve uyudu."], "s": [["Ses nereden geliyordu?", "camdan", "kapıdan", "duvardan"], ["Ada neyi açtı?", "perdeyi", "kapıyı", "dolabı"], ["Cama ne vuruyordu?", "ince bir dal", "yağmur", "bir kuş"]]}, {"b": "Minik Tekne", "r": "26f5", "c": ["Kerem bir kâğıt katladı.", "Minik bir tekne yaptı.", "Tekneyi suya bıraktı.", "Tekne hiç kıpırdamadı.", "Kerem yavaşça üfledi.", "Tekne ileri gitti.", "Bir taşın yanında durdu."], "s": [["Kerem tekneyi neyden yaptı?", "kâğıttan", "tahtadan", "plastikten"], ["Tekne nasıl hareket etti?", "Kerem üfleyince ileri gitti", "rüzgârla uçtu", "suya battı"], ["Tekne nerede durdu?", "bir taşın yanında", "bir ağacın altında", "bir köprüde"]]}, {"b": "Kayıp Nota", "r": "1f3b5", "c": ["Lale flütünü aldı.", "Kardeşi de zilini getirdi.", "İkisi bir şarkı çaldı.", "Lale bir notayı unuttu.", "Kardeşi şarkıyı söyledi.", "Lale notayı hatırladı.", "Şarkıyı baştan çaldılar."], "s": [["Lale hangi çalgıyı aldı?", "flüt", "zil", "davul"], ["Kardeşi ne getirdi?", "zilini", "flütünü", "davulunu"], ["Lale neyi unuttu?", "bir notayı", "şarkının adını", "flütünü"]]}];const RESIM={};const ONLY=false;const PDF='Guzel_Yazi_Calismalari.pdf',HTML='Guzel_Yazi_Calismalari_Etkilesimli.html';</script>
+<script>/* Noktalı yazı satırı (SVG). Hem PDF hem etkileşimli sayfa kullanır. */
+const NS='http://www.w3.org/2000/svg';
+function sv(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+let OLCU=null;
+function genislik(t,F){if(!OLCU){OLCU=sv('svg',{width:10,height:10,style:'position:absolute;left:-9999px;top:0'});document.body.append(OLCU)}
+ const x=sv('text',{'font-family':'Andika','font-size':F});x.textContent=t;OLCU.append(x);const w=x.getComputedTextLength();x.remove();return w}
+// Bir sayfadaki tüm satırlar için ortak harf boyu: en uzun satır sığacak kadar
+function ortakBoy(satirlar,W,maks){const k=Math.max(...satirlar.map(t=>genislik(t,100)))/100;return Math.min(maks,(W-24)/k)}
+// Yazı kılavuz çizgileri + noktalı harfler
+function noktaSatir(t,F,o={}){const W=1000,cap=.725*F,xh=.508*F,ds=.30*F,ust=Math.round(F*.16),taban=ust+cap,H=Math.round(taban+ds+F*.1);
+ const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,class:'ns',preserveAspectRatio:'xMidYMid meet','aria-label':t,role:'img'});
+ s.append(sv('rect',{x:0,y:ust,width:W,height:cap-xh,fill:'#e3f1fb'}));
+ const ln=(y,c,w)=>s.append(sv('line',{x1:0,x2:W,y1:y,y2:y,stroke:c,'stroke-width':w}));
+ ln(ust,'#b9d6ec',1.4);ln(taban-xh,'#cfe2f1',1.2);ln(taban,'#5d7a95',2.2);ln(taban+ds,'#c9d8e6',1.2);
+ const tx=sv('text',{x:o.orta?W/2:12,y:taban,'text-anchor':o.orta?'middle':'start','font-family':'Andika','font-size':F,fill:'none',stroke:'#4f6378','stroke-width':Math.max(1.6,F*.026),'stroke-dasharray':`0 ${(F*.052).toFixed(2)}`,'stroke-linecap':'round','stroke-linejoin':'round'});
+ tx.textContent=t;s.append(tx);s.dataset.h=H;return s}
+// Boş yazı satırı (sorular için)
+function bosSatir(F){const W=1000,cap=.725*F,xh=.508*F,ds=.30*F,ust=Math.round(F*.16),taban=ust+cap,H=Math.round(taban+ds+F*.1);
+ const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,class:'ns bos',preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
+ s.append(sv('rect',{x:0,y:ust,width:W,height:cap-xh,fill:'#e3f1fb'}));
+ const ln=(y,c,w)=>s.append(sv('line',{x1:0,x2:W,y1:y,y2:y,stroke:c,'stroke-width':w}));
+ ln(ust,'#b9d6ec',1.4);ln(taban-xh,'#cfe2f1',1.2);ln(taban,'#5d7a95',2.2);ln(taban+ds,'#c9d8e6',1.2);return s}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+function h(t,a={},...k){const e=document.createElement(t);for(const x in a){const v=a[x];if(v==null||v===false)continue;if(x==='text')e.textContent=v;else if(x==='html')e.innerHTML=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v===true?'':v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e}
+const res=r=>RESIM[r]||('img/'+r+(r==='kapak'?'.jpg':'.webp'));
+/* ---- Ses ---- */
+let ses=true,tts=null,ttsOff=false;
+(async()=>{try{tts=window.claude&&claude.use?await claude.use("tts"):null}catch(_){tts=null}})();
+function sus(){try{tts&&tts.stop().catch(()=>{})}catch(_){}try{speechSynthesis.cancel()}catch(_){}}
+function soyle(t){if(!ses)return;
+ if(tts&&!ttsOff){tts.speak(t,{language:"tr",rate:.85}).catch(e=>{if(e&&e.code==="not_granted")ttsOff=true});return}
+ if(!("speechSynthesis" in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(_){}
+let AC=null;function ton(iyi){if(!ses)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=iyi?880:220;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.35);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.4)}catch(_){}}
+$("ses").onclick=e=>{ses=!ses;e.currentTarget.setAttribute('aria-pressed',ses);e.currentTarget.textContent=ses?'🔊 Ses açık':'🔇 Ses kapalı';if(!ses)sus()};
+let mz=0;function mesaj(t){const m=$('mesaj');m.textContent=t;clearTimeout(mz);mz=setTimeout(()=>m.textContent='',2600)}
+/* ---- İlerleme ---- */
+const AN='gy-ilerleme-v1';let IL={};try{IL=JSON.parse(localStorage.getItem(AN)||'{}')||{}}catch(_){}
+const kaydet=()=>{try{localStorage.setItem(AN,JSON.stringify(IL))}catch(_){}};
+const yildiz=i=>{const o=IL[i]||{};return (o.s||[]).filter(Boolean).length+((o.c||[]).filter(Boolean).length>=7?1:0)};
+/* ---- İndirme ---- */
+let dl=null;(async()=>{try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(_){dl=null}})();
+async function indir(f,btn){if(!dl){const a=h('a',{href:f,download:f,target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove();return}
+ const t=btn.textContent;btn.disabled=true;btn.textContent='Hazırlanıyor…';
+ try{const r=await fetch(f);if(!r.ok)throw 0;await dl.save({filename:f,data:await r.blob()});mesaj('İndirildi.')}catch(e){if(!(e&&e.code==='declined'))mesaj('İndirilemedi. Biraz sonra tekrar dene.')}finally{btn.disabled=false;btn.textContent=t}}
+const KUN=()=>h('p',{class:'kun',html:'Hazırlayan: <b>Elif Yıldıztepe</b> · Öğrenme Pusulası'});
+/* ---- Kalem ---- */
+let RENK='#1f6fd1',KAL=6;
+function cizimAlani(svg,anahtar,bitince){const kap=h('div',{class:'alan'},svg);const cv=h('canvas');kap.append(cv);let ctx,ciz=false,son=null,uz=0;
+ const boy=()=>{const r=kap.getBoundingClientRect(),d=devicePixelRatio||1;const eski=cv.width?cv.toDataURL():null;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);ctx=cv.getContext('2d');ctx.scale(d,d);ctx.lineCap='round';ctx.lineJoin='round';if(eski){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,r.width,r.height);im.src=eski}};
+ const nok=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(!ctx)boy();ciz=true;son=nok(e);cv.setPointerCapture(e.pointerId);ctx.strokeStyle=RENK;ctx.lineWidth=KAL;ctx.beginPath();ctx.arc(son[0],son[1],KAL/2,0,7);ctx.fillStyle=RENK;ctx.fill();e.preventDefault()});
+ cv.addEventListener('pointermove',e=>{if(!ciz)return;const p=nok(e);ctx.strokeStyle=RENK;ctx.lineWidth=KAL;ctx.beginPath();ctx.moveTo(son[0],son[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();uz+=Math.hypot(p[0]-son[0],p[1]-son[1]);son=p;e.preventDefault()});
+ const bit=()=>{if(!ciz)return;ciz=false;if(uz>kap.clientWidth*0.9&&bitince){bitince();}};
+ cv.addEventListener('pointerup',bit);cv.addEventListener('pointercancel',bit);
+ new ResizeObserver(()=>boy()).observe(kap);
+ kap.temizle=()=>{if(ctx)ctx.clearRect(0,0,cv.width,cv.height);uz=0};return kap}
+/* ---- Raf ---- */
+function raf(){document.title='Güzel Yazı Çalışmaları (Etkileşimli)';$('baslik').textContent='Güzel Yazı Çalışmaları';const a=$('ana');a.replaceChildren();
+ const liste=h('div',{class:'liste'},VERI.map((m,i)=>h('button',{class:'kart',onclick:()=>location.hash='#metin-'+(i+1)},h('img',{src:res(m.r),alt:''}),h('span',{},h('small',{text:String(i+1).padStart(2,'0')+'. çalışma'}),h('b',{text:m.b}),h('span',{class:'yildiz',text:'★'.repeat(yildiz(i))+'☆'.repeat(4-yildiz(i))})))));
+ a.append(h('div',{class:'raf'},h('img',{class:'kapak',src:res('kapak'),alt:'Güzel Yazı Çalışmaları kapağı'}),h('div',{},
+  h('p',{style:'margin:0 0 12px;font-size:18px',text:'10 metin, 30 soru. Bir metin seç: noktaların üzerinden parmağınla ya da kalemle geç, cümleleri dinle, soruları cevapla.'}),liste,
+  ONLY?null:h('div',{class:'kutu'},h('h2',{text:'İndir'}),h('div',{class:'dl'},h('button',{class:'btn dolu',text:'⬇ PDF (yazdırmak için)',onclick:e=>indir(PDF,e.currentTarget)}),h('button',{class:'btn',text:'⬇ Etkileşimli dosya (internetsiz)',onclick:e=>indir(HTML,e.currentTarget)}))))),KUN());
+ window.scrollTo(0,0)}
+/* ---- Metin ---- */
+function metin(i){const m=VERI[i];if(!m)return raf();IL[i]=IL[i]||{c:[],s:[]};const o=IL[i];document.title=m.b+' – Güzel Yazı';$('baslik').textContent='Güzel Yazı Çalışmaları';const a=$('ana');a.replaceChildren();
+ a.append(h('div',{class:'ust'},h('span',{class:'no',text:String(i+1).padStart(2,'0')}),h('h2',{text:m.b}),h('img',{src:res(m.r),alt:''})));
+ const renkler=[['#1f6fd1','mavi'],['#d0342c','kırmızı'],['#1d8a4a','yeşil'],['#6b3fb5','mor']];
+ const rb=renkler.map(([c,ad])=>h('button',{class:'renk',style:'background:'+c,'aria-label':ad+' kalem','aria-pressed':String(c===RENK),onclick:e=>{RENK=c;rb.forEach(b=>b.setAttribute('aria-pressed',String(b===e.currentTarget)))}}));
+ const alanlar=[];
+ a.append(h('div',{class:'arac'},h('button',{class:'btn dolu',text:'🔊 Metni dinle',onclick:()=>soyle(m.b+'. '+m.c.join(' '))}),h('span',{style:'flex:1'}),h('span',{text:'Kalem:'}),...rb,
+  h('label',{},'Kalınlık',h('input',{type:'range',min:3,max:14,value:KAL,oninput:e=>KAL=+e.target.value})),h('button',{class:'btn',text:'🧽 Hepsini sil',onclick:()=>{alanlar.forEach(x=>x.temizle());document.querySelectorAll('.sat').forEach(s=>s.classList.remove('bitti'))}})));
+ const F=ortakBoy([m.b,...m.c],1000,78);const sy=h('div',{class:'sayfa'});
+ const satir=(t,k,orta)=>{const s=h('div',{class:'sat'+(k>=0&&o.c[k]?' bitti':'')});const al=cizimAlani(noktaSatir(t,F,{orta}),k,()=>{if(k<0)return;s.classList.add('bitti');if(!o.c[k]){o.c[k]=1;kaydet();ton(true);if(o.c.filter(Boolean).length>=7)mesaj('Harika! Bütün cümleleri yazdın. ⭐');else mesaj('Aferin!')}});alanlar.push(al);
+  s.append(al,h('span',{class:'yan'},h('button',{title:'Dinle','aria-label':'Cümleyi dinle',text:'🔊',onclick:()=>soyle(t)}),h('button',{title:'Sil','aria-label':'Satırı sil',text:'↺',onclick:()=>{al.temizle();s.classList.remove('bitti')}})));return s};
+ sy.append(satir(m.b,-1,1));m.c.forEach((c,k)=>sy.append(satir(c,k)));
+ const sr=h('div',{class:'sorular'},h('h3',{style:'margin:0;color:var(--ana)',text:'Soruları cevapla'}));
+ m.s.forEach((q,j)=>{const sec=[q[1],q[2],q[3]].sort(()=>Math.random()-.5);const kutu=h('div',{class:'secs'});
+  sec.forEach(x=>{const b=h('button',{text:x,onclick:()=>{if(x===q[1]){[...kutu.children].forEach(c=>c.classList.remove('yanlis'));b.classList.add('dogru');ton(true);soyle('Aferin! '+x);if(!o.s[j]){o.s[j]=1;kaydet()}mesaj('Doğru! ⭐')}else{b.classList.remove('yanlis');void b.offsetWidth;b.classList.add('yanlis');ton(false);soyle('Tekrar dene')}}});if(o.s[j]&&x===q[1])b.classList.add('dogru');kutu.append(b)});
+  const yz=h('div',{class:'yaz'});const yal=cizimAlani(bosSatir(70),-1);yz.append(yal);
+  sr.append(h('div',{class:'soru'},h('p',{},h('button',{'aria-label':'Soruyu dinle',text:'🔊',onclick:()=>soyle(q[0])}),(j+1)+'. '+q[0]),kutu,h('small',{style:'color:#5a6675',text:'Cevabını aşağıdaki satıra da yazabilirsin.'}),yz))});
+ sy.append(sr);a.append(sy);
+ a.append(h('div',{class:'gez'},h('button',{class:'btn',text:'◀ Önceki',disabled:i===0,onclick:()=>location.hash='#metin-'+i}),h('button',{class:'btn',text:'Tüm metinler',onclick:()=>location.hash='#'}),h('button',{class:'btn dolu',text:i===VERI.length-1?'Bitir ★':'Sonraki ▶',onclick:()=>location.hash=i===VERI.length-1?'#':'#metin-'+(i+2)})),KUN());
+ window.scrollTo(0,0)}
+function yol(){sus();const m=location.hash.match(/^#metin-(\d+)/);m?metin(+m[1]-1):raf()}
+addEventListener('hashchange',yol);
+(document.fonts?document.fonts.load('40px Andika').then(()=>document.fonts.ready):Promise.resolve()).then(yol,yol);
+</script></body></html>

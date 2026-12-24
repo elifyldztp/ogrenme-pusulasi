@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etkinlik · Öğrenme Pusulası</title>
+<link rel="icon" href="/pusula.svg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#eef4f7;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12334c}
+#kap{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#ust{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border-bottom:1px solid #d6e2ea;flex-wrap:wrap}
+#ust h1{flex:1 1 200px;margin:0;font-size:17px;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ust h1 small{display:block;font-weight:400;font-size:12.5px;color:#5a6675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b{font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border-radius:12px;border:2px solid #12334c;background:#fff;color:#12334c;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b.dolu{background:#12334c;color:#fff}
+.b:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+#cerceve{flex:1;border:0;width:100%;background:#fff;display:block}
+.menu{position:relative}
+.menu .liste{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:#fff;border:1.5px solid #c9d6df;border-radius:14px;box-shadow:0 14px 34px rgba(20,40,80,.2);padding:8px;min-width:270px;max-width:calc(100vw - 20px)}
+.menu .liste[hidden]{display:none}
+.menu .liste b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5a6675;padding:6px 8px 4px}
+.satir{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:10px}
+.satir:hover{background:#f1f6f9}
+.satir span{flex:1;font-size:15px}
+.satir a,.satir button{font:inherit;font-size:13.5px;font-weight:700;padding:6px 10px;border-radius:9px;border:1.5px solid #12334c;background:#fff;color:#12334c;text-decoration:none;cursor:pointer}
+#pdfKatman{position:fixed;inset:0;z-index:50;background:rgba(10,25,40,.82);display:flex;flex-direction:column}
+#pdfKatman[hidden]{display:none}
+#pdfUst{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#fff;flex-wrap:wrap}
+#pdfUst strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pdfSayfalar{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px;-webkit-overflow-scrolling:touch}
+#pdfSayfalar canvas{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35);max-width:100%;height:auto}
+#pdfDurum{color:#fff;font-weight:700;padding:20px;text-align:center}
+#yok{max-width:620px;margin:60px auto;padding:20px;background:#fff;border-radius:16px;text-align:center}
+@media (max-width:640px){#ust{padding:6px}.b{padding:8px 10px;font-size:14px}.b .y{display:none}#ust h1{flex-basis:100%;order:-1}}
+@media print{#ust{display:none}}
+</style>
+</head>
+<body>
+<div id="kap">
+  <div id="ust">
+    <a class="b" href="/" aria-label="Ana sayfaya dön">🏠 <span class="y">Ana sayfa</span></a>
+    <h1 id="ad">Etkinlik<small id="alt"></small></h1>
+    <button class="b" id="yenile" type="button" aria-label="Etkinliği yeniden başlat">↻ <span class="y">Yeniden başlat</span></button>
+    <div class="menu"><button class="b" id="pdfDugme" type="button" aria-haspopup="true" aria-expanded="false">📄 <span class="y">PDF</span></button><div class="liste" id="pdfListe" hidden></div></div>
+    <div class="menu"><button class="b" id="cdDugme" type="button" aria-haspopup="true" aria-expanded="false">⬇ <span class="y">İnternetsiz</span></button><div class="liste" id="cdListe" hidden></div></div>
+    <button class="b dolu" id="tam" type="button" aria-label="Tam ekran">⛶ <span class="y">Tam ekran</span></button>
+  </div>
+  <iframe id="cerceve" title="Etkileşimli etkinlik" allow="fullscreen; autoplay; clipboard-write" allowfullscreen></iframe>
+</div>
+<div id="pdfKatman" hidden role="dialog" aria-modal="true" aria-label="PDF görüntüleyici">
+  <div id="pdfUst"><strong id="pdfAd"></strong><a class="b" id="pdfIndir" download>⬇ İndir</a><a class="b" id="pdfYeni" target="_blank" rel="noopener">↗ Yeni sekmede aç</a><button class="b dolu" id="pdfKapat" type="button">✕ Kapat</button></div>
+  <div id="pdfSayfalar"><div id="pdfDurum">PDF yükleniyor…</div></div>
+</div>
+<script src="/etkinlik-listesi.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search), kod = q.get('e') || '', E = (window.ETKINLIKLER || {})[kod];
+if (!E) { document.body.innerHTML = '<div id="yok"><h1>Etkinlik bulunamadı</h1><p>Aradığınız etkinlik taşınmış olabilir.</p><p><a class="b dolu" href="/">Ana sayfaya dön</a></p></div>'; return; }
+const kok = '/etkinlik/' + kod + '/';
+document.title = E.ad + ' · Öğrenme Pusulası';
+$('ad').firstChild.textContent = E.ad; $('alt').textContent = 'Hazırlayan: ' + E.hazirlayan;
+const cer = $('cerceve');
+const ac = () => { cer.src = kok + 'index.html' + (location.hash || ''); };
+ac();
+// Etkinlik içinde bölüm değişince adres çubuğu da güncellensin (paylaşılabilir bağlantı)
+cer.addEventListener('load', () => { try { const w = cer.contentWindow; const es = () => { const h = w.location.hash; if (h !== location.hash) history.replaceState(null, '', location.pathname + location.search + h); }; w.addEventListener('hashchange', es); es(); } catch (_) {} });
+$('yenile').onclick = () => { try { cer.contentWindow.location.reload(); } catch (_) { ac(); } };
+// Tam ekran (iPhone'da tarayıcı tam ekranı desteklemezse etkinliği yeni sekmede açar)
+$('tam').onclick = async () => {
+  const k = $('kap');
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    if (k.requestFullscreen) await k.requestFullscreen(); else if (k.webkitRequestFullscreen) k.webkitRequestFullscreen(); else throw 0;
+  } catch (_) { window.open(cer.src, '_blank', 'noopener'); }
+};
+const tamDurum = () => { const t = !!(document.fullscreenElement || document.webkitFullscreenElement); $('tam').innerHTML = t ? '✕ <span class="y">Tam ekrandan çık</span>' : '⛶ <span class="y">Tam ekran</span>'; };
+document.addEventListener('fullscreenchange', tamDurum); document.addEventListener('webkitfullscreenchange', tamDurum);
+// Açılır menüler
+function menu(d, l, doldur) {
+  doldur(l);
+  d.onclick = e => { e.stopPropagation(); const a = l.hidden; document.querySelectorAll('.liste').forEach(x => x.hidden = true); document.querySelectorAll('[aria-expanded]').forEach(x => x.setAttribute('aria-expanded', 'false')); l.hidden = !a; d.setAttribute('aria-expanded', String(a)); };
+}
+document.addEventListener('click', e => { if (!e.target.closest('.liste')) document.querySelectorAll('.liste').forEach(x => x.hidden = true); });
+const satir = (ad, ...kids) => { const s = document.createElement('div'); s.className = 'satir'; const t = document.createElement('span'); t.textContent = ad; s.append(t, ...kids); return s; };
+const bag = (txt, href, ek) => { const a = document.createElement('a'); a.textContent = txt; a.href = href; Object.assign(a, ek || {}); return a; };
+if (E.pdf && E.pdf.length) menu($('pdfDugme'), $('pdfListe'), l => {
+  const b = document.createElement('b'); b.textContent = 'Yazdırılabilir PDF'; l.append(b);
+  E.pdf.forEach(([ad, f]) => { const g = document.createElement('button'); g.type = 'button'; g.textContent = 'Görüntüle'; g.onclick = () => { l.hidden = true; pdfAc(ad, kok + f); }; l.append(satir(ad, g, bag('İndir', kok + f, { download: f }))); });
+}); else $('pdfDugme').parentNode.hidden = true;
+if (E.cevrimdisi && E.cevrimdisi.length) menu($('cdDugme'), $('cdListe'), l => {
+  const b = document.createElement('b'); b.textContent = 'İnternetsiz kullanım'; l.append(b);
+  const n = document.createElement('div'); n.className = 'satir'; n.innerHTML = '<span style="font-size:13px;color:#5a6675">Dosyayı indirin; internet olmadan bilgisayarda, tablette ya da akıllı tahtada açılır.</span>'; l.append(n);
+  E.cevrimdisi.forEach(([ad, f]) => l.append(satir(ad, bag('İndir', kok + f, { download: f }))));
+}); else $('cdDugme').parentNode.hidden = true;
+// Site içinde PDF görüntüleyici (pdf.js) – Android ve akıllı tahtada da çalışır
+let pdfjs = null, sira = 0;
+function yukle(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); }); }
+async function pdfAc(ad, url) {
+  const my = ++sira, k = $('pdfKatman'), sy = $('pdfSayfalar');
+  $('pdfAd').textContent = ad; $('pdfIndir').href = url; $('pdfIndir').setAttribute('download', url.split('/').pop()); $('pdfYeni').href = url;
+  sy.replaceChildren(Object.assign(document.createElement('div'), { id: 'pdfDurum', textContent: 'PDF yükleniyor…' }));
+  k.hidden = false; $('pdfKapat').focus();
+  try {
+    if (!pdfjs) { await yukle('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'); pdfjs = window.pdfjsLib; pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }
+    const doc = await pdfjs.getDocument(url).promise; if (my !== sira) return;
+    sy.replaceChildren();
+    const gen = Math.min(sy.clientWidth - 24, 1000), dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (let i = 1; i <= doc.numPages; i++) {
+      const p = await doc.getPage(i); if (my !== sira || k.hidden) return;
+      const v0 = p.getViewport({ scale: 1 }), s = gen / v0.width, v = p.getViewport({ scale: s * dpr });
+      const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; c.style.width = (v.width / dpr) + 'px'; c.setAttribute('aria-label', 'Sayfa ' + i);
+      sy.append(c); await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise;
+    }
+  } catch (e) { sy.replaceChildren(Object.assign(document.createElement('div'), { id: 'pdfDurum', textContent: 'PDF burada gösterilemedi. “Yeni sekmede aç” ya da “İndir” düğmesini kullanın.' })); }
+}
+const kapat = () => { $('pdfKatman').hidden = true; sira++; };
+$('pdfKapat').onclick = kapat;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pdfKatman').hidden) kapat(); });
+})();
+</script>
+</body>
+</html>
