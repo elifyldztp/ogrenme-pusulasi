@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1. Sınıf Hayat Bilgisi Ev Ödevleri – 23 Konu, 115 Etkinlik</title>
+<style>
+.ogr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:3px solid var(--k);border-radius:18px;padding:10px 14px;margin:12px 0}.ogr input{font:inherit;font-size:20px;padding:8px 12px;border:3px solid var(--k);border-radius:12px;min-width:0;flex:1 1 200px}.kimlik{display:flex;gap:14px;flex-wrap:wrap;color:var(--g);font-weight:700;margin:4px 0}.ev{background:var(--a);border-radius:20px;padding:16px 18px;font-size:clamp(20px,2.6vw,24px);font-weight:700;line-height:1.5}.ev .ik{font-size:54px;float:left;margin:0 14px 6px 0;line-height:1}.metinsec{font-size:clamp(30px,5vw,48px);font-weight:900;color:var(--t);min-height:120px;display:grid;place-items:center}
+:root{--t:#0f5e63;--a:#e2f2f1;--s:#ffd965;--s2:#fff6d8;--m:#1f2d33;--g:#5b6b72;--k:#d4e2e4;--y:#17803d;--r:#b3261e;--bg:#f4f9f9}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--m);font:19px/1.45 "Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:52px;padding:10px 18px;font-weight:800;background:var(--t);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;transition:transform .12s,background .2s,border-color .2s,box-shadow .2s}
+button:active{transform:scale(.97)}
+button.ac{background:#fff;color:var(--t);border:3px solid var(--t)}
+button.sr{background:var(--s);color:var(--m)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid #f2a900;outline-offset:3px}
+.kap{max-width:1040px;margin:0 auto;padding:12px 16px 30px}
+.ust{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.logo{font-weight:900;color:var(--t);display:flex;gap:10px;align-items:center}
+.logo b{background:var(--t);color:#fff;border-radius:999px;padding:3px 14px}
+.ustd{display:flex;gap:8px;flex-wrap:wrap}.ustd button{min-height:44px;padding:6px 14px;font-size:16px}
+h1{font-size:clamp(30px,5vw,48px);margin:10px 0 2px;line-height:1.1}
+h2{font-size:clamp(26px,3.6vw,36px);margin:4px 0;line-height:1.15}
+.alt{color:var(--g)}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.konu{background:#fff;border:3px solid var(--k);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:stretch;gap:6px;color:var(--m);text-align:left;font-weight:800}
+.konu:hover{border-color:var(--t);box-shadow:0 6px 18px #0002}
+.konu .ust2{display:flex;gap:8px;align-items:center}
+.konu .no{background:var(--t);color:#fff;border-radius:9px;padding:1px 9px;font-weight:900}
+.konu img{width:100%;height:110px;object-fit:contain;border-radius:12px;background:#f7fbfb}
+.konu .ad{font-size:19px;line-height:1.2}
+.ilerleme{display:flex;gap:4px}.ilerleme i{flex:1;height:8px;border-radius:4px;background:var(--k)}.ilerleme i.ok{background:var(--y)}
+.not{background:var(--s2);border-radius:18px;padding:12px 16px;margin:12px 0}
+.adimlar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.adimlar button{min-width:52px;min-height:46px;padding:4px 10px;background:#fff;color:var(--t);border:3px solid var(--k)}
+.adimlar button[aria-current=step]{border-color:var(--t);background:var(--t);color:#fff}
+.adimlar button.ok{border-color:var(--y);background:#e6f6ec;color:var(--y)}
+.sahne{background:#fff;border:3px solid var(--k);border-radius:24px;padding:16px;min-height:340px;position:relative;overflow:hidden}
+.soru{display:flex;gap:12px;align-items:flex-start;font-size:clamp(22px,3vw,28px);font-weight:900;margin:0 0 14px}
+.soru .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-size:22px}
+.soru .dinle{flex:none;min-height:44px;padding:4px 12px;margin-left:auto}
+.giris{display:flex;gap:16px;align-items:center;background:var(--a);border-radius:18px;padding:12px 16px;margin-bottom:14px;font-size:20px;font-weight:700}
+.giris img{width:120px;height:120px;object-fit:contain;flex:none;background:#fff;border-radius:14px}
+.secenekler{display:grid;gap:12px}
+.s2{grid-template-columns:1fr 1fr}.s3{grid-template-columns:repeat(3,1fr)}
+.sec{background:#fff;color:var(--m);border:3px solid var(--k);border-radius:20px;min-height:84px;font-size:clamp(20px,2.6vw,26px);display:flex;flex-direction:column;gap:8px;padding:12px}
+.sec .h{width:40px;height:40px;border-radius:50%;border:3px solid var(--t);color:var(--t);display:grid;place-items:center;font-size:18px;flex:none}
+.sec.yatay{flex-direction:row;justify-content:flex-start;text-align:left}
+.sec img{width:100%;max-width:200px;aspect-ratio:1;object-fit:contain}
+.sec.sec-i{border-color:#f2a900;box-shadow:0 0 0 5px #f2a90044}
+.sec.dogru{border-color:var(--y);background:#e6f6ec}
+.sec.yanlis{border-color:var(--r);animation:salla .4s}
+.sec.gosterge{border-color:var(--y);border-style:dashed}
+@keyframes salla{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.esle{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1.3fr);gap:12px 0;align-items:center;position:relative}
+.esle .sol,.esle .sag{background:#fff;border:3px solid var(--k);border-radius:18px;min-height:96px;color:var(--m);font-size:clamp(19px,2.4vw,24px);padding:8px 12px}
+.esle .sol img{width:88px;height:88px;object-fit:contain}
+.esle .sol .rk{font-size:28px;font-weight:900;color:var(--t)}
+.esle .sag{justify-content:flex-start;text-align:left}
+.esle svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rozet{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;color:#fff;font-weight:900;font-size:17px}
+.dy{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--k)}
+.dy:last-child{border-bottom:0}
+.dy .c{font-size:clamp(20px,2.5vw,24px);font-weight:800;display:flex;gap:10px;align-items:center}
+.dy .b{display:flex;gap:8px}
+.dy .b button{min-width:110px;background:#fff;border:3px solid currentColor}
+.dy .b .d{color:var(--y)}.dy .b .yy{color:var(--r)}
+.dy .b button.dogru{background:var(--y);color:#fff;border-color:var(--y)}.dy .b button.yanlis{animation:salla .4s;background:#fde8e6}
+.sira{display:grid;gap:12px}
+.sira button{background:#fff;color:var(--m);border:3px solid var(--k);border-radius:18px;justify-content:flex-start;text-align:left;font-size:clamp(20px,2.5vw,24px);min-height:76px}
+.sira .kut{flex:none;width:54px;height:54px;border-radius:12px;border:3px solid var(--t);display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--t)}
+.sira button.dolu .kut{background:var(--t);color:#fff}
+.sira button.dogru{border-color:var(--y);background:#e6f6ec}.sira button.dogru .kut{background:var(--y);border-color:var(--y)}
+.cizim{border:3px solid var(--k);border-radius:18px;background:#fff;touch-action:none;width:100%;height:340px;display:block;cursor:crosshair}
+.renkler{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.renkler button.rn{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--k)}
+.renkler button.rn[aria-pressed=true]{box-shadow:0 0 0 4px var(--m)}
+.alt-cubuk{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.geri{min-height:1.6em;text-align:center;font-weight:900;font-size:clamp(20px,2.6vw,26px);margin:12px 0 0}
+.geri.ok{color:var(--y)}.geri.no{color:var(--r)}
+.yildiz{font-size:24px;letter-spacing:2px}
+.afiyet{position:absolute;inset:0;display:grid;place-items:center;background:#ffffffe0;z-index:5;text-align:center;animation:belir .3s}
+.afiyet div{font-size:clamp(30px,5vw,48px);font-weight:900;color:var(--y)}
+@keyframes belir{from{opacity:0}to{opacity:1}}
+.ayak{margin-top:24px;padding-top:12px;border-top:2px solid var(--k);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--g);font-size:15px}
+.ayak b{color:var(--t)}
+#konf{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(max-width:700px){.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.sec{padding:6px;min-height:70px}.esle{grid-template-columns:minmax(0,.8fr) 26px minmax(0,1.4fr)}.esle .sag{font-size:17px;padding:6px 8px;gap:6px;overflow-wrap:anywhere}.esle .sol{padding:4px}.esle .sol .rk{font-size:20px;overflow-wrap:anywhere}.ustd button{min-height:40px;padding:4px 10px;font-size:14px}.esle .sol img{width:64px;height:64px}.dy{grid-template-columns:1fr}.giris{flex-direction:column;text-align:center}.soru{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="konf"></canvas>
+<div class="kap">
+  <div class="ust">
+    <div class="logo"><b>EV ÖDEVİ</b> 1. Sınıf · Hayat Bilgisi</div>
+    <div class="ustd">
+      <button class="ac" id="bEv" type="button">⌂ Konular</button>
+      <button class="ac" id="bOgr" type="button" aria-pressed="false">👩‍🏫 Öğretmen modu: kapalı</button>
+      <button class="ac" id="bSes" type="button" aria-pressed="true">🔊 Ses açık</button>
+    </div>
+  </div>
+  <main id="ana"></main>
+  <div class="ayak"><span>Öğrenme Pusulası · 1. Sınıf Hayat Bilgisi Ev Ödevleri · 23 konu, 115 etkinlik</span><span>Hazırlayan: <b>Elif Yıldıztepe</b></span></div>
+</div>
+<script>
+const R = {"e02_21": "r/e02_21.jpg", "e16_21": "r/e16_21.jpg", "e01_1a": "r/e01_1a.jpg", "e18_1b": "r/e18_1b.jpg", "e02_20": "r/e02_20.jpg", "e09_21": "r/e09_21.jpg", "e13_20": "r/e13_20.jpg", "e05_20": "r/e05_20.jpg", "e20_21": "r/e20_21.jpg", "e01_20": "r/e01_20.jpg", "e04_20": "r/e04_20.jpg", "e10_1a": "r/e10_1a.jpg", "e19_20": "r/e19_20.jpg", "e09_20": "r/e09_20.jpg", "e18_21": "r/e18_21.jpg", "e05_21": "r/e05_21.jpg", "e07_1b": "r/e07_1b.jpg", "e12_20": "r/e12_20.jpg", "e10_21": "r/e10_21.jpg", "e20_20": "r/e20_20.jpg", "e06_20": "r/e06_20.jpg", "e20_1a": "r/e20_1a.jpg", "e11_1a": "r/e11_1a.jpg", "e21_20": "r/e21_20.jpg", "e21_1a": "r/e21_1a.jpg", "e07_20": "r/e07_20.jpg", "e02_1a": "r/e02_1a.jpg", "e06_21": "r/e06_21.jpg", "e23_20": "r/e23_20.jpg", "e17_1a": "r/e17_1a.jpg", "e04_1a": "r/e04_1a.jpg", "e20_1b": "r/e20_1b.jpg", "e08_21": "r/e08_21.jpg", "e02_1b": "r/e02_1b.jpg", "e23_1a": "r/e23_1a.jpg", "e03_1a": "r/e03_1a.jpg", "e03_20": "r/e03_20.jpg", "e21_1b": "r/e21_1b.jpg", "e09_1a": "r/e09_1a.jpg", "e13_1b": "r/e13_1b.jpg", "e11_1b": "r/e11_1b.jpg", "e21_21": "r/e21_21.jpg", "e01_1b": "r/e01_1b.jpg", "e11_20": "r/e11_20.jpg", "e10_1b": "r/e10_1b.jpg", "e01_21": "r/e01_21.jpg", "e05_1a": "r/e05_1a.jpg", "e05_1b": "r/e05_1b.jpg", "e19_21": "r/e19_21.jpg", "e23_1b": "r/e23_1b.jpg", "e22_1a": "r/e22_1a.jpg", "e22_1b": "r/e22_1b.jpg", "e22_20": "r/e22_20.jpg", "e23_21": "r/e23_21.jpg", "e04_1b": "r/e04_1b.jpg", "e12_21": "r/e12_21.jpg", "e07_21": "r/e07_21.jpg", "e17_21": "r/e17_21.jpg", "e10_20": "r/e10_20.jpg", "e08_20": "r/e08_20.jpg", "e06_1a": "r/e06_1a.jpg", "e04_21": "r/e04_21.jpg", "e17_1b": "r/e17_1b.jpg", "e16_1a": "r/e16_1a.jpg", "e18_20": "r/e18_20.jpg", "e03_1b": "r/e03_1b.jpg", "e13_1a": "r/e13_1a.jpg", "e07_1a": "r/e07_1a.jpg", "e22_21": "r/e22_21.jpg", "e11_21": "r/e11_21.jpg", "e16_1b": "r/e16_1b.jpg", "e16_20": "r/e16_20.jpg", "e13_21": "r/e13_21.jpg", "e03_21": "r/e03_21.jpg", "e18_1a": "r/e18_1a.jpg", "e17_20": "r/e17_20.jpg", "e06_1b": "r/e06_1b.jpg", "e19_1a": "r/e19_1a.jpg", "e15_20": "r/e15_20.jpg", "e09_1b": "r/e09_1b.jpg", "e19_1b": "r/e19_1b.jpg"};
+const KONULAR = [{"no": "01", "ad": "Tanışalım", "q1": {"s": "Yeni bir arkadaşına uzaktan nasıl selam verirsin?", "o": [{"r": "e01_1a", "t": "El sallarım."}, {"r": "e01_1b", "t": "Ağlarım."}], "c": 0}, "q2": {"sol": [{"r": "e01_20"}, {"r": "e01_21"}], "sag": ["Selam veriyorum", "Gülümsüyorum"], "c": [0, 1]}, "q3": {"s": "Tanışırken karşımdakini dinlerim.", "c": true}, "q4": "Bir oyuncağa ad ver. Onunla ilk kez karşılaşıyormuş gibi selamlaş. Sonra kendi adını söyle veya göster.", "q5": "Oyuncağını çiz. Ona verdiğin adı anlat.", "gr": "e01_1a", "grt": null}, {"no": "02", "ad": "Okulumu geziyorum", "q1": {"s": "Okulda kitap ödünç almak istiyorsun. Hangi yere gidersin?", "o": [{"r": "e02_1a", "t": "Yemekhane"}, {"r": "e02_1b", "t": "Kütüphane"}], "c": 1}, "q2": {"sol": [{"r": "e02_20"}, {"r": "e02_21"}], "sag": ["Yemek yerim.", "Kitap okurum."], "c": [1, 0]}, "q3": {"s": "Kütüphanede yüksek sesle konuşurum.", "c": false}, "q4": "Evde bir yeri sınıf, bir yeri kütüphane seç. Bir kitabı kütüphaneden sınıfa götürme oyunu oyna.", "q5": "Okulunda sevdiğin bir yeri çiz veya tarif et.", "gr": "e02_1b", "grt": null}, {"no": "03", "ad": "Sınıf kurallarımız", "q1": {"s": "Arkadaşın konuşuyor. Söz almak için ne yaparsın?", "o": [{"r": "e03_1a", "t": "Telefonla oynarım."}, {"r": "e03_1b", "t": "El kaldırırım."}], "c": 1}, "q2": {"sol": [{"r": "e03_20"}, {"r": "e03_21"}], "sag": ["Çantamı asarım.", "Kitabı rafa koyarım."], "c": [0, 1]}, "q3": {"s": "Sıra beklerken öne geçerim.", "c": false}, "q4": "Bir yakınınla sırayla konuş. Elinde kalem olan konuşsun. Sözün bitince kalemi ona ver.", "q5": "Sıra beklediğin başka bir durumu göster.", "gr": "e03_1b", "grt": null}, {"no": "04", "ad": "Kendimi tanıyorum", "q1": {"s": "Sevdiğin bir oyunu kazandın. Hangi yüz sevinci anlatır?", "o": [{"r": "e04_1a", "t": "Üzgün"}, {"r": "e04_1b", "t": "Mutlu"}], "c": 1}, "q2": {"sol": [{"r": "e04_20"}, {"r": "e04_21"}], "sag": ["Üzgünüm.", "Sevinçliyim."], "c": [0, 1]}, "q3": {"s": "Arkadaşımla farklı şeylere sevinebiliriz.", "c": true}, "q4": "Bir yakınından bir duyguyu yüzüyle göstermesini iste. Hangi duygu olduğunu tahmin et. Sonra sıra sende.", "q5": "Bugünkü duygunu yüzünle göster veya çiz.", "gr": "e04_1b", "grt": null}, {"no": "05", "ad": "Günlük bakımım", "q1": {"s": "Ellerini duruladın. Şimdi neye ihtiyacın var?", "o": [{"r": "e05_1a", "t": "Havlu"}, {"r": "e05_1b", "t": "Sabun"}], "c": 0}, "q2": {"sol": [{"r": "e05_20"}, {"r": "e05_21"}], "sag": ["Suyla durularım.", "Sabunla köpürtürüm."], "c": [0, 1]}, "q3": {"s": "Yemekten önce ellerimi yıkarım.", "c": true}, "q4": "Yemekten önce ellerini yıka. Islatma, sabunlama, durulama ve kurulama adımlarını bir yakınına göster.", "q5": "Elini yıkarken kullandığın iki şeyi çiz veya söyle.", "gr": "e05_1a", "grt": null}, {"no": "06", "ad": "Benim alanım", "q1": {"s": "Bir arkadaşın sarılmak istemiyor. Ne yapabilirsin?", "o": [{"r": "e06_1a", "t": "Elini tutmalıyım."}, {"r": "e06_1b", "t": "El sallayabilirim."}], "c": 1}, "q2": {"sol": [{"r": "e06_20"}, {"r": "e06_21"}], "sag": ["El sıkışmak", "El sallamak"], "c": [0, 1]}, "q3": {"s": "Herkes sarılmak zorundadır.", "c": false}, "q4": "Bir yakınına nasıl selamlaşmak istediğini sor. İkinizin de istediği bir selamlaşma yolu seçin.", "q5": "Kendi selamlaşma işaretini çiz veya göster.", "gr": "e06_1b", "grt": null}, {"no": "07", "ad": "Yaya ışıkları", "q1": {"s": "Hangi yaya ışığı yanınca kaldırımda beklersin?", "o": [{"r": "e07_1a", "t": "Yeşil"}, {"r": "e07_1b", "t": "Kırmızı"}], "c": 1}, "q2": {"sol": [{"r": "e07_20"}, {"r": "e07_21"}], "sag": ["Beklerim.", "Yolu kontrol ederim."], "c": [0, 1]}, "q3": {"s": "Kırmızı ışık yanarken yola çıkarım.", "c": false}, "q4": "Evde yol oyunu oynayın. Bir yetişkin yukarıdaki ışıklardan birini göstersin. Kırmızıda bekle. Yeşilde birlikte yolu kontrol etme hareketi yapın.", "q5": "Durmayı anlatan ışığı çiz veya rengini söyle.", "gr": "e07_1b", "grt": null}, {"no": "08", "ad": "Acil yardım numarası", "q1": {"s": "Gerçek bir acil durumda hangi numara aranır?", "o": [{"t": "121"}, {"t": "112"}], "c": 1}, "q2": {"sol": [{"r": "e08_20"}, {"r": "e08_21"}], "sag": ["Arama yaparım.", "İtfaiye aracı"], "c": [1, 0]}, "q3": {"s": "112’yi deneme yapmak için aramam.", "c": true}, "q4": "Telefon kullanmadan bir yetişkinle canlandır. Oyunda parkta yangın gördün. Görevliye ne olduğunu ve nerede olduğunu söyle.", "q5": "Hayalî parkta yerini tarif edecek bir işaret çiz. Gerçek adresini yazma.", "gr": "e08_20", "grt": null}, {"no": "09", "ad": "Ailem yanımda", "q1": {"s": "Bir yakınını özledin. Sesini duymak için ne kullanırsın?", "o": [{"r": "e09_1a", "t": "Kalem"}, {"r": "e09_1b", "t": "Telefon"}], "c": 1}, "q2": {"sol": [{"r": "e09_20"}, {"r": "e09_21"}], "sag": ["Yardımlaşırım.", "Sevgimi gösteririm."], "c": [1, 0]}, "q3": {"s": "Ailede bütün işleri tek kişi yapmalıdır.", "c": false}, "q4": "Bir yakınından çocukken sevdiği bir oyunu anlatmasını iste. Oyunun bir bölümünü birlikte dene.", "q5": "Birlikte oynadığınız oyunu çiz veya adını söyle.", "gr": "e09_1b", "grt": null}, {"no": "10", "ad": "Evde nazik sözler", "q1": {"s": "Biri sana kitabını verdi. Ona ne dersin?", "o": [{"r": "e10_1a", "t": "Teşekkür ederim."}, {"r": "e10_1b", "t": "Hoşça kal."}], "c": 0}, "q2": {"sol": [{"r": "e10_20"}, {"r": "e10_21"}], "sag": ["Kitap isterim.", "Kalem isterim."], "c": [1, 0]}, "q3": {"s": "İzin isterken “lütfen” diyebilirim.", "c": true}, "q4": "Bir yakınından bir eşya iste. İsterken “lütfen”, alınca “teşekkür ederim” de veya uygun iletişim kartını seç.", "q5": "İstediğin eşyayı çiz. Nasıl rica ettiğini anlat.", "gr": "e10_1a", "grt": null}, {"no": "11", "ad": "Evdeki görevim", "q1": {"s": "Oyun bitti. Hangisini oyuncak kutusuna koyarsın?", "o": [{"r": "e11_1a", "t": "Havlu"}, {"r": "e11_1b", "t": "Oyuncak parçaları"}], "c": 1}, "q2": {"sol": [{"r": "e11_20"}, {"r": "e11_21"}], "sag": ["Çiçeğe su veririm.", "Okula hazırlanırım."], "c": [1, 0]}, "q3": {"s": "Eşyalarımı yerine koymak bir görevdir.", "c": true}, "q4": "Evde yapabileceğin küçük bir görev seç. Önce ne yapacağını göster. Görevi tamamlayınca bir yakınına haber ver.", "q5": "Yaptığın işi önce ve sonra kutularında göster.", "gr": "e11_1b", "grt": null}, {"no": "12", "ad": "Yaşadığım yer", "q1": {"s": "Türkiye’nin başkenti hangisidir?", "o": [{"t": "Ankara"}, {"t": "İzmir"}], "c": 0}, "q2": {"sol": [{"r": "e12_20"}, {"r": "e12_21"}], "sag": ["Yaşadığım ev", "Öğrendiğim okul"], "c": [0, 1]}, "q3": {"s": "Türkiye bir şehir adıdır.", "c": false}, "q4": "Bir yakınına yaşadığın şehrin adını sor. Şehrinde gördüğün bir parkı, meydanı veya yapıyı anlat.", "q5": "Seçtiğin yeri çiz. Ev adresini belirtme.", "gr": "e12_20", "grt": null}, {"no": "13", "ad": "Bayrağımız ve marşımız", "q1": {"s": "Türk bayrağında yıldızın yanında ne var?", "o": [{"r": "e13_1a", "t": "Kare"}, {"r": "e13_1b", "t": "Ay"}], "c": 1}, "q2": {"sol": [{"r": "e13_20"}, {"r": "e13_21"}], "sag": ["Ay", "Yıldız"], "c": [1, 0]}, "q3": {"s": "Millî marşımız İstiklâl Marşı’dır.", "c": true}, "q4": "Bir yakınınla bayrağın renklerini söyleyin. Ardından millî marşımızın adını hatırlamaya çalışın.", "q5": "Bayrağın iki rengini kutularda göster veya söyle.", "gr": "e13_1b", "grt": null}, {"no": "14", "ad": "Atatürk’ü tanıyorum", "q1": {"s": "Atatürk hangi şehirde doğdu?", "o": [{"t": "Selanik"}, {"t": "Ankara"}], "c": 0}, "q2": {"sol": [{"t": "1881"}, {"t": "Türkiye"}], "sag": ["Doğum yılı", "Kurduğu ülke"], "c": [0, 1]}, "q3": {"s": "Atatürk 1923 yılında doğdu.", "c": false}, "q4": "Bir yetişkinle 1881 sayısını incele. “Atatürk 1881 yılında doğdu.” cümlesindeki yılı bul ve göster.", "q5": "1881 sayısını yaz veya bu sayının rakamlarını sırayla söyle.", "gr": null, "grt": "1881"}, {"no": "15", "ad": "Bayram sevinci", "q1": {"s": "Çocuk Bayramı hangi tarihte kutlanır?", "o": [{"t": "29 Ekim"}, {"t": "23 Nisan"}], "c": 1}, "q2": {"sol": [{"r": "e15_20"}, {"t": "23 Nisan"}], "sag": ["Bayrağımız", "Çocuk Bayramı"], "c": [0, 1]}, "q3": {"s": "23 Nisan ülkemizde ilkbahara denk gelir.", "c": true}, "q4": "Bir yakınınla küçük bir bayram hazırlığı yap. Kutlamada kullanmak için kâğıttan bir süs tasarla.", "q5": "Süsünün şeklini çiz veya hangi renkleri seçtiğini anlat.", "gr": "e15_20", "grt": null}, {"no": "16", "ad": "Bayramlaşıyoruz", "q1": {"s": "Uzakta yaşayan bir yakınını bayramda nasıl kutlarsın?", "o": [{"r": "e16_1a", "t": "Çantamı toplarım."}, {"r": "e16_1b", "t": "Telefonla ararım."}], "c": 1}, "q2": {"sol": [{"r": "e16_20"}, {"r": "e16_21"}], "sag": ["Arayıp kutlarım.", "Ziyarete giderim."], "c": [1, 0]}, "q3": {"s": "Bayramda sadece hediye vererek kutlama yapılır.", "c": false}, "q4": "Bir yakınından eski bir bayram anısını anlatmasını iste. Ardından ona kendi bayram dileğini söyle.", "q5": "Bir bayram kartı çiz ya da birine iyi dileklerini ilet.", "gr": "e16_1b", "grt": null}, {"no": "17", "ad": "Doğayı gözlüyorum", "q1": {"s": "Hangisi zamanla büyüyüp yeni yapraklar çıkarabilir?", "o": [{"r": "e17_1a", "t": "Taş"}, {"r": "e17_1b", "t": "Filiz"}], "c": 1}, "q2": {"sol": [{"r": "e17_20"}, {"r": "e17_21"}], "sag": ["Cansız varlık", "Canlı varlık"], "c": [0, 1]}, "q3": {"s": "Taşlar filizlenir.", "c": false}, "q4": "Evde veya pencereden bir bitki gözle. Rengini ve yapraklarının şeklini anlat. Bitki yoksa yukarıdaki resmi kullan.", "q5": "Bir yaprak çiz. Rengini göster veya söyle.", "gr": "e17_1b", "grt": null}, {"no": "18", "ad": "Güneş, Dünya ve Ay", "q1": {"s": "Dünya’nın etrafında hangisi dolanır?", "o": [{"r": "e18_1a", "t": "Ay"}, {"r": "e18_1b", "t": "Güneş"}], "c": 0}, "q2": {"sol": [{"r": "e18_20"}, {"r": "e18_21"}], "sag": ["Yaşadığımız gezegen", "Bizi aydınlatan yıldız"], "c": [0, 1]}, "q3": {"s": "Ay kendi ışığını üretir.", "c": false}, "q4": "Biri büyük, biri küçük iki kâğıt top yapın. Büyük top Dünya, küçük top Ay olsun. Ay’ı Dünya’nın çevresinde dolaştırın.", "q5": "İki gök cismini çiz. Küçük olanın adını söyle.", "gr": "e18_1a", "grt": null}, {"no": "19", "ad": "Afetleri tanıyorum", "q1": {"s": "Hangi resimde su evin çevresini kaplamış?", "o": [{"r": "e19_1a", "t": "Sel"}, {"r": "e19_1b", "t": "Deprem"}], "c": 0}, "q2": {"sol": [{"r": "e19_20"}, {"r": "e19_21"}], "sag": ["Sular yükselir.", "Yer sarsılır."], "c": [1, 0]}, "q3": {"s": "Sel sırasında sokakları su kaplayabilir.", "c": true}, "q4": "Bir yetişkin “Yer sarsıldı.” veya “Sokakları su kapladı.” desin. Her cümleden sonra uygun resmi göster.", "q5": "Bir resim seç. Adını söyle ve resimde ne gördüğünü anlat.", "gr": "e19_1a", "grt": null}, {"no": "20", "ad": "Atıkları ayıralım", "q1": {"s": "Atık kâğıt kutusuna hangisini atabilirsin?", "o": [{"r": "e20_1a", "t": "Muz kabuğu"}, {"r": "e20_1b", "t": "Kullanılmış kâğıt"}], "c": 1}, "q2": {"sol": [{"r": "e20_20"}, {"r": "e20_21"}], "sag": ["Meyve kabuğu", "Kâğıt atığı"], "c": [1, 0]}, "q3": {"s": "Eski gazeteler geri dönüştürülebilir.", "c": true}, "q4": "Bir yakınınla temiz bir kâğıt ve bir oyuncak bul. Hangisinin kâğıttan yapıldığını göster. Çöp kutusunu karıştırma.", "q5": "Kâğıttan yapılmış iki eşya çiz veya söyle.", "gr": "e20_1b", "grt": null}, {"no": "21", "ad": "Merak ediyorum", "q1": {"s": "Bir filizin büyümesini gün gün izlemek için ne işe yarar?", "o": [{"r": "e21_1a", "t": "Alışveriş sepeti"}, {"r": "e21_1b", "t": "Takvim"}], "c": 1}, "q2": {"sol": [{"r": "e21_20"}, {"r": "e21_21"}], "sag": ["Gördüğümü çizerim.", "Küçük şeyleri incelerim."], "c": [1, 0]}, "q3": {"s": "Bir araştırmaya soruyla başlayabilirim.", "c": true}, "q4": "Bir bitkiye ya da bir meyveye bak. Önce rengini söyle. Sonra onunla ilgili merak ettiğin bir soru sor.", "q5": "İncelediğin şeyi çiz. Sorunu bir yakının yazabilir.", "gr": "e21_1b", "grt": null}, {"no": "22", "ad": "Teknolojiyi keşfediyorum", "q1": {"s": "Oda karanlık. Hangi araç ışık verir?", "o": [{"r": "e22_1a", "t": "Alışveriş sepeti"}, {"r": "e22_1b", "t": "Ampul"}], "c": 1}, "q2": {"sol": [{"r": "e22_20"}, {"r": "e22_21"}], "sag": ["Dizüstü bilgisayar", "Arama yaparım."], "c": [0, 1]}, "q3": {"s": "Her teknolojik araç aynı işi yapar.", "c": false}, "q4": "Evdeki bir teknolojik aracı göster. Bir yetişkine bu aracın ne işe yaradığını sor. Aracı çalıştırmana gerek yok.", "q5": "Bu araç olmasa aynı işi nasıl yapardın? Çiz veya anlat.", "gr": "e22_1b", "grt": null}, {"no": "23", "ad": "Sanatın renkleri", "q1": {"s": "Kâğıda çizgi çizmek için hangisini seçersin?", "o": [{"r": "e23_1a", "t": "Kalem"}, {"r": "e23_1b", "t": "Sabun"}], "c": 0}, "q2": {"sol": [{"r": "e23_20"}, {"r": "e23_21"}], "sag": ["Üzerine resim çizerim.", "Boya karıştırırım."], "c": [1, 0]}, "q3": {"s": "Bir resim yapmak için tek bir renk de yeter.", "c": false}, "q4": "Etrafından iki renk seç. Bu renklerle çizgi ve noktalardan bir desen oluştur. Renkleri bir yakının da uygulayabilir.", "q5": "Desenini buraya yap. Ona bir ad ver.", "gr": "e23_1a", "grt": null}];
+(() => {
+const h = (tag, p, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(p || {})) { if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); } for (const c of kids.flat(9)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c)); return e; };
+const $ = id => document.getElementById(id);
+const bekle = ms => new Promise(r => setTimeout(r, ms));
+const depo = { al(k, v) { try { const x = localStorage.getItem('ev1-' + k); return x ? JSON.parse(x) : v; } catch (_) { return v; } }, koy(k, v) { try { localStorage.setItem('ev1-' + k, JSON.stringify(v)); } catch (_) {} } };
+const img = (k, alt) => h('img', { src: R[k], alt: alt || '', loading: 'lazy' });
+const HARF = ['A', 'B', 'C'], RENK = ['#e67e22', '#2e86c1', '#8e44ad'];
+
+// ---------- Ses ----------
+let sesAcik = true, ac = null, trSes = null;
+const sesBul = () => { try { trSes = speechSynthesis.getVoices().find(v => /^tr/i.test(v.lang)) || null; } catch (_) {} };
+if ('speechSynthesis' in window) { sesBul(); speechSynthesis.onvoiceschanged = sesBul; }
+function soyle(t, hiz) { return new Promise(ok => { if (!sesAcik || !('speechSynthesis' in window) || !t) return ok(); try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; if (trSes) u.voice = trSes; u.rate = hiz || .88; let b = false; const s = () => { if (!b) { b = true; ok(); } }; u.onend = s; u.onerror = s; setTimeout(s, 2500 + t.length * 110); speechSynthesis.speak(u); } catch (_) { ok(); } }); }
+function efekt(tur) { if (!sesAcik) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); const t = ac.currentTime; const ton = (f1, f2, d, tip, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = tip || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v || .22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .05); };
+  ({ ok: () => { ton(660, 990, .18); setTimeout(() => ton(880, 1320, .22), 120); }, hata: () => ton(300, 200, .3, 'triangle', .18), tik: () => ton(700, 700, .06, 'triangle', .12), kazan: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => ton(f, f, .2), i * 110)) })[tur]?.(); } catch (_) {} }
+$('bSes').onclick = () => { sesAcik = !sesAcik; $('bSes').textContent = sesAcik ? '🔊 Ses açık' : '🔇 Ses kapalı'; $('bSes').setAttribute('aria-pressed', sesAcik); if (!sesAcik) try { speechSynthesis.cancel(); } catch (_) {} };
+let ogretmen = false;
+$('bOgr').onclick = () => { ogretmen = !ogretmen; $('bOgr').textContent = '👩‍🏫 Öğretmen modu: ' + (ogretmen ? 'açık' : 'kapalı'); $('bOgr').setAttribute('aria-pressed', ogretmen); if (aktif) etkinlikAc(aktif.k, aktif.i); };
+function konfeti() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = $('konf'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight; const R2 = ['#ffd965', '#0f5e63', '#17803d', '#ff8a65', '#7c5cff']; const p = Array.from({ length: 110 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4, v: 2 + Math.random() * 4, a: Math.random() * 6, s: 6 + Math.random() * 8, r: R2[Math.floor(Math.random() * 5)] })); let k = 0; (function f() { g.clearRect(0, 0, c.width, c.height); p.forEach(q => { q.y += q.v; q.x += Math.sin(q.a += .05) * 1.5; g.fillStyle = q.r; g.fillRect(q.x, q.y, q.s, q.s * .6); }); if (++k < 150) requestAnimationFrame(f); else g.clearRect(0, 0, c.width, c.height); })(); }
+
+// ---------- İlerleme ----------
+let ilerleme = depo.al('ilerleme', {}); // {"01":[true,false,...]}
+const isaretle = (no, i) => { ilerleme[no] = ilerleme[no] || [0, 0, 0, 0, 0, 0]; ilerleme[no][i] = 1; depo.koy('ilerleme', ilerleme); };
+const OVGU = ['Aferin!', 'Harika!', 'Çok güzel!', 'Süpersin!', 'Bravo!'];
+const ovgu = () => OVGU[Math.floor(Math.random() * OVGU.length)];
+
+// ---------- Ana sayfa ----------
+let aktif = null;
+function ev() {
+  aktif = null; try { speechSynthesis.cancel(); } catch (_) {} history.replaceState(null, '', location.pathname + location.search);
+  const adI = h('input', { type: 'text', maxlength: 30, placeholder: 'Adını yaz', 'aria-label': 'Öğrencinin adı', value: depo.al('ad', '') });
+  adI.addEventListener('input', () => depo.koy('ad', adI.value.trim()));
+  $('ana').replaceChildren(h('h1', {}, 'Hayat Bilgisi Ev Ödevleri'), h('p', { class: 'alt', style: 'margin:0;font-size:20px;font-weight:700' }, '1. sınıf · 23 konu · 115 etkileşimli etkinlik'),
+    h('div', { class: 'ogr' }, h('b', {}, '🧒 Adım:'), adI, h('span', { class: 'alt' }, 'Bu cihazda kalır.')),
+    h('div', { class: 'not' }, 'Ödev konusunu seçin. Yönergeler sesli okunur; 🔊 ile tekrar dinlenir. Çocuk cevabı söyleyebilir, gösterebilir veya çizebilir; bir yakını onun yerine dokunabilir. “Evde deneyelim” bölümünü aileyle birlikte yapın.'),
+    h('div', { class: 'izgara' }, KONULAR.map((k, i) => { const il = ilerleme[k.no] || []; return h('button', { type: 'button', class: 'konu', onclick: () => etkinlikAc(i, 0) }, h('span', { class: 'ust2' }, h('span', { class: 'no' }, k.no), h('span', { class: 'ad' }, k.ad)), k.gr ? img(k.gr, '') : h('span', { class: 'metinsec', style: 'min-height:110px;background:#f7fbfb;border-radius:12px;font-size:34px' }, k.grt), h('span', { class: 'ilerleme', 'aria-label': il.filter(Boolean).length + ' / 5 etkinlik' }, [0, 1, 2, 3, 4].map(j => h('i', { class: il[j] ? 'ok' : '' })))); })),
+    h('div', { class: 'alt-cubuk' }, h('button', { type: 'button', class: 'ac', onclick: () => { if (confirm('Bu cihazdaki ilerleme silinsin mi?')) { ilerleme = {}; depo.koy('ilerleme', ilerleme); ev(); } } }, '↺ İlerlemeyi sıfırla')));
+  scrollTo({ top: 0 });
+}
+
+// ---------- Etkinlik ekranı ----------
+function etkinlikAc(ki, i) {
+  try { speechSynthesis.cancel(); } catch (_) {}
+  const k = KONULAR[ki]; aktif = { k: ki, i }; history.replaceState(null, '', '#odev-' + k.no + '-' + (i + 1));
+  const il = ilerleme[k.no] || [];
+  const sahne = h('div', { class: 'sahne' }), geri = h('p', { class: 'geri', role: 'status', 'aria-live': 'polite' });
+  const adimlar = h('nav', { class: 'adimlar', 'aria-label': 'Etkinlikler' }, [0, 1, 2, 3, 4].map(j => h('button', { type: 'button', class: il[j] ? 'ok' : '', 'aria-current': j === i ? 'step' : null, onclick: () => etkinlikAc(ki, j) }, j === 3 ? '4 🏠' : j === 4 ? '5 ✏️' : String(j + 1))));
+  const ileri = () => i < 4 ? etkinlikAc(ki, i + 1) : (ki < KONULAR.length - 1 ? etkinlikAc(ki + 1, 0) : ev());
+  const dogru = async (msg) => { geri.className = 'geri ok'; geri.textContent = '⭐ ' + (msg || ovgu()); efekt('ok'); isaretle(k.no, i); adimlar.children[i].classList.add('ok'); await soyle(msg || ovgu()); await bekle(500); if ((ilerleme[k.no] || []).filter(Boolean).length === 5 && i === 4) { konfeti(); efekt('kazan'); } };
+  const yanlis = (msg) => { geri.className = 'geri no'; geri.textContent = msg || 'Bir daha dene.'; efekt('hata'); soyle(msg || 'Bir daha dene.'); };
+  const soru = (n, metin, okunacak) => h('div', { class: 'soru' }, h('span', { class: 'n' }, n), h('span', {}, metin), h('button', { type: 'button', class: 'ac dinle', 'aria-label': 'Yönergeyi dinle', onclick: () => soyle(okunacak || metin) }, '🔊'));
+  const ACI = [s1, s2, s3, s4, s6];
+  $('ana').replaceChildren(h('div', { class: 'ust2', style: 'display:flex;gap:10px;align-items:center;margin-top:10px' }, h('span', { class: 'logo' }, h('b', {}, 'Ev Ödevi ' + k.no))), h('h2', {}, k.ad), h('div', { class: 'kimlik' }, h('span', {}, '🧒 Adım: ' + (depo.al('ad', '') || '……')), h('span', {}, '📅 Tarih: ' + new Date().toLocaleDateString('tr-TR'))), adimlar, sahne, geri,
+    h('div', { class: 'alt-cubuk' }, h('button', { type: 'button', class: 'ac', onclick: () => i > 0 ? etkinlikAc(ki, i - 1) : (ki > 0 ? etkinlikAc(ki - 1, 4) : ev()) }, '← Geri'), h('button', { type: 'button', onclick: ileri }, i < 4 ? 'Sonraki etkinlik →' : ki < KONULAR.length - 1 ? 'Sonraki ödev: ' + KONULAR[ki + 1].ad + ' →' : 'Konulara dön')));
+  ACI[i](); scrollTo({ top: 0 });
+
+  // 1. İki seçenekli soru (resimli)
+  function s1() { const q = k.q1, okun = q.s + ' A: ' + q.o[0].t + '. B: ' + q.o[1].t + '.'; let deneme = 0;
+    sahne.append(soru(1, q.s, okun), h('div', { class: 'secenekler s2' }, q.o.map((o, j) => { const b = h('button', { type: 'button', class: 'sec' + (ogretmen && j === q.c ? ' gosterge' : ''), 'aria-label': HARF[j] + ': ' + o.t }, o.r ? img(o.r) : h('span', { class: 'metinsec' }, o.t), h('span', { style: 'display:flex;gap:10px;align-items:center;justify-content:center' }, h('span', { class: 'h' }, HARF[j]), o.r ? o.t : ''));
+      b.onclick = () => { if (sahne.dataset.bitti) return; soyle(o.t); if (j === q.c) { b.classList.add('dogru'); sahne.dataset.bitti = 1; dogru(); } else { b.classList.add('yanlis'); setTimeout(() => b.classList.remove('yanlis'), 450); deneme++; yanlis(deneme > 1 ? 'Doğru cevap: ' + q.o[q.c].t : 'Bir daha düşün.'); if (deneme > 1) sahne.querySelectorAll('.sec')[q.c].classList.add('gosterge'); } }; return b; })));
+    soyle(okun); }
+  // 2. Eşleştirme (iki çift)
+  function s2() { const q = k.q2; let secili = null; const bag = q.sol.map(() => null);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const solB = q.sol.map((o, j) => h('button', { type: 'button', class: 'sol', 'aria-label': (j + 1) + '. ' + (o.t || 'resim') }, h('span', { class: 'rozet', style: 'background:' + RENK[j] }, j + 1), o.r ? img(o.r) : h('span', { class: 'rk' }, o.t)));
+    const sagB = q.sag.map((t, j) => h('button', { type: 'button', class: 'sag' }, h('span', { class: 'h', style: 'width:34px;height:34px;border-radius:50%;border:3px solid var(--t);display:grid;place-items:center;color:var(--t);flex:none' }, HARF[j]), t));
+    const kap = h('div', { class: 'esle' }); solB.forEach((b, j) => kap.append(b, h('span'), sagB[j])); kap.append(svg);
+    const ciz = () => { const r0 = kap.getBoundingClientRect(); svg.innerHTML = ''; bag.forEach((s, j) => { if (s == null) return; const a = solB[j].getBoundingClientRect(), b = sagB[s].getBoundingClientRect(); const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('x1', a.right - r0.left); l.setAttribute('y1', a.top + a.height / 2 - r0.top); l.setAttribute('x2', b.left - r0.left); l.setAttribute('y2', b.top + b.height / 2 - r0.top); l.setAttribute('stroke', RENK[j]); l.setAttribute('stroke-width', '6'); l.setAttribute('stroke-linecap', 'round'); svg.append(l); });
+      solB.forEach((b, j) => { b.style.borderColor = secili === j ? '#f2a900' : bag[j] != null ? RENK[j] : ''; }); sagB.forEach((b, j) => { const s = bag.indexOf(j); b.style.borderColor = s >= 0 ? RENK[s] : ''; }); };
+    solB.forEach((b, j) => b.onclick = () => { if (sahne.dataset.bitti) return; secili = j; efekt('tik'); if (q.sol[j].t) soyle(q.sol[j].t); ciz(); geri.textContent = 'Şimdi sağdan eşini seç.'; geri.className = 'geri'; });
+    sagB.forEach((b, j) => b.onclick = () => { if (sahne.dataset.bitti) return; soyle(q.sag[j]); if (secili == null) { geri.textContent = 'Önce soldan birini seç.'; return; } const eski = bag.indexOf(j); if (eski >= 0) bag[eski] = null; bag[secili] = j; secili = null; efekt('tik'); ciz(); geri.textContent = '';
+      if (bag.every(x => x != null)) { if (bag.every((x, m) => x === q.c[m])) { sahne.dataset.bitti = 1; solB.concat(sagB).forEach(x => x.style.background = '#e6f6ec'); dogru('İkisi de doğru eşleşti!'); } else { yanlis('Eşleşmeler karıştı. Bir daha dene.'); bag.fill(null); setTimeout(ciz, 600); } } });
+    const okun = 'Soldakileri sağdaki sözlerle eşleştir. ' + q.sag.map((t, j) => HARF[j] + ': ' + t).join('. ');
+    sahne.append(soru(2, 'Soldakileri sağdaki sözlerle eşleştir.', okun), h('p', { class: 'alt', style: 'margin:-6px 0 12px' }, 'Önce soldan birine, sonra sağdaki söze dokun.'), kap);
+    if (ogretmen) sahne.append(h('p', { class: 'not' }, 'Cevap: ' + q.c.map((c, j) => (j + 1) + HARF[c]).join('  ')));
+    requestAnimationFrame(ciz); addEventListener('resize', ciz, { once: true }); soyle(okun); }
+  // 3. Doğru mu, yanlış mı?
+  function s3() { const x = k.q3; let bitti = false;
+    const d = h('button', { type: 'button', class: 'd' + (ogretmen && x.c ? ' dogru' : '') }, '✓ Doğru'), y = h('button', { type: 'button', class: 'yy' + (ogretmen && !x.c ? ' dogru' : '') }, '✗ Yanlış');
+    const sec = (v, b) => { if (bitti) return; if (v === x.c) { bitti = true; b.classList.add('dogru'); dogru(v ? 'Evet, bu doğru!' : 'Evet, bu yanlış!'); } else { b.classList.add('yanlis'); setTimeout(() => b.classList.remove('yanlis'), 450); yanlis('Cümleyi bir daha dinle ve düşün.'); } };
+    d.onclick = () => sec(true, d); y.onclick = () => sec(false, y);
+    sahne.append(soru(3, 'Doğru mu, yanlış mı?', 'Doğru mu, yanlış mı? ' + x.s), h('div', { class: 'dy', style: 'grid-template-columns:1fr' }, h('div', { class: 'c', style: 'font-size:clamp(24px,3.2vw,32px)' }, h('button', { type: 'button', class: 'ac', style: 'min-height:44px;padding:4px 10px', 'aria-label': 'Cümleyi dinle', onclick: () => soyle(x.s) }, '🔊'), x.s), h('div', { class: 'b', style: 'justify-content:center' }, d, y)));
+    soyle('Doğru mu, yanlış mı? ' + x.s); }
+  // 4. Evde deneyelim
+  function s4() {
+    const not = h('textarea', { rows: 2, placeholder: 'Yakını için (isteğe bağlı): nasıl geçti?', style: 'width:100%;font:inherit;font-size:18px;padding:10px;border:3px solid var(--k);border-radius:14px;margin-top:12px', 'aria-label': 'Aile notu' });
+    not.value = depo.al('not-' + k.no, ''); not.addEventListener('input', () => depo.koy('not-' + k.no, not.value));
+    sahne.append(soru(4, 'Evde deneyelim', 'Evde deneyelim. ' + k.q4), h('div', { class: 'ev' }, h('span', { class: 'ik', 'aria-hidden': 'true' }, '🏠'), k.q4),
+      h('p', { class: 'alt' }, 'Bu etkinliği bir yakınınla birlikte yap. Söyleyerek, göstererek ya da hareketle katılabilirsin.'), not,
+      h('div', { class: 'satir', style: 'display:flex;justify-content:center;margin-top:12px' }, h('button', { type: 'button', class: 'sr', style: 'min-width:260px;font-size:22px', onclick: () => dogru('Evde birlikte denediniz! ' + ovgu()) }, '✅ Birlikte yaptık!')));
+    soyle('Evde deneyelim. ' + k.q4); }
+  // 6. Sıra sende: çizim alanı
+  function s6() {
+    const cv = h('canvas', { class: 'cizim', 'aria-label': 'Çizim alanı' }); let renk = '#1f2d33', kal = 8, ciziyor = false, son = null, kova = false; const geriAl = [];
+    const RNK = ['#1f2d33', '#d62828', '#f77f00', '#fcbf49', '#2a9d8f', '#1d70b8', '#7b2cbf', '#8d6e63'];
+    const ctx = () => cv.getContext('2d');
+    const boyut = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1, eski = cv.width ? cv.toDataURL() : null; cv.width = r.width * d; cv.height = r.height * d; const c = ctx(); c.scale(d, d); c.fillStyle = '#fff'; c.fillRect(0, 0, r.width, r.height); sablon(); if (eski) { const im = new Image(); im.onload = () => c.drawImage(im, 0, 0, r.width, r.height); im.src = eski; } };
+    function sablon() { const c = ctx(), r = cv.getBoundingClientRect(); c.save(); c.strokeStyle = '#c9d6df'; c.lineWidth = 3;
+      if (k.no === '11' || k.no === '13') { c.beginPath(); c.moveTo(r.width / 2, 10); c.lineTo(r.width / 2, r.height - 10); c.stroke(); if (k.no === '11') { c.fillStyle = '#9aaab3'; c.font = 'bold 20px sans-serif'; c.fillText('Önce', 16, 30); c.fillText('Sonra', r.width / 2 + 16, 30); } }
+      if (k.no === '07') { [[.3, .5], [.7, .5]].forEach(([x, y]) => { c.beginPath(); c.arc(r.width * x, r.height * y, Math.min(r.width, r.height) * .3, 0, 7); c.stroke(); }); }
+      c.restore(); }
+    const nokta = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    function doldur(x0, y0) { const d = devicePixelRatio || 1, c = ctx(), W = cv.width, H = cv.height, X = Math.floor(x0 * d), Y = Math.floor(y0 * d); const im = c.getImageData(0, 0, W, H), p = im.data, i0 = (Y * W + X) * 4, hed = [p[i0], p[i0 + 1], p[i0 + 2]]; const rr = parseInt(renk.slice(1, 3), 16), gg = parseInt(renk.slice(3, 5), 16), bb = parseInt(renk.slice(5, 7), 16); if (Math.abs(hed[0] - rr) + Math.abs(hed[1] - gg) + Math.abs(hed[2] - bb) < 30) return; const ayni = i => Math.abs(p[i] - hed[0]) + Math.abs(p[i + 1] - hed[1]) + Math.abs(p[i + 2] - hed[2]) < 90; const yig = [[X, Y]]; while (yig.length) { let [x, y] = yig.pop(); let i = (y * W + x) * 4; while (x >= 0 && ayni(i)) { x--; i -= 4; } x++; i += 4; let ust = false, alt = false; while (x < W && ayni(i)) { p[i] = rr; p[i + 1] = gg; p[i + 2] = bb; p[i + 3] = 255; if (y > 0) { const u = i - W * 4; if (ayni(u)) { if (!ust) { yig.push([x, y - 1]); ust = true; } } else ust = false; } if (y < H - 1) { const a = i + W * 4; if (ayni(a)) { if (!alt) { yig.push([x, y + 1]); alt = true; } } else alt = false; } x++; i += 4; } } c.putImageData(im, 0, 0); }
+    cv.addEventListener('pointerdown', e => { if (kova) { geriAl.push(cv.toDataURL()); const q = nokta(e); doldur(q[0], q[1]); efekt('tik'); return; } ciziyor = true; cv.setPointerCapture(e.pointerId); geriAl.push(cv.toDataURL()); if (geriAl.length > 20) geriAl.shift(); son = nokta(e); const c = ctx(); c.fillStyle = renk; c.beginPath(); c.arc(son[0], son[1], kal / 2, 0, 7); c.fill(); });
+    cv.addEventListener('pointermove', e => { if (!ciziyor) return; const p = nokta(e), c = ctx(); c.strokeStyle = renk; c.lineWidth = kal; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(...son); c.lineTo(...p); c.stroke(); son = p; });
+    const bit = () => { ciziyor = false; }; cv.addEventListener('pointerup', bit); cv.addEventListener('pointercancel', bit);
+    let kovaB; const renkler = h('div', { class: 'renkler' }, RNK.map(r => h('button', { type: 'button', class: 'rn', style: 'background:' + r, 'aria-label': 'Renk', 'aria-pressed': String(r === renk), onclick: e => { renk = r; kal = kal > 20 ? 8 : kal; if (renk === '#ffffff') renk = r; [...renkler.querySelectorAll('.rn')].forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget)); } })),
+      kovaB = h('button', { type: 'button', class: 'ac', style: 'min-height:46px', 'aria-pressed': 'false', onclick: () => { kova = !kova; kovaB.setAttribute('aria-pressed', kova); kovaB.textContent = kova ? '🪣 Boya: açık' : '🪣 Boya'; kovaB.className = kova ? '' : 'ac'; } }, '🪣 Boya'), h('button', { type: 'button', class: 'ac', style: 'min-height:46px', onclick: () => { kova = false; kovaB.className = 'ac'; kovaB.textContent = '🪣 Boya'; kal = kal === 8 ? 16 : 8; } }, '✏️ Kalınlık'), h('button', { type: 'button', class: 'ac', style: 'min-height:46px', onclick: () => { kova = false; kovaB.className = 'ac'; kovaB.textContent = '🪣 Boya'; renk = '#ffffff'; kal = 28; } }, '🧽 Silgi'),
+      h('button', { type: 'button', class: 'ac', style: 'min-height:46px', onclick: () => { const u = geriAl.pop(); if (!u) return; const im = new Image(), r = cv.getBoundingClientRect(); im.onload = () => { const c = ctx(); c.drawImage(im, 0, 0, r.width, r.height); }; im.src = u; } }, '↩ Geri al'),
+      h('button', { type: 'button', class: 'ac', style: 'min-height:46px', onclick: () => { geriAl.push(cv.toDataURL()); const c = ctx(), r = cv.getBoundingClientRect(); c.fillStyle = '#fff'; c.fillRect(0, 0, r.width, r.height); sablon(); } }, '🗑 Temizle'),
+      h('button', { type: 'button', class: 'ac', style: 'min-height:46px', onclick: () => { const a = h('a', { href: cv.toDataURL('image/png'), download: 'Ev_Odevi_' + k.no + '_' + (depo.al('ad', '') || 'cizimim').replace(/[^\p{L}\p{N}]+/gu, '_') + '.png' }); document.body.append(a); a.click(); a.remove(); } }, '💾 Kaydet'));
+    sahne.append(soru(5, k.q5, k.q5), h('p', { class: 'alt', style: 'margin:0 0 8px' }, 'Söyle, göster veya çiz. Çizimini kaydedip öğretmenine gönderebilirsin.'), renkler, cv,
+      h('div', { class: 'satir', style: 'display:flex;justify-content:center;margin-top:12px' }, h('button', { type: 'button', class: 'sr', style: 'min-width:240px;font-size:22px', onclick: () => { dogru('Görevini tamamladın! ' + ovgu()); } }, '✅ Yaptım!')));
+    requestAnimationFrame(boyut); soyle(k.q5);
+  }
+}
+$('bEv').onclick = ev;
+const m = /#odev-(\d\d)(?:-(\d))?/.exec(location.hash);
+if (m) { const ki = KONULAR.findIndex(k => k.no === m[1]); if (ki >= 0) etkinlikAc(ki, Math.min(4, Math.max(0, (+m[2] || 1) - 1))); else ev(); } else ev();
+})();
+</script>
+</body>
+</html>
