@@ -46,7 +46,7 @@
     el('header', {}, el('b', {}, '💬 Öneri ve sohbet'), el('button', { type: 'button', 'aria-label': 'Kapat', onclick: () => ac(false) }, '✕')),
     el('div', { class: 'sk' }, sL, sY), ic);
   document.body.append(dugme, panel);
-  const ac = (v) => { panel.hidden = !v; dugme.setAttribute('aria-expanded', String(v)); if (v) liste(); };
+  const ac = (v) => { const w = document.getElementById('waMenu'); if (w && v) w.hidden = true; panel.hidden = !v; dugme.setAttribute('aria-expanded', String(v)); if (v) liste(); };
   dugme.onclick = () => ac(panel.hidden);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { ac(false); dugme.focus(); } });
   sL.onclick = () => liste(); sY.onclick = () => form();
@@ -106,4 +106,20 @@
     };
     ic.replaceChildren(f); setTimeout(() => metin.focus(), 50);
   }
+})();
+
+// WhatsApp düğmesi: Elif Yıldıztepe ve Yusuf Kaya arasında seçim
+(() => {
+  const KISI = [['Elif Yıldıztepe', '905076376574', 'Merhaba Elif Hocam, Öğrenme Pusulası sitesinden yazıyorum.'], ['Yusuf Kaya', '905378768725', 'Merhaba Yusuf Hocam, Öğrenme Pusulası sitesinden yazıyorum.']];
+  const st = document.createElement('style');
+  st.textContent = '#waMenu{position:fixed;right:12px;bottom:146px;z-index:64;background:#fff;border:3px solid #1ea952;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:10px;width:min(300px,calc(100vw - 24px));font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12334c}#waMenu[hidden]{display:none}#waMenu b{display:block;padding:4px 6px 8px}#waMenu a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;text-decoration:none;color:#12334c;font-weight:700;background:#effaf3;margin-top:6px;min-height:48px}#waMenu a:hover,#waMenu a:focus-visible{background:#d5f2df;outline:3px solid #f2b705}#waMenu a span{font-size:22px}';
+  document.head.append(st);
+  const m = document.createElement('div'); m.id = 'waMenu'; m.hidden = true; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'WhatsApp ile kime yazmak istersiniz?');
+  const b = document.createElement('b'); b.textContent = 'WhatsApp ile kime yazmak istersiniz?'; m.append(b);
+  KISI.forEach(([ad, no, msj]) => { const a = document.createElement('a'); a.href = 'https://wa.me/' + no + '?text=' + encodeURIComponent(msj); a.target = '_blank'; a.rel = 'noopener'; const i = document.createElement('span'); i.textContent = '💬'; i.setAttribute('aria-hidden', 'true'); a.append(i, ad); a.onclick = () => { m.hidden = true; }; m.append(a); });
+  document.body.append(m);
+  const bagla = () => { document.querySelectorAll('a.yz-wa:not([data-menu])').forEach(w => { w.dataset.menu = '1'; w.setAttribute('aria-haspopup', 'true'); w.addEventListener('click', e => { e.preventDefault(); const p = document.getElementById('sohbetPanel'); if (p) p.hidden = true; m.hidden = !m.hidden; if (!m.hidden) m.querySelector('a').focus(); }); }); };
+  bagla(); new MutationObserver(bagla).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('click', e => { if (!m.hidden && !e.target.closest('#waMenu, a.yz-wa')) m.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') m.hidden = true; });
 })();

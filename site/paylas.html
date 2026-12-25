@@ -99,8 +99,8 @@ button:disabled{opacity:.5;cursor:default}
 </div>
 
 <div class="kart" id="oneriKutu" hidden>
-  <h2>Yönetici: ziyaretçi önerileri <span class="rozet bekliyor" id="oneriSay" hidden></span></h2>
-  <p class="not">Sitedeki “💬 Öneri yaz” düğmesinden gelen mesajlar. Yalnızca onayladıklarınız herkese görünür. İsterseniz kısa bir yanıt yazın; yanıt mesajın altında “Öğrenme Pusulası” adıyla görünür.</p>
+  <h2>Ziyaretçi önerileri <span class="rozet bekliyor" id="oneriSay" hidden></span></h2>
+  <p class="not">Sitedeki “💬 Öneri yaz” düğmesinden gelen mesajlar. Ekipteki öğretmenlerden biri onayladığında herkese görünür. İsterseniz kısa bir yanıt yazın; yanıt mesajın altında “Öğrenme Pusulası” adıyla görünür.</p>
   <div class="sekmeler"><button type="button" id="oBekleyen" aria-pressed="true">Onay bekleyenler</button><button type="button" id="oYayinda" aria-pressed="false">Yayındakiler</button></div>
   <div class="liste" id="oneriler"></div>
 </div>
@@ -266,7 +266,7 @@ $('sYayinda').onclick = () => { sekme = 'yayinda'; $('sYayinda').setAttribute('a
 // ---------- Ziyaretçi önerileri (yalnızca ana yönetici) ----------
 let oSekme = 'bekleyen';
 async function onerileriListele() {
-  if (!ben || ben.rol !== 'yonetici') return;
+  if (!ben) return;
   $('oneriKutu').hidden = false;
   const { count } = await db.from('pusula_oneriler').select('id', { count: 'exact', head: true }).eq('onayli', false);
   $('oneriSay').hidden = !count; $('oneriSay').textContent = count + ' bekliyor';
