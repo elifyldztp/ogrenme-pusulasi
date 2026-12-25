@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /paylas.html
+Disallow: /admin.html
+Disallow: /dosya-yukle.html
+Disallow: /analytics
+Disallow: /api/
+
+Sitemap: https://ogrenmepusulasi.com/sitemap.xml

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Etkinlik · Öğrenme Pusulası</title>
+<meta name="description" content="Öğrenme Pusulası: özel eğitim için ücretsiz, sesli ve etkileşimli etkinlik. Akıllı tahta, tablet ve telefonda çalışır; PDF olarak da indirilebilir.">
+<meta property="og:image" content="https://ogrenmepusulasi.com/paylasim-gorseli.png">
 <link rel="icon" href="/pusula.svg">
 <style>
 *{box-sizing:border-box}
@@ -60,6 +62,7 @@ const q = new URLSearchParams(location.search), kod = q.get('e') || '', E = (win
 if (!E) { document.body.innerHTML = '<div id="yok"><h1>Etkinlik bulunamadı</h1><p>Aradığınız etkinlik taşınmış olabilir.</p><p><a class="b dolu" href="/">Ana sayfaya dön</a></p></div>'; return; }
 const kok = '/etkinlik/' + kod + '/';
 document.title = E.ad + ' · Öğrenme Pusulası';
+try { const md = document.querySelector('meta[name=description]'); md.content = E.ad + ' – Öğrenme Pusulası. Özel eğitim için ücretsiz, sesli ve etkileşimli etkinlik; PDF olarak da indirilebilir. Hazırlayan: ' + E.hazirlayan + '.'; const c = document.createElement('link'); c.rel = 'canonical'; c.href = 'https://ogrenmepusulasi.com/etkinlik.html?e=' + kod; document.head.append(c); } catch (_) {}
 $('ad').firstChild.textContent = E.ad; $('alt').textContent = 'Hazırlayan: ' + E.hazirlayan;
 const cer = $('cerceve');
 const ac = () => { cer.src = kok + 'index.html' + (location.hash || ''); };
