@@ -42,7 +42,7 @@
   const dugme = el('button', { id: 'sohbetDugme', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'sohbetPanel' }, '💬', el('span', { class: 'y' }, 'Öneri yaz'));
   const ic = el('div', { class: 'ic' });
   const sL = el('button', { type: 'button', 'aria-pressed': 'true' }, 'Paylaşılanlar'), sY = el('button', { type: 'button', 'aria-pressed': 'false' }, '✍️ Öneri yaz');
-  const panel = el('section', { id: 'sohbetPanel', hidden: true, role: 'dialog', 'aria-label': 'Öneri ve sohbet' },
+  const panel = el('div', { id: 'sohbetPanel', hidden: true, role: 'dialog', 'aria-label': 'Öneri ve sohbet' },
     el('header', {}, el('b', {}, '💬 Öneri ve sohbet'), el('button', { type: 'button', 'aria-label': 'Kapat', onclick: () => ac(false) }, '✕')),
     el('div', { class: 'sk' }, sL, sY), ic);
   document.body.append(dugme, panel);
