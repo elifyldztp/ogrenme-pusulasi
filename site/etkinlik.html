@@ -61,8 +61,8 @@ const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search), kod = q.get('e') || '', E = (window.ETKINLIKLER || {})[kod];
 if (!E) { document.body.innerHTML = '<div id="yok"><h1>Etkinlik bulunamadı</h1><p>Aradığınız etkinlik taşınmış olabilir.</p><p><a class="b dolu" href="/">Ana sayfaya dön</a></p></div>'; return; }
 const kok = '/etkinlik/' + kod + '/';
-document.title = E.ad + ' · Öğrenme Pusulası';
-try { const md = document.querySelector('meta[name=description]'); md.content = E.ad + ' – Öğrenme Pusulası. Özel eğitim için ücretsiz, sesli ve etkileşimli etkinlik; PDF olarak da indirilebilir. Hazırlayan: ' + E.hazirlayan + '.'; const c = document.createElement('link'); c.rel = 'canonical'; c.href = 'https://ogrenmepusulasi.com/etkinlik.html?e=' + kod; document.head.append(c); } catch (_) {}
+document.title = E.ad + ' · Özel Eğitim Etkinliği · Öğrenme Pusulası';
+try { const md = document.querySelector('meta[name=description]'); md.content = E.ad + ' – özel eğitim ve ilkokul için ücretsiz, sesli ve etkileşimli etkinlik, ders materyali ve ödev; akıllı tahtada açılır, PDF olarak da indirilebilir. Hazırlayan: ' + E.hazirlayan + '.'; const c = document.createElement('link'); c.rel = 'canonical'; c.href = 'https://ogrenmepusulasi.com/etkinlik.html?e=' + kod; document.head.append(c); } catch (_) {}
 $('ad').firstChild.textContent = E.ad; $('alt').textContent = 'Hazırlayan: ' + E.hazirlayan;
 const cer = $('cerceve');
 const ac = () => { cer.src = kok + 'index.html' + (location.hash || ''); };
