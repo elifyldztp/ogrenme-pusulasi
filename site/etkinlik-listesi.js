@@ -40,7 +40,25 @@ window.ETKINLIKLER = {
     pdf: [['Hareketini Yap, İsmini Söyle', 'Hareketini_Yap_Ismini_Soyle.pdf']], cevrimdisi: [['Hareketini Yap, İsmini Söyle', 'Hareketini_Yap_Ismini_Soyle_Etkilesimli.html']] },
   'gece-gunduz': { ad: 'Gece ve Gündüz – Dünya’nın Hareketleri', hazirlayan: 'Elif Yıldıztepe',
     eski: '5eAdyDR3wghEKPECSbQpgK',
-    pdf: [['Gece ve Gündüz', 'Gece_Gunduz_ve_Dunyanin_Hareketleri.pdf']], cevrimdisi: [['Gece ve Gündüz', 'Gece_Gunduz_Etkilesimli.html']] }
+    pdf: [['Gece ve Gündüz', 'Gece_Gunduz_ve_Dunyanin_Hareketleri.pdf']], cevrimdisi: [['Gece ve Gündüz', 'Gece_Gunduz_Etkilesimli.html']] },
+  'ara-tatil-dijital-okul-oncesi': { ad: 'Ara Tatil Kitapçığım – Okul Öncesi (Dijital, Sesli)', hazirlayan: 'Yusuf KAYA',
+    eski: '5Q27xWpwBMeDUuxyKtQYrA',
+    pdf: [], cevrimdisi: [] },
+  'ara-tatil-dijital-ilkokul': { ad: 'Ara Tatil Kitapçığım – İlkokul (Dijital, Sesli)', hazirlayan: 'Yusuf KAYA',
+    eski: 'PYLoUywQo3oCYNEuCju6f1',
+    pdf: [], cevrimdisi: [] },
+  'ara-tatil-dijital-ortaokul': { ad: 'Ara Tatil Kitapçığım – Ortaokul (Dijital, Sesli)', hazirlayan: 'Yusuf KAYA',
+    eski: '4TYP5utrxP4VGFuYTyxur6',
+    pdf: [], cevrimdisi: [] },
+  'ara-tatil-dijital-lise': { ad: 'Ara Tatil Kitapçığım – Lise (Dijital, Sesli)', hazirlayan: 'Yusuf KAYA',
+    eski: '99cHEZeNjfLWDL9PkTwStA',
+    pdf: [], cevrimdisi: [] },
+  'yerli-yolculuk': { ad: 'Yerli Yolculuk: Türkiye’nin Teknoloji Yolculuğu', hazirlayan: 'Yusuf KAYA ve Elif YILDIZTEPE',
+    eski: 'CksafDfk4eXoq4dws8iiD6',
+    pdf: [], cevrimdisi: [] },
+  'hafiza-ormani': { ad: 'Hafıza Ormanı – Eşleştirme Oyunu (12 Seviye, Sesli)', hazirlayan: 'Yusuf KAYA',
+    eski: '',
+    pdf: [], cevrimdisi: [['Hafıza Ormanı (tek dosya)', 'Hafiza_Ormani.html']] }
 };
 // Sitede kalmış eski claude.ai bağlantılarını site içi adrese çevirir.
 window.etkinlikAdresi = function (u) {
