@@ -7,8 +7,8 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#0b2236;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #arka{position:fixed;inset:-40px;background:url(pano.jpg) center/cover;filter:blur(28px) brightness(.55)}
 #sahne{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#kutu{position:relative;aspect-ratio:4/3;height:100%;max-width:100%;max-height:100%}
-@media (max-aspect-ratio:4/3){#kutu{width:100%;height:auto}}
+#kutu{position:relative;aspect-ratio:16/9;height:100%;max-width:100%;max-height:100%}
+@media (max-aspect-ratio:16/9){#kutu{width:100%;height:auto}}
 #kutu img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .isik{position:absolute;width:5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
  background:radial-gradient(circle,#fff6b0cc 0,#ffd96588 25%,#ffd96500 70%);mix-blend-mode:screen;animation:par 2.4s ease-in-out infinite}
@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b2236;font-family:sy
 <script>
 (function(){
 var kutu=document.getElementById('kutu');
-[[2.1,7.4],[13.2,4.1],[35.8,2.2],[86.1,4.1],[97.9,11.1],[14.6,20.4],[61.8,28.7],[95.8,35.2],[2.1,27.8],[43.1,46.3]]
+[[7.8,4.8],[4.1,8.0],[15.4,7.4],[12.9,10.6],[22.7,4.0],[12.0,15.9],[24.5,19.7],[2.7,24.7],[15.4,27.1],[40.0,1.6],[77.2,3.2],[86.1,12.5],[93.0,9.0],[96.9,25.0],[84.6,34.5],[59.5,27.6],[46.1,45.5],[97.5,4.3],[76.3,61.6]]
 .forEach(function(p,i){var d=document.createElement('div');d.className='isik';d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.style.animationDelay=(i*0.37%2.4)+'s';kutu.appendChild(d);});
 var serit=document.getElementById('serit'),KEY='tatilTreniMesaj';
 function oku(){try{return localStorage.getItem(KEY)}catch(e){return null}}
