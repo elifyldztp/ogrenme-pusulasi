@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tatil Treni · Akıllı Tahta Panosu · Öğrenme Pusulası</title>
+<meta name="description" content="Kısa Bir Mola: Tatil Treni karne panosunun akıllı tahta sürümü: tam ekran, yağan kar, ışıldayan yıldızlar ve sınıfınıza özel mesaj şeridi.">
+<link rel="canonical" href="https://ogrenmepusulasi.com/etkinlik/tatil-treni/tahta.html">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b2236;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#arka{position:fixed;inset:-40px;background:url(pano.jpg) center/cover;filter:blur(28px) brightness(.55)}
+#sahne{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#kutu{position:relative;aspect-ratio:4/3;height:100%;max-width:100%;max-height:100%}
+@media (max-aspect-ratio:4/3){#kutu{width:100%;height:auto}}
+#kutu img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.isik{position:absolute;width:5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,#fff6b0cc 0,#ffd96588 25%,#ffd96500 70%);mix-blend-mode:screen;animation:par 2.4s ease-in-out infinite}
+@keyframes par{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.8)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+#kar{position:fixed;inset:0;pointer-events:none}
+#serit{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);max-width:92%;background:#fffdf5ee;color:#b3122b;
+ border:4px dashed #e0b84a;border-radius:999px;padding:.4em 1.3em;font-weight:800;font-size:clamp(13px,min(3.4vh,3.6vw),46px);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px #0006;animation:sal 4s ease-in-out infinite}
+#serit:empty{display:none}
+@keyframes sal{0%,100%{transform:translateX(-50%) rotate(-1deg)}50%{transform:translateX(-50%) rotate(1deg)}}
+#cubuk{position:fixed;top:12px;right:12px;display:flex;gap:8px;transition:opacity .5s;z-index:5}
+#cubuk.gizli{opacity:0;pointer-events:none}
+#cubuk button,#cubuk a{border:0;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:700;cursor:pointer;
+ background:#ffd965;color:#112d4d;text-decoration:none;box-shadow:0 4px 12px #0005}
+#cubuk .ikinci{background:#ffffffe6}
+#form{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9}
+#form.acik{display:flex}
+#form div{background:#fff;border-radius:18px;padding:22px;width:min(560px,92vw);color:#112d4d}
+#form input{width:100%;box-sizing:border-box;font-size:22px;padding:12px;border:2px solid #9fbad3;border-radius:12px;margin:10px 0}
+#form .hz{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#form .hz button,#form .alt button{border:0;border-radius:10px;padding:10px 12px;font-size:16px;cursor:pointer;background:#e8f0f8}
+#form .alt{display:flex;justify-content:flex-end;gap:8px}
+#form .alt .ana{background:#ffd965;font-weight:700}
+#imza{position:fixed;left:10px;bottom:6px;color:#ffffff99;font-size:12px}
+</style></head><body>
+<div id="arka"></div>
+<div id="sahne"><div id="kutu"><img src="pano.jpg" alt="Tatil Treni karne panosu"><div id="serit"></div></div></div>
+<canvas id="kar"></canvas>
+<div id="cubuk">
+ <button id="mesajBtn" class="ikinci">✏️ Mesaj</button>
+ <button id="karBtn" class="ikinci">❄️ Kar: Açık</button>
+ <button id="tamBtn">⛶ Tam ekran</button>
+ <a class="ikinci" href="./">✕</a>
+</div>
+<div id="form"><div>
+ <b style="font-size:20px">Panonun altına yazılacak mesaj</b>
+ <input id="mesajGir" maxlength="60" placeholder="Örn. 1-A sınıfı olarak iyi tatiller!">
+ <div class="hz">
+  <button>Tatil treni kalkıyor! 🚂</button><button>Karnen kutlu olsun! 🎉</button><button>İyi tatiller, dinlen ve eğlen! ☃️</button>
+  <button>Seninle gurur duyuyoruz! ⭐</button><button>Şubat'ta görüşmek üzere! 💛</button>
+ </div>
+ <div class="alt"><button id="temizle">Mesajı kaldır</button><button id="iptal">Vazgeç</button><button id="kaydet" class="ana">Panoya yaz</button></div>
+</div></div>
+<div id="imza">Hazırlayan: Elif Yıldıztepe · ogrenmepusulasi.com</div>
+<script>
+(function(){
+var kutu=document.getElementById('kutu');
+[[2.1,7.4],[13.2,4.1],[35.8,2.2],[86.1,4.1],[97.9,11.1],[14.6,20.4],[61.8,28.7],[95.8,35.2],[2.1,27.8],[43.1,46.3]]
+.forEach(function(p,i){var d=document.createElement('div');d.className='isik';d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.style.animationDelay=(i*0.37%2.4)+'s';kutu.appendChild(d);});
+var serit=document.getElementById('serit'),KEY='tatilTreniMesaj';
+function oku(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function yaz(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
+var m=oku();serit.textContent=(m===null?'Tatil treni kalkıyor, iyi yolculuklar! 🚂':m);
+var form=document.getElementById('form'),gir=document.getElementById('mesajGir');
+document.getElementById('mesajBtn').onclick=function(){gir.value=serit.textContent;form.classList.add('acik');gir.focus()};
+form.querySelectorAll('.hz button').forEach(function(b){b.onclick=function(){gir.value=b.textContent}});
+document.getElementById('iptal').onclick=function(){form.classList.remove('acik')};
+document.getElementById('kaydet').onclick=function(){var v=gir.value.trim().slice(0,60);serit.textContent=v;yaz(v||'');form.classList.remove('acik')};
+document.getElementById('temizle').onclick=function(){serit.textContent='';yaz('');form.classList.remove('acik')};
+var tam=document.getElementById('tamBtn');
+tam.onclick=function(){var d=document,e=d.documentElement;
+ if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+ else{var f=e.requestFullscreen||e.webkitRequestFullscreen;if(f)f.call(e)}};
+// kar
+var c=document.getElementById('kar'),x=c.getContext('2d'),W,H,tane=[],acik=true;
+function boy(){W=c.width=innerWidth;H=c.height=innerHeight;var n=Math.round(W*H/9000);tane=[];for(var i=0;i<n;i++)tane.push(yeni(true))}
+function yeni(r){return{x:Math.random()*W,y:r?Math.random()*H:-10,r:1+Math.random()*3.2,v:.4+Math.random()*1.2,s:Math.random()*6.28}}
+function ciz(){x.clearRect(0,0,W,H);if(acik){x.fillStyle='rgba(255,255,255,.85)';x.beginPath();
+ for(var i=0;i<tane.length;i++){var t=tane[i];t.y+=t.v;t.s+=.01;t.x+=Math.sin(t.s)*.5;if(t.y>H+5)tane[i]=yeni(false);x.moveTo(t.x+t.r,t.y);x.arc(t.x,t.y,t.r,0,6.283)}x.fill()}
+ requestAnimationFrame(ciz)}
+addEventListener('resize',boy);boy();ciz();
+var kb=document.getElementById('karBtn');kb.onclick=function(){acik=!acik;kb.textContent='❄️ Kar: '+(acik?'Açık':'Kapalı')};
+// araç çubuğu kendiliğinden gizlenir
+var cub=document.getElementById('cubuk'),zm;function goster(){cub.classList.remove('gizli');clearTimeout(zm);zm=setTimeout(function(){if(!form.classList.contains('acik'))cub.classList.add('gizli')},4000)}
+['pointerdown','pointermove','keydown'].forEach(function(e){addEventListener(e,goster)});goster();
+})();
+</script>
+</body></html>
