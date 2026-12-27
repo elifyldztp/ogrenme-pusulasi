@@ -52,13 +52,14 @@ const EK={
 'ara-tatil-dijital-lise':'lise ara tatil kitapcik tatil',
 'yerli-yolculuk':'yerli yolculuk teknoloji turkiye sehir harita il kesfet',
 'hafiza-ormani':'hafiza eslestirme dikkat kart oyun bellek otizm',
+'saat-atolyesi':'saat zaman analog dijital romen rakam akrep yelkovan saat okuma saati ogren tam yarim ceyrek gecer kala matematik 3d',
 'duygulari-eslestir':'duygu duygular eslestir yuz ifadesi mutlu uzgun kizgin korkmus sasirmis sakin sosyal duygusal otizm duygu tanima oyun',
 'sakinlesme-kosesi':'sakinlesme sakin nefes nefes egzersizi rahatlama ofke kriz kaygi otizm duygu duzenleme baloncuk mola'
 };
 // Ziyaretçinin kendi kelimesi → sitedeki karşılığı
 const ES={
 odev:'odev ev odevi qr',ev:'ev odevi',okuma:'okuma hece harf basara kitapcik',yazma:'yazma guzel yazi harf hece',okumayazma:'okuma yazma hece',
-harf:'harf hece basara',hece:'hece basara okuma',ses:'ses hece basara',matematik:'matematik sayi islem',sayi:'sayi rakam matematik',rakam:'rakam sayi',
+harf:'harf hece basara',hece:'hece basara okuma',ses:'ses hece basara',matematik:'matematik sayi islem saat',sayi:'sayi rakam matematik',rakam:'rakam sayi',saat:'saat atolyesi zaman',zaman:'saat atolyesi',romen:'romen saat',akrep:'saat',yelkovan:'saat',
 toplama:'toplama matematik islem',cikarma:'cikarma matematik islem',oyun:'oyun yapboz eslestirme',eglence:'oyun yapboz',puzzle:'yapboz',
 karne:'karne pano belge',tatil:'tatil ara tatil karne',yariyil:'karne tatil pano',pano:'pano karne',sertifika:'basari belgesi',belge:'basari belgesi',
 duygu:'duygu duygulari eslestir yuz hikaye kalp pusulasi sakinlesme',davranis:'duygu hikaye sakinlesme',yuz:'duygulari eslestir yuz ifadesi',ifade:'duygulari eslestir yuz ifadesi',sosyal:'duygulari eslestir hayat bilgisi',ofke:'sakinlesme nefes',kriz:'sakinlesme nefes',sinir:'sakinlesme nefes',kaygi:'sakinlesme nefes hikaye',rahatlama:'sakinlesme nefes',nefes:'nefes sakinlesme',hikaye:'hikaye masal',masal:'masal hikaye',otizm:'duygulari eslestir sakinlesme nefes dikkat eslestirme bep',
@@ -143,18 +144,26 @@ function kur(){const top=document.querySelector('header .top');if(!top||document
  // Başka sayfadan "kâğıt hazırla" ile gelindiyse
  try{const p=new URLSearchParams(location.search).get('konu');if(p&&ANA){history.replaceState(null,'','/#konu-ara');kagitDoldur(p.slice(0,160))}}catch(_){}
 }
-// Paylaşımlardaki bağlantılar: yalnızca "Aç ↗" yerine adresi de göster, dokunması kolay büyük düğme yap
-function baglantiDuzelt(){document.querySelectorAll('#teamContent a.pd-link:not([data-yz])').forEach(a=>{a.dataset.yz='1';let u;try{u=new URL(a.href)}catch(_){return}
- if(u.hostname==='ogrenmepusulasi.com'||u.hostname===location.hostname){a.textContent='▶ Sitede aç';a.removeAttribute('target');a.href=u.pathname+u.search+u.hash}
- else{a.textContent='🔗 '+u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname.slice(0,24):'')+'  ↗';a.target='_blank';a.rel='noopener'}
- a.style.cssText+=';display:inline-flex;margin:4px 0;padding:10px 16px;font-size:16px;font-weight:700;border-radius:12px;background:#14275a;color:#fff;text-decoration:none;max-width:100%;overflow-wrap:anywhere'})}
+// Paylaşımlardaki dış bağlantılar, yayımlandığı hâliyle (tam adres) görünür ve tıklanır olsun
+const DEPO='/storage/v1/object/public/';
+const LINKCSS='display:inline-block;margin:4px 0;padding:6px 2px;font-size:17px;font-weight:700;color:#0b57d0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;word-break:break-word;background:none;border:0;box-shadow:none';
+function baglantiDuzelt(){
+ document.querySelectorAll('#teamContent a.pd-link:not([data-yz])').forEach(a=>{a.dataset.yz='1';let u;try{u=new URL(a.href)}catch(_){return}
+  if(u.hostname==='ogrenmepusulasi.com'||u.hostname===location.hostname){a.textContent='▶ Sitede aç';a.removeAttribute('target');a.href=u.pathname+u.search+u.hash;
+   a.style.cssText+=';display:inline-flex;margin:4px 0;padding:10px 16px;font-size:16px;font-weight:700;border-radius:12px;background:#14275a;color:#fff;text-decoration:none'}
+  else{a.className='yz-url';a.textContent=a.getAttribute('href');a.target='_blank';a.rel='noopener';a.style.cssText=LINKCSS}});
+ // "Yeni eklenenler" şeridi ve yüzen paneldeki kartlar: dış bağlantının adresini de yaz
+ document.querySelectorAll('.ys-k').forEach(k=>{if(k.dataset.yz)return;const l=k.querySelector('.ys-ac a[href]');if(!l)return;k.dataset.yz='1';let u;try{u=new URL(l.href)}catch(_){return}
+  if(u.hostname==='ogrenmepusulasi.com'||u.hostname===location.hostname||u.pathname.includes(DEPO))return;
+  const x=document.createElement('a');x.href=l.href;x.target='_blank';x.rel='noopener';x.className='yz-url';x.textContent=l.href.replace(/\/$/,'');x.style.cssText=LINKCSS+';font-size:14px;display:block;padding:2px 0;margin:2px 0 6px';
+  const ac=k.querySelector('.ys-ac');ac?ac.before(x):k.append(x)})}
 // Uygulama kartlarına bağlantı ekle (ör. İyileştiren Hikâyeler)
 const KART_LINK=[[/İyileştiren Hik/i,'https://iyilestiren-hikayeler.web.app','📖 Uygulamayı aç']];
 function kartLinkleri(){document.querySelectorAll('article.card h3').forEach(h=>{const a=h.closest('article');if(!a||a.closest('#teamContent')||a.querySelector('.yz-kartlink'))return;
  for(const [re,url,yazi] of KART_LINK){if(!re.test(h.textContent))continue;const l=document.createElement('a');l.className='yz-kartlink';l.href=url;l.target='_blank';l.rel='noopener';
-  l.innerHTML=yazi+'<small style="display:block;font-weight:600;font-size:13px;opacity:.85">'+new URL(url).hostname+' ↗</small>';
+  l.innerHTML=yazi+'<span style="display:block;font-weight:700;font-size:14px;text-decoration:underline;overflow-wrap:anywhere">'+url+'</span>';
   l.style.cssText='display:block;margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:#14275a;color:#fff;text-decoration:none;font-weight:800;text-align:center';
   const p=a.querySelector('.pusula-actions');p?p.before(l):a.append(l)}})}
-function baglantiIzle(){kartLinkleri();const b=document.getElementById('teamContent');if(!b)return;baglantiDuzelt();new MutationObserver(baglantiDuzelt).observe(b,{childList:true,subtree:true})}
+function baglantiIzle(){kartLinkleri();const b=document.getElementById('teamContent');if(!b)return;baglantiDuzelt();let bek=0;new MutationObserver(()=>{if(bek)return;bek=requestAnimationFrame(()=>{bek=0;baglantiDuzelt();kartLinkleri()})}).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{kur();baglantiIzle()});else{kur();baglantiIzle()}
 })();

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saat Atölyesi</title>
+<meta name="claude:search" content="Çocuklara analog saati, dijital saati ve Romen rakamlarını öğreten 3 boyutlu, sesli Türkçe uygulama. Akrep ve yelkovan sürüklenir, maskot Tiktak dersleri anlatır. Balon patlatma, tavşan koşusu, roket fırlatma, hafıza kartları gibi sekiz oyun ve yıldızla açılan ödüller içerir. Renkli, oyuncak görünümlü saat öğrenme oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-tab="analog">
+<canvas id="confetti"></canvas>
+<header class="band">
+ <div id="hSc"></div>
+ <div class="wrap">
+  <div class="top">
+   <h1><span>Saat</span> <span>Atölyesi</span></h1>
+   <div class="tr">
+    <button class="pill" id="dolap">Tiktak'ın dolabı</button>
+    <button class="pill" id="mute" aria-pressed="false"></button>
+    <div class="stars" id="stars" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffc531" stroke="#c99400" stroke-width="1.2" stroke-linejoin="round"/></svg><b id="starN">0</b> yıldız</div>
+   </div>
+  </div>
+  <p>Tiktak seni bekliyor! Saatleri çevir, dinle, oyna ve yıldızları topla.</p>
+  <div class="hgap"></div>
+  <nav role="tablist">
+   <button role="tab" data-t="analog" style="--c:var(--c1);--ct:var(--t1)">Analog saat</button>
+   <button role="tab" data-t="dijital" style="--c:var(--c2);--ct:var(--t2)">Dijital saat</button>
+   <button role="tab" data-t="romen" style="--c:var(--c3);--ct:var(--t3)">Romen rakamları</button>
+   <button role="tab" data-t="oyun" style="--c:var(--c4);--ct:var(--t4)">Oyunlar</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section id="s-analog" class="band"><div class="wrap grid">
+ <div class="scene aSc" id="aSc" role="img" aria-label="Akrep ve yelkovanı sürükleyebileceğin üç boyutlu analog saat"></div>
+ <div>
+  <h2 class="ttl">Akrebi ve yelkovanı sürükle</h2>
+  <div class="row"><button class="btn sun" data-lesson="analog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>Tiktak anlatsın</button></div>
+  <div class="say" id="aSay" aria-live="polite"></div>
+  <p class="do"><span>Tiktak şu anda:</span> <b id="aDo"></b></p>
+  <div class="row"><span class="digi" id="aDig"></span></div>
+  <div class="row">
+   <button class="btn main" id="aSpeak"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Sesli oku</button>
+   <button class="btn" id="aNow">Şimdiki saat</button>
+   <button class="btn sun" id="aRnd">Rastgele saat</button>
+  </div>
+  <div class="row"><span class="b">Yelkovan adımı:</span>
+   <div class="seg" id="aStep"><button data-v="1">1 dk</button><button data-v="5">5 dk</button><button data-v="15">Çeyrek</button><button data-v="30">Buçuk</button></div></div>
+  <div class="row">
+   <label class="ck"><input type="checkbox" id="aMin" checked>Dakikaları göster</label>
+   <label class="ck"><input type="checkbox" id="aRom">Romen rakamları</label>
+   <label class="ck"><input type="checkbox" id="aRain" checked>Gökkuşağı saat</label>
+  </div>
+  <div class="tip">
+   <div class="legend"><span><i style="background:#1a46d8"></i>Akrep: kısa, saati gösterir</span><span><i style="background:var(--red)"></i>Yelkovan: uzun, dakikayı gösterir</span></div>
+   <p>Yelkovanı çevirmeye devam et: Güneş batar, ay çıkar, gün biter!</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="s-dijital" class="band" hidden><div class="wrap">
+ <div class="row sb"><h2 class="ttl">Dijital saati ayarla</h2><button class="btn sun" data-lesson="dijital"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>Tiktak anlatsın</button></div>
+ <div class="scene dSc" id="dSc" role="img" aria-label="Aynı zamanı gösteren üç boyutlu dijital ve analog saat"></div>
+ <div class="dctl">
+  <div class="dset">
+   <div class="spin"><button id="dHu" aria-label="Saati artır">+</button><span class="digi" id="dH">00</span><button id="dHd" aria-label="Saati azalt">−</button></div>
+   <span class="colon">:</span>
+   <div class="spin"><button id="dMu" aria-label="Dakikayı artır">+</button><span class="digi" id="dM">00</span><button id="dMd" aria-label="Dakikayı azalt">−</button></div>
+   <span id="dAP" class="colon" style="font-size:28px"></span>
+  </div>
+  <div>
+   <div class="say" id="dSay" aria-live="polite"></div>
+   <p class="do"><span>Tiktak şu anda:</span> <b id="dDo"></b></p>
+   <div class="row"><button class="btn main" id="dSpeak"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>Sesli oku</button>
+    <div class="seg" id="dMode"><button data-v="24">24 saat</button><button data-v="12">12 saat (ÖÖ/ÖS)</button></div>
+    <div class="seg" id="dStep"><button data-v="1">1 dk</button><button data-v="5">5 dk</button><button data-v="15">15 dk</button></div></div>
+  </div>
+ </div>
+ <h3 class="h3" style="margin-top:36px">Günde iki kez aynı saat</h3>
+ <p class="muted" style="margin-top:6px">Analog saat 12'ye kadar sayar, dijital saat 24'e kadar. Öğleden sonra saatlere 12 eklenir: öğleden sonra 3 = 15:00. Bir saate dokun, gökyüzünü izle.</p>
+ <div class="hours" id="dHours"></div>
+</div></section>
+
+<section id="s-romen" class="band" hidden><div class="wrap">
+ <div class="row sb"><h2 class="ttl">Romen rakamları yedi harfle yazılır</h2><button class="btn sun" data-lesson="romen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>Tiktak anlatsın</button></div>
+ <div class="scene rSc" id="rSc" role="img" aria-label="Yedi Romen rakamı harfi: I, V, X, L, C, D, M"></div>
+ <div class="lets" id="rBtns"></div>
+ <p class="tell" id="rTell" aria-live="polite">Bir harfe dokun, kaç ettiğini gör.</p>
+ <div class="grid" style="margin-top:24px;align-items:start">
+  <div>
+   <h3 class="h3">Üç kural</h3>
+   <div class="tip" style="--tc:var(--c1)"><b>1. Yan yana toplanır.</b> Büyük rakam solda ise topla: VI = 5 + 1 = 6, XV = 10 + 5 = 15</div>
+   <div class="tip" style="--tc:var(--c2);margin-top:20px"><b>2. Küçük solda ise çıkarılır.</b> IV = 5 − 1 = 4, IX = 10 − 1 = 9, XL = 40</div>
+   <div class="tip" style="--tc:var(--c4);margin-top:20px"><b>3. En fazla üç kez tekrar edilir.</b> III = 3 ama 4 için IIII değil IV yazılır. V, L ve D hiç tekrar edilmez.</div>
+   <h3 class="h3" style="margin-top:32px">Saatteki Romen rakamları</h3>
+   <p class="muted">Bir rakama dokun, saat onu göstersin.</p>
+   <div class="r12" id="r12"></div>
+   <div class="rClk" id="rClk" style="margin:18px auto 0" role="img" aria-label="Romen rakamlı saat"></div>
+   <p class="muted" style="font-size:16px">Bazı eski saatlerde 4, IV yerine IIII olarak yazılır.</p>
+  </div>
+  <div>
+   <h3 class="h3">Sihirli çevirici</h3>
+   <p class="muted" style="margin:4px 0">Sayı yaz, Romen rakamına dönüşsün (1–3999).</p>
+   <input class="big" id="rNum" type="number" min="1" max="3999" value="2026" inputmode="numeric" aria-label="Sayı">
+   <div class="rBig" id="rBig"></div>
+   <div class="out" id="rOut" aria-live="polite"></div>
+   <div class="chips" id="rParts"></div>
+   <p class="muted" style="margin:28px 0 4px">Romen rakamı yaz, sayıyı gör.</p>
+   <input class="big" id="rRom" type="text" value="XIV" autocapitalize="characters" autocomplete="off" aria-label="Romen rakamı">
+   <div class="out" id="rOut2" aria-live="polite"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="s-oyun" class="band" hidden><div class="wrap">
+ <h2 class="ttl">Bir oyun seç, yıldızları topla</h2>
+ <div class="games" id="gList" style="margin-top:18px"></div>
+ <div class="row" style="margin-top:26px"><span class="b">Seviye:</span>
+  <div class="seg" id="gLvl"><button data-v="0">Tam saat</button><button data-v="1">Buçuk</button><button data-v="2">Çeyrek</button><button data-v="3">5 dakika</button><button data-v="4">Her dakika</button></div></div>
+ <div class="stage" id="stage"></div>
+</div></section>
+</main>
+
+<div class="lesson" id="lesson" hidden role="dialog" aria-modal="true" aria-labelledby="lT"><div class="lcard">
+ <div class="lhead"><div class="masc" id="lMas"></div><div><h3 id="lT"></h3><div class="dots" id="lDots"></div></div><button class="btn" id="lX">Kapat</button></div>
+ <div class="lvis" id="lVis"></div>
+ <p class="ltext" id="lTx" aria-live="polite"></p>
+ <div class="row"><button class="btn" id="lPrev">Geri</button><button class="btn main" id="lPlay">Tekrar dinle</button><button class="btn sun" id="lNext">İleri</button><label class="ck"><input type="checkbox" id="lAuto" checked>Kendiliğinden ilerle</label></div>
+</div></div>
+
+<div class="lesson" id="hatM" hidden role="dialog" aria-modal="true" aria-labelledby="hatT"><div class="lcard">
+ <div class="lhead"><div style="flex:1"><h3 id="hatT">Tiktak'ın dolabı</h3><p class="muted">Yıldız topladıkça yeni şapkalar açılır. Yıldızların azalmaz.</p></div><button class="btn" id="hatX">Kapat</button></div>
+ <div class="hatg"><div class="masc" id="hatV"></div><div id="hatL"></div></div>
+</div></div>
+<footer class="band wrap"><p class="by">Hazırlayan: <b>Yusuf Kaya</b></p>Öğretmen notu: Yıldızlar, şapkalar ve en iyi skorlar yalnızca bu cihazda saklanır.</footer>
+
+<script src="three-r160.js"></script>
+<script src="motor3d.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
