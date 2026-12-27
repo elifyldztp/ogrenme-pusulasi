@@ -38,6 +38,11 @@ textarea{min-height:190px;resize:vertical;text-transform:none}
 .etiket .indir{position:absolute;right:4px;top:4px;border:0;border-radius:10px;background:#ffffffe6;padding:6px 9px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px #0002;color:#14275a}
 .sayfalar{display:none}
 .imza{margin-top:22px;color:#5a6b8c}
+.indirler{display:grid;gap:8px}
+.indirler a{display:block;padding:10px 12px;border:2px solid #c9d6e6;border-radius:12px;color:#14275a;font-weight:700;text-decoration:none;background:#fbfdff}
+.indirler a:hover{border-color:#14275a}
+a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.cevrim{background:#14275a;color:#fff}
 @media print{
  @page{size:A4 portrait;margin:0}
  body.yatay{}
@@ -78,6 +83,20 @@ textarea{min-height:190px;resize:vertical;text-transform:none}
 <p class="not">Yazdırma ekranında <b>A4</b>, <b>Dikey</b>, <b>Kenar boşluğu: Yok</b> ve <b>Arka plan grafikleri: açık</b> seçin. Her etiketin altındaki <b>⬇</b> düğmesiyle tek etiketi resim (PNG) olarak da indirebilirsiniz.</p>
 <div class="gizlilik">🔒 Adlar hiçbir yere gönderilmez ve kaydedilmez; yalnızca bu sayfada, sizin cihazınızda kullanılır.</div>
 </div>
+<div class="kart" id="dosyalar"><h2>3. Hazır dosyalar</h2>
+<p class="not" style="margin-top:0">Sınıfta en sık geçen 100 isim için hazırlanmış PDF'ler. Adınız listede yoksa yukarıdan kendiniz hazırlayın.</p>
+<div class="indirler">
+<a href="Karne_Cantasi_Balon_100_Isim.pdf" download>📄 Balon · 100 isim (tümü)</a>
+<a href="Karne_Cantasi_Penguen_100_Isim.pdf" download>📄 Penguen · 100 isim (tümü)</a>
+<a href="Balon_Isimler_Ada-Ceren.pdf" download>📄 Balon · Ada – Ceren</a>
+<a href="Balon_Isimler_Cinar-Furkan.pdf" download>📄 Balon · Çınar – Furkan</a>
+<a href="Balon_Isimler_Gokce-Muhammed.pdf" download>📄 Balon · Gökçe – Muhammed</a>
+<a href="Balon_Isimler_Mustafa-Zumra.pdf" download>📄 Balon · Mustafa – Zümra</a>
+</div>
+<a class="btn cevrim" href="Karne_Cantasi_Etiket_Internetsiz.html" download>💾 Etkileşimli sürümü indir (internetsiz)</a>
+<p class="not">İndirdiğiniz dosyayı çift tıklayarak açın; internet olmadan da ad yazıp etiket hazırlayabilir, yazdırabilir ve PNG indirebilirsiniz.</p>
+</div>
+
 </div>
 <div class="kart"><h2 id="sayi">Önizleme</h2><div id="onizleme"></div></div>
 </div>
