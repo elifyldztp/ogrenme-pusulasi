@@ -52,6 +52,7 @@ const EK={
 'ara-tatil-dijital-lise':'lise ara tatil kitapcik tatil',
 'yerli-yolculuk':'yerli yolculuk teknoloji turkiye sehir harita il kesfet',
 'hafiza-ormani':'hafiza eslestirme dikkat kart oyun bellek otizm',
+'duygulari-eslestir':'duygu duygular eslestir yuz ifadesi mutlu uzgun kizgin korkmus sasirmis sakin sosyal duygusal otizm duygu tanima oyun',
 'sakinlesme-kosesi':'sakinlesme sakin nefes nefes egzersizi rahatlama ofke kriz kaygi otizm duygu duzenleme baloncuk mola'
 };
 // Ziyaretçinin kendi kelimesi → sitedeki karşılığı
@@ -60,10 +61,10 @@ odev:'odev ev odevi qr',ev:'ev odevi',okuma:'okuma hece harf basara kitapcik',ya
 harf:'harf hece basara',hece:'hece basara okuma',ses:'ses hece basara',matematik:'matematik sayi islem',sayi:'sayi rakam matematik',rakam:'rakam sayi',
 toplama:'toplama matematik islem',cikarma:'cikarma matematik islem',oyun:'oyun yapboz eslestirme',eglence:'oyun yapboz',puzzle:'yapboz',
 karne:'karne pano belge',tatil:'tatil ara tatil karne',yariyil:'karne tatil pano',pano:'pano karne',sertifika:'basari belgesi',belge:'basari belgesi',
-duygu:'duygu hikaye kalp pusulasi sakinlesme',davranis:'duygu hikaye sakinlesme',ofke:'sakinlesme nefes',kriz:'sakinlesme nefes',sinir:'sakinlesme nefes',kaygi:'sakinlesme nefes hikaye',rahatlama:'sakinlesme nefes',nefes:'nefes sakinlesme',hikaye:'hikaye masal',masal:'masal hikaye',otizm:'sakinlesme nefes dikkat eslestirme bep',
+duygu:'duygu duygulari eslestir yuz hikaye kalp pusulasi sakinlesme',davranis:'duygu hikaye sakinlesme',yuz:'duygulari eslestir yuz ifadesi',ifade:'duygulari eslestir yuz ifadesi',sosyal:'duygulari eslestir hayat bilgisi',ofke:'sakinlesme nefes',kriz:'sakinlesme nefes',sinir:'sakinlesme nefes',kaygi:'sakinlesme nefes hikaye',rahatlama:'sakinlesme nefes',nefes:'nefes sakinlesme',hikaye:'hikaye masal',masal:'masal hikaye',otizm:'duygulari eslestir sakinlesme nefes dikkat eslestirme bep',
 dikkat:'dikkat hafiza eslestirme',hafiza:'hafiza eslestirme',bep:'bep hedefi ogretmen araci',plan:'gunluk plan bep',rapor:'rapor degerlendirme',
 form:'gozlem formu',akilli:'akilli tahta',tahta:'akilli tahta',etkilesimli:'etkilesimli etkinlik',
-hareket:'hareket oyun hareketle guclen',spor:'hareket oyun',beden:'hareket oyun',fen:'dunya gece gunduz',sosyal:'hayat bilgisi',
+hareket:'hareket oyun hareketle guclen',spor:'hareket oyun',beden:'hareket oyun',fen:'dunya gece gunduz',
 okuloncesi:'okul oncesi',anaokulu:'okul oncesi',kres:'okul oncesi',ilkokul:'ilkokul 1 sinif',ortaokul:'ortaokul',lise:'lise',
 veli:'veli aile kaynak odev',aile:'aile veli kaynak',iletisim:'iletisim whatsapp',ulas:'iletisim',
 kagit:'calisma kagidi',foy:'calisma kagidi',test:'calisma kagidi',yazdir:'calisma kagidi materyal pdf',pdf:'pdf materyal'
