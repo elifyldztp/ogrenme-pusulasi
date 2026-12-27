@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Karne Çantası İsim Etiketi Hazırla – Sıcak Hava Balonu · Öğrenme Pusulası</title>
+<title>Karne Çantası İsim Etiketi Hazırla – Balon ve Penguen · Öğrenme Pusulası</title>
 <meta name="description" content="Öğrenci adlarını yazın, karne çantası için sıcak hava balonlu renkli isim etiketleri anında hazırlansın. A4'e 1, 2 ya da 4 etiket; yazdırın, PDF ya da resim olarak indirin. Ücretsiz.">
-<meta property="og:title" content="Karne Çantası İsim Etiketi 🎈 Adı yaz, etiket hazır">
+<meta property="og:title" content="Karne Çantası İsim Etiketi 🎈🐧 Adı yaz, etiket hazır">
 <meta property="og:image" content="https://ogrenmepusulasi.com/etkinlik/karne-cantasi/balon.jpg">
 <link rel="canonical" href="https://ogrenmepusulasi.com/etkinlik/karne-cantasi/">
 <style>
@@ -35,7 +35,7 @@ textarea{min-height:190px;resize:vertical;text-transform:none}
 .etiket .ad div{display:flex;line-height:1}
 .etiket .ad{position:absolute;left:9%;right:9%;top:20.6%;height:14.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Baloo,system-ui,sans-serif;font-weight:800;white-space:nowrap;line-height:1;letter-spacing:.02em;padding-top:1.2cqw}
 .etiket .ad span{paint-order:stroke fill;-webkit-text-stroke:1.4cqw #fff;text-shadow:0 .6cqw .4cqw #0002}
-.etiket .indir{position:absolute;right:4px;bottom:4px;border:0;border-radius:10px;background:#ffffffe6;padding:6px 9px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px #0002;color:#14275a}
+.etiket .indir{position:absolute;right:4px;top:4px;border:0;border-radius:10px;background:#ffffffe6;padding:6px 9px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px #0002;color:#14275a}
 .sayfalar{display:none}
 .imza{margin-top:22px;color:#5a6b8c}
 @media print{
@@ -57,13 +57,15 @@ textarea{min-height:190px;resize:vertical;text-transform:none}
 </style></head><body><div class="k">
 <a class="geri" href="/">← Öğrenme Pusulası</a>
 <h1>Karne Çantası <span>İsim Etiketi</span> 🎈</h1>
-<p class="alt">Öğrencilerin adlarını yazın; sıcak hava balonlu, renkli harfli etiketler anında hazırlansın. Karne çantasına, dolaba ya da panoya asın.</p>
+<p class="alt">Öğrencilerin adlarını yazın; sıcak hava balonlu ya da kar küresinde penguenli, renkli harfli etiketler anında hazırlansın. Karne çantasına, dolaba ya da panoya asın.</p>
 <div class="izgara">
 <div>
 <div class="kart"><h2>1. Adları yazın</h2>
 <label for="liste">Her satıra bir ad</label>
 <textarea id="liste" placeholder="Ada&#10;Ahmet&#10;Zeynep"></textarea>
 <div class="secenek" style="margin-top:8px"><button type="button" id="ornek">Örnek adlarla dene</button><button type="button" id="temizle">Temizle</button></div>
+<label>Görünüm</label>
+<div class="secenek" id="tema"><button type="button" data-v="balon" aria-pressed="true">🎈 Sıcak hava balonu</button><button type="button" data-v="penguen" aria-pressed="false">🐧 Kar küresi penguen</button></div>
 <label>Harfler</label>
 <div class="secenek" id="harf"><button type="button" data-v="buyuk" aria-pressed="true">BÜYÜK HARF</button><button type="button" data-v="oldugu" aria-pressed="false">Yazdığım gibi</button></div>
 <label>Renkler</label>
@@ -87,8 +89,9 @@ textarea{min-height:190px;resize:vertical;text-transform:none}
 var $=function(i){return document.getElementById(i)};
 var PALET=['#138a9c','#d1453b','#6b3fa0','#2e8b3d','#e07a1f','#1d5fb8','#c2185b'];
 var TEK={lacivert:'#14275a',kirmizi:'#c8202f'};
-var ayar={harf:'buyuk',renk:'renkli',duzen:'1'};
-var IMG=new Image();IMG.src='balon.jpg';
+var TEMA={balon:{img:'balon.jpg',w:1055,h:1491,l:9,r:9,t:20.6,y:14.6},penguen:{img:'penguen.jpg',w:1163,h:1352,l:11,r:11,t:79,y:13.6}};
+var ayar={harf:'buyuk',renk:'renkli',duzen:'1',tema:'balon'};
+var IMGS={};function img(){var T=TEMA[ayar.tema];if(!IMGS[T.img]){IMGS[T.img]=new Image();IMGS[T.img].src=T.img}return IMGS[T.img]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function adlar(){return $('liste').value.split(/\n+/).map(function(s){return s.replace(/^\s*\d+[\.\)\-]\s*/,'').replace(/\s+/g,' ').trim()}).filter(Boolean).slice(0,80).map(function(a){return ayar.harf==='buyuk'?a.toLocaleUpperCase('tr-TR'):a})}
 function harfRenk(i,ch){if(ayar.renk!=='renkli')return TEK[ayar.renk];return PALET[i%PALET.length]}
@@ -96,25 +99,25 @@ function satirlar(ad){var n=Array.from(ad).length;if(n<=11||ad.indexOf(' ')<0)re
  for(var i=1;i<k.length;i++){var a=k.slice(0,i).join(' '),b=k.slice(i).join(' ');var f=Math.max(a.length,b.length);if(f<fark){fark=f;en=[a,b]}}return en}
 function boy(ad){var L=satirlar(ad),n=Math.max.apply(null,L.map(function(x){return Array.from(x).length}));return Math.max(4.2,Math.min(L.length>1?8.2:13,92/(n*0.62)))} // cqw
 function etiketHTML(ad,i){var j=0;var harfler=satirlar(ad).map(function(sat){return '<div>'+Array.from(sat).map(function(c){if(c===' ')return '<span>\u00a0</span>';return '<span style="color:'+harfRenk(j++,c)+'">'+esc(c)+'</span>'}).join('')+'</div>'}).join('');
- return '<div class="etiket"><img src="balon.jpg" alt=""><div class="ad" style="font-size:'+boy(ad)+'cqw">'+harfler+'</div>'+(i>=0?'<button class="indir" data-i="'+i+'" title="Resim olarak indir">⬇ PNG</button>':'')+'</div>'}
+ var T=TEMA[ayar.tema];return '<div class="etiket" style="aspect-ratio:'+T.w+'/'+T.h+'"><img src="'+T.img+'" alt=""><div class="ad" style="left:'+T.l+'%;right:'+T.r+'%;top:'+T.t+'%;height:'+T.y+'%;font-size:'+boy(ad)+'cqw">'+harfler+'</div>'+(i>=0?'<button class="indir" data-i="'+i+'" title="Resim olarak indir">⬇ PNG</button>':'')+'</div>'}
 function ciz(){var L=adlar();var goster=L.length?L:['ADIN'];
  $('onizleme').innerHTML=goster.map(function(a,i){return etiketHTML(a,L.length?i:-1)}).join('');
  $('sayi').textContent=L.length?'Önizleme · '+L.length+' etiket':'Önizleme (ad yazınca burada görünür)';
  var n=+ayar.duzen,s='';for(var i=0;i<L.length;i+=n){s+='<div class="sayfa d'+n+'">'+L.slice(i,i+n).map(function(a){return etiketHTML(a,-1)}).join('')+'</div>'}
  $('sayfalar').innerHTML=s}
 function grup(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});ayar[id]=b.dataset.v;ciz()})}
-grup('harf');grup('renk');grup('duzen');
+grup('harf');grup('renk');grup('duzen');grup('tema');
 $('liste').addEventListener('input',ciz);
 $('ornek').onclick=function(){$('liste').value='Ada\nAhmet\nZeynep\nMustafa\nİrem\nÇınar';ciz()};
 $('temizle').onclick=function(){$('liste').value='';ciz();$('liste').focus()};
 $('yazdir').onclick=function(){if(!adlar().length){$('sayi').textContent='Önce en az bir ad yazın.';$('liste').focus();return}window.print()};
 // Tek etiketi PNG indir
 $('onizleme').addEventListener('click',function(e){var b=e.target.closest('.indir');if(!b)return;var ad=adlar()[+b.dataset.i];if(!ad)return;
- var hazir=function(){var W=IMG.naturalWidth,H=IMG.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(IMG,0,0);
+ var IMG=img(),T=TEMA[ayar.tema];var hazir=function(){var W=IMG.naturalWidth,H=IMG.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.drawImage(IMG,0,0);
   var fs=boy(ad)/100*W;x.font='800 '+fs+'px Baloo, system-ui, sans-serif';x.textBaseline='middle';x.lineJoin='round';
   var L=satirlar(ad),olc=function(t){var cs=Array.from(t),g=cs.map(function(ch){return x.measureText(ch).width});return {cs:cs,g:g,w:g.reduce(function(a,b){return a+b},0)+(cs.length-1)*fs*.02}};
-  var M=L.map(olc),maxW=W*.82,en=Math.max.apply(null,M.map(function(m){return m.w}));if(en>maxW){fs*=maxW/en;x.font='800 '+fs+'px Baloo, system-ui, sans-serif';M=L.map(olc)}
-  var orta=H*(0.206+0.073)+W*.006+(L.length>1?W*.022:0),j=0,ara=fs*.98;
+  var M=L.map(olc),maxW=W*(1-(T.l+T.r)/100)*.98,en=Math.max.apply(null,M.map(function(m){return m.w}));if(en>maxW){fs*=maxW/en;x.font='800 '+fs+'px Baloo, system-ui, sans-serif';M=L.map(olc)}
+  var orta=H*(T.t+T.y/2)/100+W*.006+(L.length>1?(ayar.tema==='balon'?W*.022:W*.014):0),j=0,ara=fs*.98;
   M.forEach(function(m,si){var px=(W-m.w)/2,py=orta+(si-(M.length-1)/2)*ara;
    m.cs.forEach(function(ch,k){if(ch!==' '){x.lineWidth=W*.028;x.strokeStyle='#fff';x.shadowColor='rgba(0,0,0,.15)';x.shadowOffsetY=W*.006;x.shadowBlur=W*.004;x.strokeText(ch,px,py);x.shadowColor='transparent';x.fillStyle=harfRenk(j++,ch);x.fillText(ch,px,py)}px+=m.g[k]+fs*.02})});
   c.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Karne_Etiketi_'+ad.replace(/\s+/g,'_')+'.png';document.body.append(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)},'image/png')};

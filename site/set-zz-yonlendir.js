@@ -26,7 +26,7 @@ const BOLUM=[
 ['İletişim','Bize WhatsApp ya da e-postayla ulaşın.','#iletisim','İletişim','iletisim ulas whatsapp telefon e posta mail mesaj yaz'],
 ['Gizlilik ve analiz tercihleri','Kişisel veriler ve çerez tercihleri.','#gizlilik','Gizlilik','gizlilik kvkk cerez veri'],
 ['Karne Günü Başarı Belgesi','Sınıf listesini yapıştırın; her öğrenciye özel övgüyle belgeler hazırlansın.','/etkinlik/basari-belgesi/','Karne','basari belgesi sertifika belge karne odul takdir tesekkur ovgu'],
-['Karne çantası isim etiketi','Adı yazın, sıcak hava balonlu renkli isim etiketi hazırlansın; yazdırın ya da PNG indirin.','/etkinlik/karne-cantasi/','Karne','karne cantasi canta isim etiketi etiket isimlik ad yazma balon dolap etiketi kapı isimligi sinif listesi'],
+['Karne çantası isim etiketi','Adı yazın; sıcak hava balonlu ya da penguenli renkli isim etiketi hazırlansın, yazdırın ya da PNG indirin.','/etkinlik/karne-cantasi/','Karne','karne cantasi canta isim etiketi etiket isimlik ad yazma balon penguen kar kuresi dolap etiketi kapı isimligi sinif listesi'],
 ['Kısa Bir Mola karne panosu','A4\'e yazdırılıp birleştirilen dev pano ve akıllı tahta sürümü.','/etkinlik/karne-panosu/','Karne','karne panosu pano afis yariyil tatil kardan adam sinif susleme'],
 ['Tatil Treni karne panosu','Dev afiş, öğrenci fotoğraflı tatil biletleri ve akıllı tahta sürümü.','/etkinlik/tatil-treni/','Karne','karne panosu tatil treni bilet afis pano yariyil fotograf'],
 ['Akıllı tahtada pano (Kısa Bir Mola)','Çıktı almadan tam ekran karne panosu.','/etkinlik/karne-panosu/tahta.html','Akıllı tahta','akilli tahta pano tam ekran karne'],
