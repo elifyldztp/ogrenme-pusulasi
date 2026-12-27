@@ -124,7 +124,7 @@ a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box
 var $=function(i){return document.getElementById(i)};
 var PALET=['#138a9c','#d1453b','#6b3fa0','#2e8b3d','#e07a1f','#1d5fb8','#c2185b'];
 var TEK={lacivert:'#14275a',kirmizi:'#c8202f'};
-var TEMA={balon:{img:'balon.jpg',w:1055,h:1491,l:9,r:9,t:20.6,y:14.6},penguen:{img:'penguen.jpg',w:1163,h:1352,l:11,r:11,t:79,y:13.6}};
+var TEMA={balon:{img:'balon.jpg',w:1055,h:1491,l:10.4,r:12.2,t:23.8,y:13.2},penguen:{img:'penguen.jpg',w:1163,h:1352,l:10.8,r:11.8,t:79.2,y:13.6}};
 var ayar={harf:'buyuk',renk:'renkli',duzen:'1',tema:'balon'};
 var IMGS={},secili={};function img(){var T=TEMA[ayar.tema];if(!IMGS[T.img]){IMGS[T.img]=new Image();IMGS[T.img].src=T.img}return IMGS[T.img]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -154,8 +154,8 @@ function tuval(ad,olcek){var IMG=img(),T=TEMA[ayar.tema];olcek=olcek||1;var W=Ma
   var fs=boy(ad)/100*W;x.font='800 '+fs+'px Baloo, system-ui, sans-serif';x.textBaseline='middle';x.lineJoin='round';
   var L=satirlar(ad),olc=function(t){var cs=Array.from(t),g=cs.map(function(ch){return x.measureText(ch).width});return {cs:cs,g:g,w:g.reduce(function(a,b){return a+b},0)+(cs.length-1)*fs*.02}};
   var M=L.map(olc),maxW=W*(1-(T.l+T.r)/100)*.98,en=Math.max.apply(null,M.map(function(m){return m.w}));if(en>maxW){fs*=maxW/en;x.font='800 '+fs+'px Baloo, system-ui, sans-serif';M=L.map(olc)}
-  var orta=H*(T.t+T.y/2)/100+W*.006+(L.length>1?(ayar.tema==='balon'?W*.022:W*.014):0),j=0,ara=fs*.98;
-  M.forEach(function(m,si){var px=(W-m.w)/2,py=orta+(si-(M.length-1)/2)*ara;
+  var orta=H*(T.t+T.y/2)/100+W*.006,j=0,ara=fs*.98;
+  var mx=W*(T.l+(100-T.l-T.r)/2)/100;M.forEach(function(m,si){var px=mx-m.w/2,py=orta+(si-(M.length-1)/2)*ara;
    m.cs.forEach(function(ch,k){if(ch!==' '){x.lineWidth=W*.028;x.strokeStyle='#fff';x.shadowColor='rgba(0,0,0,.15)';x.shadowOffsetY=W*.006;x.shadowBlur=W*.004;x.strokeText(ch,px,py);x.shadowColor='transparent';x.fillStyle=harfRenk(j++,ch);x.fillText(ch,px,py)}px+=m.g[k]+fs*.02})});
   return c}
 function dosyaAdi(ad,uz){var a=ad.replace(/[\\/:*?"<>|]+/g,'').trim();if(ayar.harf==='buyuk')a=a.toLocaleLowerCase('tr-TR').replace(/(^|\s)(\S)/g,function(m,b,c){return b+c.toLocaleUpperCase('tr-TR')});return a.replace(/\s+/g,' ')+' - Karne Etiketi.'+uz}
