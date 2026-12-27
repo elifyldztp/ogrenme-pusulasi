@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karne Günü Başarı Belgesi Hazırla – Öğrenciye Özel, Ücretsiz · Öğrenme Pusulası</title>
+<meta name="description" content="Sınıf listenizi yapıştırın, her öğrenciye özel övgüyle renkli başarı belgeleri tek tıkla hazırlansın ve yazdırılsın. Karne günü için ücretsiz, özel eğitim ve ilkokul sınıflarına uygun.">
+<meta property="og:title" content="Karne Günü Başarı Belgesi: Her öğrenciye özel övgüyle 🏆">
+<meta property="og:image" content="https://ogrenmepusulasi.com/etkinlik/basari-belgesi/kis.jpg">
+<link rel="preload" as="image" href="renkli.jpg">
+<link rel="canonical" href="https://ogrenmepusulasi.com/etkinlik/basari-belgesi/">
+<style>
+@font-face{font-family:Baloo;font-weight:600;src:url(yazi/baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;font-weight:600;src:url(yazi/baloo-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Baloo;font-weight:800;src:url(yazi/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Baloo;font-weight:800;src:url(yazi/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--lac:#14275a;--kir:#c2202f;--tur:#e07a1f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef3f8;color:#14275a}
+.k{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+a.geri{color:#14275a;font-weight:700;text-decoration:none}
+h1{font-family:Baloo,system-ui;font-weight:800;font-size:clamp(26px,4.4vw,40px);margin:10px 0 4px;line-height:1.1}
+h1 span{color:var(--kir)}
+.alt{margin:0 0 16px;font-size:17px;color:#33456e}
+.kart{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 10px #14275a14;margin-bottom:14px}
+.kart h2{font-size:18px;margin:0 0 10px}
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label{font-size:14px;font-weight:600;display:block}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:9px 10px;border:2px solid #c9d6e6;border-radius:10px;margin-top:4px;background:#fff;color:#14275a}
+textarea{min-height:130px;resize:vertical}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer;background:#e3ebf5;color:#14275a}
+.btn.ana{background:var(--kir);color:#fff}
+.btn.sari{background:#ffd34d}
+.satirlar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px 4px;text-align:left;vertical-align:top;font-size:14px}
+th{color:#5a6b8c;font-weight:600}
+td:first-child{font-weight:700;width:26%}
+.not{font-size:13px;color:#5a6b8c;margin:8px 0 0}
+.gizlilik{background:#e9f8ef;color:#1d5b36;border-radius:12px;padding:10px 14px;font-size:14px}
+#onizleme{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.belge{position:relative;aspect-ratio:297/210;container-type:inline-size;overflow:hidden;border-radius:6px;box-shadow:0 4px 14px #0002;background:#fff;font-family:Baloo,system-ui,sans-serif;color:var(--lac)}
+.belge img.zemin{position:absolute;inset:0;width:100%;height:100%;display:block}
+.belge .y{position:absolute;left:12%;right:12%;text-align:center;line-height:1.05}
+.b-baslik{top:9.5%;font-weight:800;font-size:7.4cqw;color:var(--kir);letter-spacing:.06em;text-shadow:0 .25cqw 0 #fff,0 .5cqw 0 #0001}
+.b-ust{top:23%;font-weight:600;font-size:2.2cqw;color:#4a5c86}
+.b-ad{top:28.5%;font-weight:800;font-size:6.2cqw;color:var(--lac)}
+.b-cizgi{position:absolute;left:28%;right:28%;top:40.5%;border-top:.35cqw dashed #e0a93a}
+.b-unvan{top:43.5%;font-weight:800;font-size:3.5cqw;color:var(--tur)}
+.b-cumle{top:51.5%;font-weight:600;font-size:2.35cqw;left:15%;right:15%;line-height:1.3}
+.b-donem{top:66%;font-weight:600;font-size:1.8cqw;color:#5a6b8c}
+.b-alt{position:absolute;top:80%;font-weight:600;font-size:1.7cqw;text-align:center;width:16%;line-height:1.2}
+.b-alt b{display:block;font-weight:800;font-size:1.9cqw;border-top:.2cqw solid #14275a55;padding-top:.6cqw;margin-top:.4cqw}
+.b-tarih{left:39%}.b-imza{left:55%}
+.b-madalya{position:absolute;left:78.6%;top:76.4%;transform:translate(-50%,-50%);width:8cqw;text-align:center;font-weight:800;color:#b07a10;font-size:2.1cqw;line-height:1}
+.b-madalya.yildiz{font-size:4.6cqw;color:#e8a90f}
+.b-imzaci{position:absolute;bottom:.4%;left:0;right:0;text-align:center;font-size:.85cqw;color:#14275a99;font-family:system-ui,sans-serif}
+.imza{margin-top:22px;color:#5a6b8c}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{background:#fff}
+ .k>*:not(#onizleme){display:none!important}
+ .k{padding:0;max-width:none}
+ #onizleme{display:block}
+ .belge{width:297mm;height:210mm;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .belge:last-child{page-break-after:auto;break-after:auto}
+}
+</style></head><body><div class="k">
+<a class="geri" href="/">← Öğrenme Pusulası</a>
+<h1>Karne Günü <span>Başarı Belgesi</span> 🏆</h1>
+<p class="alt">Sınıf listenizi yapıştırın, her öğrenciye kendine özel bir övgü seçin; renkli belgeler tek tıkla hazırlansın ve yazdırılsın.</p>
+
+<div class="kart"><h2>1. Belge bilgileri</h2>
+<div class="izgara">
+<label>Okul adı<input id="okul" placeholder="Örn. Atatürk İlkokulu"></label>
+<label>Sınıf<input id="sinif" placeholder="Örn. 1-A sınıfı"></label>
+<label>Öğretmen adı<input id="ogretmen" placeholder="Örn. Ayşe Yılmaz"></label>
+<label>Tarih<input id="tarih"></label>
+<label>Dönem satırı<input id="donem" value="2026–2027 Eğitim Öğretim Yılı 1. Dönem"></label>
+<label>Belge görünümü<select id="tema"><option value="kis">❄️ Kış (lacivert)</option><option value="renkli">🌈 Rengârenk</option></select></label>
+<label>Madalyanın içi<select id="madalya"><option value="★">★ Yıldız</option><option value="1. DÖNEM">1. DÖNEM</option><option value="BRAVO!">BRAVO!</option><option value="SÜPER!">SÜPER!</option><option value="">Boş bırak</option></select></label>
+</div></div>
+
+<div class="kart"><h2>2. Öğrenciler</h2>
+<label>Her satıra bir öğrenci adı yazın ya da listeyi yapıştırın<textarea id="liste" placeholder="Ali Kaya&#10;Zeynep Demir&#10;Mert Aydın"></textarea></label>
+<div class="satirlar"><button class="btn sari" id="dagit">🎲 Herkese farklı övgü dağıt</button><button class="btn" id="ornek">Örnek listeyle dene</button></div>
+<div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Öğrenci</th><th>Övgü</th><th>İsterseniz kendi cümleniz</th></tr></thead><tbody id="tablo"></tbody></table></div>
+<p class="not">Kendi cümlenizi yazarsanız seçilen övgünün cümlesinin yerine o yazılır. Başlık (ör. "Okuma Yıldızı") aynı kalır.</p>
+</div>
+
+<div class="kart">
+<div class="gizlilik">🔒 Öğrenci adları hiçbir yere gönderilmez ve kaydedilmez; yalnızca bu sayfada, sizin cihazınızda kullanılır. Sayfayı kapatınca silinir.</div>
+<div class="satirlar"><button class="btn ana" id="yazdir">🖨️ Tüm belgeleri yazdır / PDF kaydet</button><span class="not" id="sayi" style="align-self:center"></span></div>
+<p class="not">Yazdırma ekranında <b>Yatay</b> yön, <b>A4</b> kâğıt ve <b>Arka plan grafikleri: açık</b> seçili olsun. "PDF olarak kaydet" seçerseniz belgeleri dosya olarak saklayabilirsiniz.</p>
+</div>
+
+<div id="onizleme"></div>
+<p class="imza">Hazırlayan: Elif Yıldıztepe · Görselleri ve övgüleri kendi sınıfınızda özgürce kullanabilirsiniz.</p>
+</div>
+<script>
+(function(){
+var OVGULER=[
+['Güler Yüz Yıldızı','Gülümsemesiyle sınıfımızı her gün aydınlattığı için'],
+['Yardımseverlik Yıldızı','Arkadaşlarına her zaman yardım eli uzattığı için'],
+['Okuma Yıldızı','Harfleri ve kelimeleri büyük bir hevesle öğrendiği için'],
+['Matematik Kahramanı','Sayılarla oynamayı ve saymayı çok sevdiği için'],
+['Sabır ve Emek Yıldızı','Hiç vazgeçmeden, sabırla çalışıp ilerlediği için'],
+['Arkadaşlık Yıldızı','Sınıfımızın en güzel ve en sıcak arkadaşı olduğu için'],
+['Renklerin Ustası','Resimleri ve el işleriyle hepimizi mutlu ettiği için'],
+['Müzik Yıldızı','Şarkılarıyla ve ritmiyle sınıfımıza neşe kattığı için'],
+['Hareket Yıldızı','Oyunlarda ve hareket etkinliklerinde gösterdiği coşku için'],
+['Meraklı Kâşif','Her şeyi merak edip sorular sorarak öğrendiği için'],
+['Düzen Yıldızı','Eşyalarını ve sınıfını özenle düzenli tuttuğu için'],
+['Cesaret Yıldızı','Yeni şeyleri denemekten hiç korkmadığı için'],
+['Kendi Başına Başaran','Görevlerini kendi başına yapmayı öğrendiği için'],
+['İletişim Yıldızı','Duygularını ve isteklerini anlatmakta çok ilerlediği için'],
+['Paylaşım Yıldızı','Oyuncaklarını ve sevgisini arkadaşlarıyla paylaştığı için'],
+['Kural Kahramanı','Sınıf kurallarına özenle uyarak hepimize örnek olduğu için'],
+['Güzel Yazı Yıldızı','Harflerini özenle ve güzel yazdığı için'],
+['Dikkat Yıldızı','Etkinliklere dikkatle odaklanıp tamamladığı için'],
+['Nezaket Yıldızı','Kibar sözleri ve güzel davranışlarıyla örnek olduğu için'],
+['Gelişim Yıldızı','Bu dönem her alanda kocaman adımlar attığı için'],
+['Hayvan Dostu','Doğayı ve hayvanları sevip koruduğu için'],
+['Sorumluluk Yıldızı','Ödevlerini ve görevlerini zamanında yaptığı için'],
+['Neşe Kaynağı','Enerjisiyle ve kahkahasıyla sınıfımızı şenlendirdiği için'],
+['Başarı Yıldızı','Bu dönem gösterdiği çaba ve güzel başarılar için']];
+var $=function(i){return document.getElementById(i)};
+var ogr=[];// {ad, ovgu, ozel}
+try{$('tarih').value=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function listeOku(){
+ var adlar=$('liste').value.split(/\n+/).map(function(s){return s.replace(/^\s*\d+[\.\)\-]\s*/,'').trim()}).filter(Boolean).slice(0,60);
+ var eski={};ogr.forEach(function(o){eski[o.ad]=o});
+ ogr=adlar.map(function(a,i){return eski[a]||{ad:a,ovgu:i%OVGULER.length,ozel:''}});
+ tabloCiz();ciz();
+}
+function tabloCiz(){
+ var secenek=OVGULER.map(function(o,i){return '<option value="'+i+'">'+esc(o[0])+'</option>'}).join('');
+ $('tablo').innerHTML=ogr.map(function(o,i){return '<tr><td>'+esc(o.ad)+'</td><td><select data-i="'+i+'" class="sec">'+secenek+'</select></td><td><input data-i="'+i+'" class="oz" maxlength="90" placeholder="'+esc(OVGULER[o.ovgu][1])+'" value="'+esc(o.ozel)+'"></td></tr>'}).join('');
+ document.querySelectorAll('.sec').forEach(function(s){s.value=ogr[s.dataset.i].ovgu;s.onchange=function(){var o=ogr[s.dataset.i];o.ovgu=+s.value;s.closest('tr').querySelector('.oz').placeholder=OVGULER[o.ovgu][1];ciz()}});
+ document.querySelectorAll('.oz').forEach(function(s){s.oninput=function(){ogr[s.dataset.i].ozel=s.value;ciz()}});
+}
+function ciz(){
+ var TEMA={kis:{img:'kis.jpg',mx:78.6,my:76.4},renkli:{img:'renkli.jpg',mx:75.5,my:74.9}}[$('tema').value]||{img:'kis.jpg',mx:78.6,my:76.4};var okul=$('okul').value.trim(),sinif=$('sinif').value.trim(),ogrt=$('ogretmen').value.trim(),tarih=$('tarih').value.trim(),donem=$('donem').value.trim(),mad=$('madalya').value;
+ var ust=[okul,sinif].filter(Boolean).join(' · ');
+ var liste=ogr.length?ogr:[{ad:'Öğrencinin Adı',ovgu:0,ozel:''}];
+ $('onizleme').innerHTML=liste.map(function(o){var ov=OVGULER[o.ovgu];var c=(o.ozel||ov[1]).trim();
+  var adBoy=o.ad.length>22?'font-size:4.6cqw':(o.ad.length>16?'font-size:5.4cqw':'');
+  return '<div class="belge"><img class="zemin" src="'+TEMA.img+'" alt="">'+
+  '<div class="y b-baslik">BAŞARI BELGESİ</div>'+
+  '<div class="y b-ust">'+(ust?esc(ust)+' öğrencisi':'Sevgili öğrencimiz')+'</div>'+
+  '<div class="y b-ad" style="'+adBoy+'">'+esc(o.ad)+'</div><div class="b-cizgi"></div>'+
+  '<div class="y b-unvan">★ '+esc(ov[0])+' ★</div>'+
+  '<div class="y b-cumle">'+esc(c)+' bu başarı belgesini almaya hak kazanmıştır. Tebrik ederiz!</div>'+
+  (donem?'<div class="y b-donem">'+esc(donem)+'</div>':'')+
+  '<div class="b-alt b-tarih">'+esc(tarih||' ')+'<b>Tarih</b></div>'+
+  '<div class="b-alt b-imza">'+esc(ogrt||' ')+'<b>Öğretmeni</b></div>'+
+  (mad?'<div class="b-madalya'+(mad==='★'?' yildiz':'')+'" style="left:'+TEMA.mx+'%;top:'+TEMA.my+'%">'+esc(mad)+'</div>':'')+
+  '<div class="b-imzaci">ogrenmepusulasi.com · Hazırlayan: Elif Yıldıztepe</div></div>'}).join('');
+ $('sayi').textContent=ogr.length?ogr.length+' belge hazır':'Önce öğrenci listesini yazın (aşağıda örnek belge görünüyor).';
+}
+$('liste').addEventListener('input',listeOku);
+['okul','sinif','ogretmen','tarih','donem','madalya','tema'].forEach(function(i){$(i).addEventListener('input',ciz);$(i).addEventListener('change',ciz)});
+$('dagit').onclick=function(){var s=OVGULER.map(function(_,i){return i});for(var i=s.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=s[i];s[i]=s[j];s[j]=t}
+ ogr.forEach(function(o,i){o.ovgu=s[i%s.length];o.ozel=''});tabloCiz();ciz()};
+$('ornek').onclick=function(){$('liste').value='Ali Kaya\nZeynep Demir\nMert Aydın\nElif Şahin';listeOku()};
+$('yazdir').onclick=function(){if(!ogr.length){alertYok();return}window.print()};
+function alertYok(){$('sayi').textContent='Yazdırmadan önce öğrenci listesini yazın.';$('liste').focus()}
+ciz();
+})();
+</script>
+</body></html>
