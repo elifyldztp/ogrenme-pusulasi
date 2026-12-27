@@ -41,6 +41,14 @@ h1{font-size:clamp(28px,5vw,48px);margin:0 0 6px;font-weight:800}
 .yuz{border:0;background:#fff;border-radius:26px;padding:18px 8px;box-shadow:0 6px 18px #24425e14;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(16px,2.4vw,22px);font-weight:800}
 .yuz svg{width:min(22vw,130px);height:auto}
 #cevap{font-size:clamp(20px,3vw,28px);font-weight:700;max-width:720px;margin:22px 0 16px;min-height:2.6em;line-height:1.35}
+#bilgi{position:fixed;inset:0;background:#24425e66;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+#bilgi[hidden]{display:none}
+#bilgi .kutu{background:#fff;border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;padding:20px 24px;text-align:left;line-height:1.55;font-size:16px;user-select:text;box-shadow:0 20px 60px #24425e40}
+#bilgi h2{margin:4px 0 10px;font-size:24px}
+#bilgi h3{margin:16px 0 6px;font-size:18px;color:#2f7f6f}
+#bilgi ul{margin:0;padding-left:22px}#bilgi li{margin:5px 0}
+#bilgi .kucukyazi{font-size:14px;color:#5b7a94}
+@media(max-width:640px){#bilgiBtn{left:10px;right:auto!important}}
 #imza{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#5b7a94aa;pointer-events:none}
 details{position:fixed;bottom:28px;right:12px;max-width:360px;background:#fff;border-radius:14px;padding:8px 14px;font-size:14px;text-align:left;box-shadow:0 4px 16px #24425e18;z-index:4}
 details summary{cursor:pointer;font-weight:700}
@@ -98,11 +106,32 @@ details p{margin:6px 0;line-height:1.45}
 <div class="satir" id="cevapDug" hidden><button class="dugme ana" data-git="nefes">🎈 Nefes balonu</button><button class="dugme" data-git="baloncuk">🫧 Baloncuklar</button><button class="dugme" data-git="ev">Ana menü</button></div>
 </section>
 
-<details><summary>Öğretmen ve aile için</summary>
-<p><b>Nefes Balonu:</b> Balon büyürken burundan nefes alınır, kısa tutulur, küçülürken ağızdan yavaşça verilir. 5 nefes sürer. Çocuk hazır olunca "Başla"ya basın; ilk günlerde siz de birlikte nefes alın.</p>
-<p><b>Baloncuklar:</b> Puan ve süre yoktur; amaç dikkati yavaş bir harekete vermektir.</p>
-<p><b>Nasıl hissediyorum?</b> Çocuğun duygusunu adlandırmasına yardım eder. "Hâlâ zor" seçilirse yanına gidin.</p>
-<p>Uyaran azdır, ani ses yoktur; sesi sağ üstten kapatabilirsiniz. Kriz anında değil, kriz başlamadan önce ya da ders aralarında rutin olarak kullanıldığında daha etkilidir.</p></details>
+<button class="kucuk" id="bilgiBtn" style="position:fixed;bottom:28px;right:12px;z-index:4">ℹ️ Oyun hakkında</button>
+<div id="bilgi" role="dialog" aria-modal="true" aria-labelledby="bilgiBaslik" hidden><div class="kutu">
+<button class="kucuk" id="bilgiKapat" style="float:right">✕ Kapat</button>
+<h2 id="bilgiBaslik">Sakinleşme Köşesi hakkında</h2>
+<p>Sakinleşme Köşesi, çocuğun yoğun duygular yaşadığında ya da dikkatini toplamakta zorlandığında <b>bedenini ve duygularını düzenlemesine yardım eden</b>, sesli ve az uyaranlı bir dijital mola alanıdır. Otizm spektrumundaki öğrenciler, dikkat eksikliği yaşayan, kaygılı ya da öfkesini yönetmekte zorlanan çocuklar ve okul öncesinden ilkokula kadar tüm öğrenciler için hazırlanmıştır.</p>
+<h3>Üç bölüm</h3>
+<ul>
+<li><b>🎈 Nefes Balonu:</b> Balon büyürken burundan nefes alınır, kısa bir süre tutulur, balon küçülürken ağızdan yavaşça verilir. Nefes vermenin almaktan uzun olduğu bu ritim (yavaş tempoda 4 sn al, 2 sn tut, 6 sn ver) bedeni sakinleştirir. Beş nefes sürer; her nefeste bir nokta dolar, çocuk ne kadar kaldığını görür.</li>
+<li><b>🫧 Baloncuklar:</b> Ekranda yavaşça yükselen baloncuklara dokunulur; her dokunuşta yumuşak bir ses çıkar. Puan, süre ve kaybetme yoktur. Amaç, dikkati yavaş ve öngörülebilir bir harekete vermektir.</li>
+<li><b>😊 Nasıl hissediyorum?:</b> Çocuk "Sakinim", "Biraz daha iyiyim" ya da "Hâlâ zor" seçeneklerinden birini seçerek duygusunu adlandırır ve seçimine uygun sesli bir yanıt alır.</li>
+</ul>
+<h3>Hangi becerileri destekler?</h3>
+<ul><li>Öz düzenleme ve sakinleşme stratejisi kazanma</li><li>Nefes kontrolü</li><li>Duyguyu tanıma ve adlandırma</li><li>Yardım isteme ("Öğretmenine söyleyebilirsin")</li><li>Dikkati sürdürme ve geçişlere hazırlanma</li></ul>
+<h3>Nasıl kullanılır?</h3>
+<ul>
+<li>En iyi sonuç için oyunu <b>kriz anında değil, kriz başlamadan önce</b> ya da ders aralarında, her gün aynı saatte rutin olarak kullanın. Çocuk sakinken öğrendiği yöntemi zor anlarda daha kolay kullanır.</li>
+<li>İlk günlerde çocukla birlikte nefes alın; balonu işaret ederek model olun.</li>
+<li>Sınıfta bir "sakinleşme köşesi" varsa tablet ya da akıllı tahtada bu sayfayı açık tutabilirsiniz.</li>
+<li>"Hâlâ zor" seçilirse çocuğun yanına gidin; tekrar nefes balonuna dönebilir ya da başka bir sakinleştirici etkinliğe geçebilirsiniz.</li>
+<li>Aileler de evde aynı rutini kullanabilir; okul ve evde aynı yöntem, genellemeyi kolaylaştırır.</li>
+</ul>
+<h3>Ayarlar</h3>
+<ul><li><b>🐢 Yavaş / 🐇 Orta:</b> Nefes temposunu değiştirir. Küçük çocuklar için orta tempo daha kolay olabilir.</li><li><b>🔊 Ses:</b> Yönergeler ve baloncuk sesleri tek düğmeyle kapatılır. Sese duyarlı öğrenciler için sessiz de kullanılabilir.</li></ul>
+<p class="kucukyazi">Bu oyun bir terapi yerine geçmez; öğretmen ve ailenin kullandığı destekleyici bir araçtır. Oyun hiçbir kişisel bilgi toplamaz ve kaydetmez.</p>
+<p class="kucukyazi"><b>Hazırlayan: Elif Yıldıztepe</b> · Özel Eğitim Öğretmeni</p>
+</div></div>
 <div id="imza">Hazırlayan: Elif Yıldıztepe · ogrenmepusulasi.com</div>
 
 <script>
@@ -123,6 +152,7 @@ function goster(id){document.querySelectorAll('.ekran').forEach(function(e){e.cl
  if(id==='ev')soyle('secim')}
 document.addEventListener('click',function(e){sesAc();var b=e.target.closest('[data-git]');if(b)goster(b.dataset.git)});
 $('evBtn').onclick=function(){goster('ev')};
+$('bilgiBtn').onclick=function(){$('bilgi').hidden=false;$('bilgiKapat').focus()};$('bilgiKapat').onclick=function(){$('bilgi').hidden=true};$('bilgi').addEventListener('click',function(e){if(e.target.id==='bilgi')this.hidden=true});document.addEventListener('keydown',function(e){if(e.key==='Escape')$('bilgi').hidden=true});
 
 // ---- Nefes balonu ----
 var NEFES=5,tur=0,zaman=[],calisiyor=false,balon=$('balon');

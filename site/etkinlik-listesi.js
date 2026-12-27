@@ -60,6 +60,7 @@ window.ETKINLIKLER = {
     eski: '',
     pdf: [], cevrimdisi: [['Hafıza Ormanı (tek dosya)', 'Hafiza_Ormani.html']] },
   'sakinlesme-kosesi': { ad: 'Sakinleşme Köşesi – Nefes Balonu ve Baloncuklar (Sesli)', hazirlayan: 'Elif Yıldıztepe',
+    aciklama: 'Otizm ve özel eğitim sınıfları için sesli, az uyaranlı sakinleşme köşesi: nefes balonu ile nefes egzersizi, yavaş baloncuklar ve duygu kontrolü. Öz düzenleme, nefes kontrolü ve duyguyu adlandırma becerilerini destekler.',
     eski: '',
     pdf: [], cevrimdisi: [] }
 };
