@@ -89,7 +89,7 @@ function puanla(q){const t=sade(q).split(' ').filter(w=>w.length>1||/\d/.test(w)
   for(const w of t){const s=bul(r.b,w)*4+bul(r.k,w)*2+bul(r.a,w);if(!s)hepsi=false;p+=s}
   for(const w of gen){p+=(bul(r.b,w)*2+bul(r.k,w))*.5}
   if(hepsi&&t.length>1)p*=1.5;if(r.b.startsWith(t[0]))p+=2;
-  if(r.tur==='Paylaşım')p*=.8;return {r,p}}).filter(x=>x.p>=2).sort((a,b)=>b.p-a.p).slice(0,7).map(x=>x.r)}
+  if(r.tur==='Paylaşım')p*=.8;return {r,p}}).filter(x=>x.p>=2).sort((a,b)=>b.p-a.p).map(x=>x.r).filter((r,i,L)=>!L.slice(0,i).some(o=>o.hedef===r.hedef||o.b.slice(0,22)===r.b.slice(0,22))).slice(0,7)}
 
 function git(hedef,yeni){if(/^https?:/.test(hedef)){window.open(hedef,'_blank','noopener');return}
  if(hedef.startsWith('#')){if(ANA){if(location.hash===hedef)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=hedef}else location.href='/'+hedef;return}
@@ -101,7 +101,7 @@ function kagitDoldur(q,deneme=0){const i=document.getElementById('kaKonu');if(!i
 const CSS=`#yzAra{position:relative;flex:1 1 300px;max-width:520px;margin:0 12px;min-width:0}
 #yzAra input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px 11px 42px;border:2px solid #c9d6e6;border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314275a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 14px center/20px;color:#14275a}
 #yzAra input:focus{outline:3px solid #f3b33d;border-color:#14275a}
-#yzListe{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:16px;box-shadow:0 14px 40px #0f1f3a33;z-index:1000;overflow:hidden;max-height:70vh;overflow-y:auto;text-align:left}
+#yzListe{position:absolute;left:0;right:0;min-width:min(480px,92vw);top:calc(100% + 6px);background:#fff;border-radius:16px;box-shadow:0 14px 40px #0f1f3a33;z-index:1000;overflow:hidden;max-height:70vh;overflow-y:auto;text-align:left}
 #yzListe[hidden]{display:none}
 #yzListe a{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;color:#14275a;text-decoration:none;border-bottom:1px solid #eef2f7}
 #yzListe a:last-child{border-bottom:0}
