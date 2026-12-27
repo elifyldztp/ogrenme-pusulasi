@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Duyguları Eşleştir – Sesli Duygu Tanıma Oyunu</title>
-<meta name="description" content="Otizm ve özel eğitim için sesli duygu tanıma oyunu: aynı yüzü bul, duyguyu dinle ve göster, durumdan duyguyu tahmin et. Hatasız öğrenme, az uyaran.">
+<title>Duyguları Eşleştir – Duygu Tanıma Oyunu</title>
+<meta name="description" content="Otizm ve özel eğitim için duygu tanıma oyunu: aynı yüzü bul, istenen duyguyu göster, durumdan duyguyu tahmin et. Hatasız öğrenme, az uyaran.">
 <style>
 :root{--zemin1:#fdf6e9;--zemin2:#e8f1f8;--koyu:#24425e;--yumusak:#5b7a94;--yesil:#5fb39f;--sari:#f2c66d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -66,7 +66,7 @@ h1{font-size:clamp(28px,5vw,46px);margin:0 0 4px;font-weight:800}
 @media (prefers-reduced-motion:reduce){.kart,.kart.ipucu,.zipla,.salla{animation:none!important;transition:none}}
 </style></head><body>
 <div id="ust"><button class="kucuk" id="evBtn" hidden>← Ana menü</button><span></span>
-<div class="grup"><button class="kucuk" id="secBtn" title="Ekrandaki seçenek sayısı">🃏 2 seçenek</button><button class="kucuk" id="sesBtn" aria-pressed="true">🔊 Ses açık</button></div></div>
+<div class="grup"><button class="kucuk" id="secBtn" title="Ekrandaki seçenek sayısı">🃏 2 seçenek</button><button class="kucuk" id="sesBtn" aria-pressed="true">🔔 Efekt sesi açık</button></div></div>
 
 <section class="ekran acik" id="ev">
 <h1>Duyguları Eşleştir</h1>
@@ -76,12 +76,12 @@ h1{font-size:clamp(28px,5vw,46px);margin:0 0 4px;font-weight:800}
 
 <section class="ekran" id="tanis">
 <h1 style="font-size:clamp(24px,4vw,38px)">Duygularla tanışalım</h1>
-<p class="alt">Bir yüze dokun, adını dinle.</p>
+<p class="alt">Bir yüze dokun, duyguyu tanı.</p>
 <div id="tanisIzgara"></div>
 </section>
 
 <section class="ekran" id="oyun">
-<div id="soru"><div id="ornek" hidden></div><div id="durumEmoji" hidden></div><div id="soruYazi"></div><button id="dinle">🔈 Tekrar dinle</button></div>
+<div id="soru"><div id="ornek" hidden></div><div id="durumEmoji" hidden></div><div id="soruYazi"></div></div>
 <div id="kartlar"></div>
 <div id="yildizlar"></div>
 </section>
@@ -97,18 +97,18 @@ h1{font-size:clamp(28px,5vw,46px);margin:0 0 4px;font-weight:800}
 <div id="bilgi" role="dialog" aria-modal="true" aria-labelledby="bilgiBaslik" hidden><div class="kutu">
 <button class="kucuk" id="bilgiKapat" style="float:right">✕ Kapat</button>
 <h2 id="bilgiBaslik">Duyguları Eşleştir hakkında</h2>
-<p>Duyguları Eşleştir, çocukların altı temel duyguyu (<b>mutlu, üzgün, kızgın, korkmuş, şaşırmış, sakin</b>) yüz ifadesinden tanımasını, adlandırmasını ve günlük durumlarla ilişkilendirmesini destekleyen sesli bir oyundur. Otizm spektrumundaki öğrenciler, sosyal-duygusal becerilerde desteğe ihtiyaç duyan çocuklar, okul öncesi ve ilkokul öğrencileri için hazırlanmıştır.</p>
+<p>Duyguları Eşleştir, çocukların altı temel duyguyu (<b>mutlu, üzgün, kızgın, korkmuş, şaşırmış, sakin</b>) yüz ifadesinden tanımasını, adlandırmasını ve günlük durumlarla ilişkilendirmesini destekleyen bir oyundur. Otizm spektrumundaki öğrenciler, sosyal-duygusal becerilerde desteğe ihtiyaç duyan çocuklar, okul öncesi ve ilkokul öğrencileri için hazırlanmıştır.</p>
 <h3>Oyunlar (kolaydan zora)</h3>
 <ul>
-<li><b>👀 Duygularla tanış:</b> Altı yüz ekrandadır; dokunulan yüzün adı sesli söylenir. Puan yoktur, keşif içindir.</li>
+<li><b>👀 Duygularla tanış:</b> Altı yüz adlarıyla birlikte ekrandadır; dokunulan yüz hafifçe zıplar. Puan yoktur, keşif içindir. Duygunun adını çocukla birlikte söyleyip ifadeyi taklit edebilirsiniz.</li>
 <li><b>1. Aynı yüzü bul:</b> Üstteki yüzün aynısı seçilir. Görsel eşleştirme, duygu tanımanın ilk basamağıdır.</li>
-<li><b>2. Dinle ve göster:</b> "Üzgün yüzü göster" gibi sesli yönergeye göre doğru yüz seçilir. Yüzler farklı renklerde olduğu için çocuk rengi değil, ifadeyi eşleştirmeyi öğrenir.</li>
-<li><b>3. Nasıl hissederdin?:</b> "Dondurman yere düştü" gibi bir durum dinlenir, uygun duygu seçilir. Duyguyu nedeniyle ilişkilendirme becerisini çalıştırır.</li>
+<li><b>2. Bul ve göster:</b> "Üzgün yüzü göster" gibi yazılı yönergeye göre doğru yüz seçilir; okuma bilmeyen çocuklara yönergeyi öğretmen okur. Yüzler farklı renklerde olduğu için çocuk rengi değil, ifadeyi eşleştirmeyi öğrenir.</li>
+<li><b>3. Nasıl hissederdin?:</b> "Dondurman yere düştü" gibi bir durum resmiyle birlikte gösterilir, uygun duygu seçilir. Duyguyu nedeniyle ilişkilendirme becerisini çalıştırır.</li>
 </ul>
 <h3>Hatasız öğrenme</h3>
-<ul><li>Yanlış seçimde ceza, kırmızı işaret ya da ses yoktur; kart hafifçe sallanır, solar ve "Tekrar bakalım" denir.</li>
+<ul><li>Yanlış seçimde ceza, kırmızı işaret ya da ses yoktur; kart hafifçe sallanır ve solar.</li>
 <li>İki yanlıştan sonra doğru kart sarı bir ışıkla belirginleşir; çocuk her turu başarıyla bitirir.</li>
-<li>Her doğru cevapta duygunun adı tekrar edilir ("Evet! Bu üzgün yüz.").</li></ul>
+<li>Her doğru cevapta kart yeşil çerçeveyle işaretlenir, duygunun adı kartın altında yazar ve kısa bir zil sesi çalar.</li></ul>
 <h3>Nasıl kullanılır?</h3>
 <ul>
 <li>Önce <b>Duygularla tanış</b> ile başlayın; çocukla birlikte yüzlere dokunup ifadeleri taklit edin.</li>
@@ -118,8 +118,8 @@ h1{font-size:clamp(28px,5vw,46px);margin:0 0 4px;font-weight:800}
 <li>Oyundan sonra Sakinleşme Köşesi'ndeki "Nasıl hissediyorum?" bölümüyle çocuğun kendi duygusunu adlandırmasını isteyebilirsiniz.</li>
 </ul>
 <h3>Hangi becerileri destekler?</h3>
-<ul><li>Yüz ifadesinden duygu tanıma</li><li>Duyguları adlandırma ve dinlediğini anlama</li><li>Duygu ile durum arasında ilişki kurma</li><li>Görsel eşleştirme ve dikkat</li></ul>
-<p class="kucukyazi">Ses tek düğmeyle kapatılabilir. Oyun hiçbir kişisel bilgi toplamaz ve kaydetmez. Bu oyun bir terapi yerine geçmez; öğretmen ve ailenin kullandığı destekleyici bir araçtır.</p>
+<ul><li>Yüz ifadesinden duygu tanıma</li><li>Duyguları adlandırma</li><li>Duygu ile durum arasında ilişki kurma</li><li>Görsel eşleştirme ve dikkat</li></ul>
+<p class="kucukyazi">Oyunda seslendirme yoktur; yalnızca doğru cevapta kısa bir zil sesi çalar, o da tek düğmeyle kapatılabilir. Oyun hiçbir kişisel bilgi toplamaz ve kaydetmez. Bu oyun bir terapi yerine geçmez; öğretmen ve ailenin kullandığı destekleyici bir araçtır.</p>
 <p class="kucukyazi"><b>Hazırlayan: Elif Yıldıztepe</b> · Özel Eğitim Öğretmeni</p>
 </div></div>
 <div id="imza">Hazırlayan: Elif Yıldıztepe · ogrenmepusulasi.com</div>
@@ -155,14 +155,14 @@ function yuz(d,renk){var k='#24425e',s='stroke="'+k+'" stroke-width="4.5" fill="
 // ---- Ses ----
 var sesAcik=true,calan=null,ac=null,sirala=[];
 function sus(){sirala=[];try{if(calan){calan.onended=null;calan.pause()}}catch(e){}}
-function soyle(L){sus();if(!sesAcik)return;sirala=[].concat(L);sonraki()}
+function soyle(L){/* seslendirme kaldırıldı */}
 function sonraki(){var k=sirala.shift();if(!k)return;try{calan=new Audio('ses/'+k+'.mp3');calan.onended=sonraki;calan.play().catch(function(){})}catch(e){}}
 function sesAc(){if(ac||!sesAcik)return;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 function ton(f,t){if(!sesAcik||!ac)return;try{var o=ac.createOscillator(),g=ac.createGain(),z=ac.currentTime+(t||0);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,z);g.gain.linearRampToValueAtTime(.08,z+.04);g.gain.exponentialRampToValueAtTime(.0001,z+.9);o.connect(g);g.connect(ac.destination);o.start(z);o.stop(z+1)}catch(e){}}
-$('sesBtn').onclick=function(){sesAcik=!sesAcik;this.setAttribute('aria-pressed',sesAcik);this.textContent=sesAcik?'🔊 Ses açık':'🔇 Ses kapalı';if(!sesAcik)sus()};
+$('sesBtn').onclick=function(){sesAcik=!sesAcik;this.setAttribute('aria-pressed',sesAcik);this.textContent=sesAcik?'🔔 Efekt sesi açık':'🔕 Efekt sesi kapalı';if(!sesAcik)sus()};
 var secSayi=2;$('secBtn').onclick=function(){secSayi=secSayi>=4?2:secSayi+1;this.textContent='🃏 '+secSayi+' seçenek';if($('oyun').classList.contains('acik'))tur()};
 // ---- Menü ----
-var MENU=[['tanis','👀 Duygularla tanış','Yüzlere dokun, adını dinle','',['mutlu','uzgun']],[1,'Aynı yüzü bul','Görsel eşleştirme','1. seviye',['sasirmis','sasirmis']],[2,'Dinle ve göster','"Mutlu yüzü göster"','2. seviye',['kizgin','sakin']],[3,'Nasıl hissederdin?','Durumu dinle, duyguyu seç','3. seviye',['korkmus','mutlu']]];
+var MENU=[['tanis','👀 Duygularla tanış','Yüzlere dokun, duyguları tanı','',['mutlu','uzgun']],[1,'Aynı yüzü bul','Görsel eşleştirme','1. seviye',['sasirmis','sasirmis']],[2,'Bul ve göster','"Mutlu yüzü göster"','2. seviye',['kizgin','sakin']],[3,'Nasıl hissederdin?','Durumu oku, duyguyu seç','3. seviye',['korkmus','mutlu']]];
 $('menu').innerHTML=MENU.map(function(m,i){return '<button class="mk" data-m="'+i+'"><span class="ikon">'+yuz(m[4][0],RENK[i%RENK.length])+yuz(m[4][1],RENK[(i+3)%RENK.length])+'</span><span>'+(m[3]?'<span class="no">'+m[3]+'</span>':'')+m[1]+'<small>'+m[2]+'</small></span></button>'}).join('');
 $('menu').addEventListener('click',function(e){var b=e.target.closest('.mk');if(!b)return;sesAc();var m=MENU[+b.dataset.m];if(m[0]==='tanis')goster('tanis');else baslat(m[0])});
 function goster(id){document.querySelectorAll('.ekran').forEach(function(e){e.classList.toggle('acik',e.id===id)});$('evBtn').hidden=id==='ev';sus();
@@ -182,7 +182,7 @@ function tur(ilk){kilit=false;hata=0;hedef=sira[no];var renk=RENK[Math.floor(Mat
  if(seviye===1){$('ornek').innerHTML=yuz(hedef,renk);yazi='Aynı yüzü bul';ses=['aynisi']}
  if(seviye===2){yazi=AD[hedef]+' yüzü göster';ses=['goster_'+hedef]}
  if(seviye===3){var i=(durumNo[hedef]=((durumNo[hedef]||0)+1)%2);var dr=DURUM[hedef][i];$('durumEmoji').textContent=dr[0];yazi=dr[1]+'<br><span style="font-size:.75em;color:#5b7a94">Nasıl hissederdin?</span>';ses=['durum_'+hedef+'_'+i,'nasil']}
- $('soruYazi').innerHTML=yazi;$('dinle').onclick=function(){soyle(ses)};
+ $('soruYazi').innerHTML=yazi;
  $('kartlar').innerHTML=sec.map(function(d){var r=seviye===1?renk:RENK[Math.floor(Math.random()*RENK.length)];return '<button class="kart" data-d="'+d+'" aria-label="'+AD[d]+'" style="border-color:'+ACIK[r]+'">'+yuz(d,r)+'<span class="ad">'+(seviye===3?AD[d]:'')+'</span></button>'}).join('');
  if(!ilk||true)soyle(ses)}
 $('kartlar').addEventListener('click',function(e){var k=e.target.closest('.kart');if(!k||kilit)return;
