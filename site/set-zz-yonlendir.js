@@ -148,6 +148,13 @@ function baglantiDuzelt(){document.querySelectorAll('#teamContent a.pd-link:not(
  if(u.hostname==='ogrenmepusulasi.com'||u.hostname===location.hostname){a.textContent='▶ Sitede aç';a.removeAttribute('target');a.href=u.pathname+u.search+u.hash}
  else{a.textContent='🔗 '+u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname.slice(0,24):'')+'  ↗';a.target='_blank';a.rel='noopener'}
  a.style.cssText+=';display:inline-flex;margin:4px 0;padding:10px 16px;font-size:16px;font-weight:700;border-radius:12px;background:#14275a;color:#fff;text-decoration:none;max-width:100%;overflow-wrap:anywhere'})}
-function baglantiIzle(){const b=document.getElementById('teamContent');if(!b)return;baglantiDuzelt();new MutationObserver(baglantiDuzelt).observe(b,{childList:true,subtree:true})}
+// Uygulama kartlarına bağlantı ekle (ör. İyileştiren Hikâyeler)
+const KART_LINK=[[/İyileştiren Hik/i,'https://iyilestiren-hikayeler.web.app','📖 Uygulamayı aç']];
+function kartLinkleri(){document.querySelectorAll('article.card h3').forEach(h=>{const a=h.closest('article');if(!a||a.closest('#teamContent')||a.querySelector('.yz-kartlink'))return;
+ for(const [re,url,yazi] of KART_LINK){if(!re.test(h.textContent))continue;const l=document.createElement('a');l.className='yz-kartlink';l.href=url;l.target='_blank';l.rel='noopener';
+  l.innerHTML=yazi+'<small style="display:block;font-weight:600;font-size:13px;opacity:.85">'+new URL(url).hostname+' ↗</small>';
+  l.style.cssText='display:block;margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:#14275a;color:#fff;text-decoration:none;font-weight:800;text-align:center';
+  const p=a.querySelector('.pusula-actions');p?p.before(l):a.append(l)}})}
+function baglantiIzle(){kartLinkleri();const b=document.getElementById('teamContent');if(!b)return;baglantiDuzelt();new MutationObserver(baglantiDuzelt).observe(b,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{kur();baglantiIzle()});else{kur();baglantiIzle()}
 })();
