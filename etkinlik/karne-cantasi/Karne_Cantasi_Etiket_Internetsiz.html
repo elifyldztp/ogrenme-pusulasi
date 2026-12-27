@@ -522,7 +522,7 @@ function tuval(ad,olcek){var IMG=img(),T=TEMA[ayar.tema];olcek=olcek||1;var W=Ma
   M.forEach(function(m,si){var px=(W-m.w)/2,py=orta+(si-(M.length-1)/2)*ara;
    m.cs.forEach(function(ch,k){if(ch!==' '){x.lineWidth=W*.028;x.strokeStyle='#fff';x.shadowColor='rgba(0,0,0,.15)';x.shadowOffsetY=W*.006;x.shadowBlur=W*.004;x.strokeText(ch,px,py);x.shadowColor='transparent';x.fillStyle=harfRenk(j++,ch);x.fillText(ch,px,py)}px+=m.g[k]+fs*.02})});
   return c}
-function dosyaAdi(ad,uz){var t={'ç':'c','Ç':'C','ğ':'g','Ğ':'G','ı':'i','İ':'I','ö':'o','Ö':'O','ş':'s','Ş':'S','ü':'u','Ü':'U'};return 'Karne_Etiketi_'+ad.replace(/[çÇğĞıİöÖşŞüÜ]/g,function(c){return t[c]}).replace(/[^A-Za-z0-9 _-]+/g,'').trim().replace(/\s+/g,'_')+'.'+uz}
+function dosyaAdi(ad,uz){var a=ad.replace(/[\\/:*?"<>|]+/g,'').trim();if(ayar.harf==='buyuk')a=a.toLocaleLowerCase('tr-TR').replace(/(^|\s)(\S)/g,function(m,b,c){return b+c.toLocaleUpperCase('tr-TR')});return a.replace(/\s+/g,' ')+' - Karne Etiketi.'+uz}
 function indirBlob(bl,ad){try{var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=ad;a.rel='noopener';document.body.append(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);return true}catch(e){return false}}
 // Pencere: resmi göster; indir / paylaş / uzun basıp kaydet
 var pen=document.createElement('div');pen.id='pencere';pen.hidden=true;pen.innerHTML='<div class="pk"><button type="button" class="kapat" aria-label="Kapat">✕</button><b id="pBas"></b><img id="pImg" alt="Etiket"><div class="pd"><button type="button" class="ana" id="pIndir">⬇ İndir</button><button type="button" id="pPaylas" hidden>📤 Paylaş / Kaydet</button></div><p class="not">İndirme başlamazsa: telefonda resme <b>uzun basıp “Resmi kaydet”</b> ya da “Fotoğraflara ekle” seçin; bilgisayarda sağ tıklayıp “Resmi farklı kaydet” deyin.</p></div>';
@@ -546,7 +546,7 @@ $('pdfIndir').onclick=function(){var L=adlar();if(!L.length){$('sayi').textConte
   else{var w=96,h=w*oran;if(h>142){h=142;w=h/oran}var gx=(210-2*w)/3,gy=(297-2*h)/3;yer=[[gx,gy,w,h],[2*gx+w,gy,w,h],[gx,2*gy+h,w,h],[2*gx+w,2*gy+h,w,h]]}
   var olcek=n===1?1:(n===2?0.75:0.6);
   L.forEach(function(ad,i){if(i&&i%n===0)doc.addPage();var y=yer[i%n],c=tuval(ad,olcek);doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',y[0],y[1],y[2],y[3],undefined,'FAST')});
-  var bl=doc.output('blob'),ad='Karne_Etiketleri_'+(ayar.tema==='balon'?'Balon':'Penguen')+'_'+L.length+'.pdf';
+  var bl=doc.output('blob'),ad=L.length===1?dosyaAdi(L[0],'pdf'):'Karne Etiketleri - '+(ayar.tema==='balon'?'Balon':'Penguen')+' ('+L.length+' öğrenci).pdf';
   if(!indirBlob(bl,ad))window.open(URL.createObjectURL(bl),'_blank');
  }catch(err){alert('PDF oluşturulamadı: '+err.message)}bt.disabled=false;bt.textContent=eski},30)})};
 ciz();
