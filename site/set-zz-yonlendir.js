@@ -143,5 +143,11 @@ function kur(){const top=document.querySelector('header .top');if(!top||document
  // Başka sayfadan "kâğıt hazırla" ile gelindiyse
  try{const p=new URLSearchParams(location.search).get('konu');if(p&&ANA){history.replaceState(null,'','/#konu-ara');kagitDoldur(p.slice(0,160))}}catch(_){}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',kur);else kur();
+// Paylaşımlardaki bağlantılar: yalnızca "Aç ↗" yerine adresi de göster, dokunması kolay büyük düğme yap
+function baglantiDuzelt(){document.querySelectorAll('#teamContent a.pd-link:not([data-yz])').forEach(a=>{a.dataset.yz='1';let u;try{u=new URL(a.href)}catch(_){return}
+ if(u.hostname==='ogrenmepusulasi.com'||u.hostname===location.hostname){a.textContent='▶ Sitede aç';a.removeAttribute('target');a.href=u.pathname+u.search+u.hash}
+ else{a.textContent='🔗 '+u.hostname.replace(/^www\./,'')+(u.pathname.length>1?u.pathname.slice(0,24):'')+'  ↗';a.target='_blank';a.rel='noopener'}
+ a.style.cssText+=';display:inline-flex;margin:4px 0;padding:10px 16px;font-size:16px;font-weight:700;border-radius:12px;background:#14275a;color:#fff;text-decoration:none;max-width:100%;overflow-wrap:anywhere'})}
+function baglantiIzle(){const b=document.getElementById('teamContent');if(!b)return;baglantiDuzelt();new MutationObserver(baglantiDuzelt).observe(b,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{kur();baglantiIzle()});else{kur();baglantiIzle()}
 })();
