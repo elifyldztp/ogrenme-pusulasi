@@ -49,6 +49,7 @@ textarea{min-height:190px;resize:vertical;text-transform:none}
 #pencere .pd{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #pencere .pd button{border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800;cursor:pointer;background:#e3ebf5;color:#14275a}
 #pencere .pd .ana{background:#d1453b;color:#fff}
+#pPdf{font-size:72px;margin:14px 0}
 #pencere .kapat{position:absolute;right:8px;top:8px;border:0;background:#eef3f9;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
 .indirler a{display:block;padding:10px 12px;border:2px solid #c9d6e6;border-radius:12px;color:#14275a;font-weight:700;text-decoration:none;background:#fbfdff}
 .indirler a:hover{border-color:#14275a}
@@ -446,6 +447,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 //# sourceMappingURL=jspdf.umd.min.js.map
 </script></head><body><div class="k">
 <a class="geri" href="https://ogrenmepusulasi.com/" target="_blank">← Öğrenme Pusulası</a>
+<div id="uygUyari" hidden style="background:#fff4d6;border:2px solid #f2c66d;border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;line-height:1.45"></div>
 <h1>Karne Çantası <span>İsim Etiketi</span> 🎈</h1>
 <p class="alt">Öğrencilerin adlarını yazın; sıcak hava balonlu ya da kar küresinde penguenli, renkli harfli etiketler anında hazırlansın. Karne çantasına, dolaba ya da panoya asın.</p>
 <div class="izgara">
@@ -530,16 +532,22 @@ function tuval(ad,olcek){var IMG=img(),T=TEMA[ayar.tema];olcek=olcek||1;var W=Ma
 function dosyaAdi(ad,uz){var a=ad.replace(/[\\/:*?"<>|]+/g,'').trim();if(ayar.harf==='buyuk')a=a.toLocaleLowerCase('tr-TR').replace(/(^|\s)(\S)/g,function(m,b,c){return b+c.toLocaleUpperCase('tr-TR')});return a.replace(/\s+/g,' ')+' - Karne Etiketi.'+uz}
 function indirBlob(bl,ad){try{var u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=ad;a.rel='noopener';document.body.append(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);return true}catch(e){return false}}
 // Pencere: resmi göster; indir / paylaş / uzun basıp kaydet
-var pen=document.createElement('div');pen.id='pencere';pen.hidden=true;pen.innerHTML='<div class="pk"><button type="button" class="kapat" aria-label="Kapat">✕</button><b id="pBas"></b><img id="pImg" alt="Etiket"><div class="pd"><button type="button" class="ana" id="pIndir">⬇ İndir</button><button type="button" id="pPaylas" hidden>📤 Paylaş / Kaydet</button></div><p class="not">İndirme başlamazsa: telefonda resme <b>uzun basıp “Resmi kaydet”</b> ya da “Fotoğraflara ekle” seçin; bilgisayarda sağ tıklayıp “Resmi farklı kaydet” deyin.</p></div>';
+var pen=document.createElement('div');pen.id='pencere';pen.hidden=true;pen.innerHTML='<div class="pk"><button type="button" class="kapat" aria-label="Kapat">✕</button><b id="pBas"></b><img id="pImg" alt="Etiket"><div id="pPdf" hidden>📄</div><div class="pd"><button type="button" class="ana" id="pIndir">⬇ İndir</button><button type="button" id="pPaylas" hidden>📤 Paylaş / Kaydet</button><button type="button" id="pAc">👁 Aç</button></div><p class="not" id="pNot"></p></div>';
 document.body.append(pen);var sonBlob=null,sonAd='';
 pen.addEventListener('click',function(e){if(e.target===pen||e.target.closest('.kapat'))pen.hidden=true});
 $('pIndir').onclick=function(){if(sonBlob)indirBlob(sonBlob,sonAd)};
+$('pAc').onclick=function(){if(!sonBlob)return;var u=URL.createObjectURL(sonBlob);var w=window.open(u,'_blank');if(!w)location.href=u};
+var UA=navigator.userAgent||'',UYGULAMA_ICI=/FBAN|FBAV|Instagram|WhatsApp|Line\/|Twitter|Snapchat|TikTok|; wv\)/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ANDROID=/Android/i.test(UA);
+function pencereGoster(bl,ad,baslik){sonBlob=bl;sonAd=ad;$('pBas').textContent=baslik;var resim=/^image\//.test(bl.type);$('pImg').hidden=!resim;$('pPdf').hidden=resim;if(resim)$('pImg').src=URL.createObjectURL(bl);
+ var paylas=false;try{paylas=!!(navigator.canShare&&navigator.canShare({files:[new File([bl],ad,{type:bl.type})]}))}catch(_){}$('pPaylas').hidden=!paylas;
+ var not='';if(UYGULAMA_ICI)not='⚠️ Sayfa WhatsApp/Instagram gibi bir uygulamanın içinde açıldı; bu uygulamalar indirmeye izin vermeyebilir. Sağ üstteki ⋮ ya da ••• menüsünden <b>'+(IOS?'“Safari’de aç”':'“Chrome’da aç” / “Tarayıcıda aç”')+'</b> seçip tekrar deneyin.';
+ else if(paylas)not='Telefonda en kolay yol: <b>📤 Paylaş / Kaydet</b> → '+(resim?'“Resmi kaydet” ya da “Fotoğraflara ekle”':'“Dosyalara kaydet” ya da “İndirilenler”')+'. İsterseniz WhatsApp’tan doğrudan gönderebilirsiniz.';
+ else not=resim?'İndirme başlamazsa resme uzun basıp “Resmi kaydet” deyin ya da bilgisayarda sağ tıklayıp “Resmi farklı kaydet” seçin.':'İndirme başlamazsa <b>👁 Aç</b> ile dosyayı açıp oradan kaydedin.';
+ $('pNot').innerHTML=not;pen.hidden=false;if(!UYGULAMA_ICI&&!(IOS||ANDROID))indirBlob(bl,ad)}
 $('pPaylas').onclick=function(){if(!sonBlob)return;var f=new File([sonBlob],sonAd,{type:sonBlob.type});navigator.share({files:[f],title:'Karne etiketi'}).catch(function(){})};
 $('onizleme').addEventListener('click',function(e){var b=e.target.closest('.indir');if(!b)return;var ad=adlar()[+b.dataset.i];if(!ad)return;if(b.classList.contains('pdf')){pdfYap([ad],b);return}b.disabled=true;b.textContent='…';
  hazirla(function(){var c=tuval(ad);c.toBlob(function(bl){b.disabled=false;b.textContent='⬇ PNG';if(!bl)return;sonBlob=bl;sonAd=dosyaAdi(ad,'png');
-  $('pBas').textContent=ad;$('pImg').src=URL.createObjectURL(bl);
-  var paylas=false;try{paylas=!!(navigator.canShare&&navigator.canShare({files:[new File([bl],sonAd,{type:'image/png'})]}))}catch(_){}$('pPaylas').hidden=!paylas;
-  pen.hidden=false;indirBlob(bl,sonAd)},'image/png')})});
+  pencereGoster(bl,sonAd,ad)},'image/png')})});
 $('onizleme').addEventListener('change',function(e){var c=e.target.closest('input[type=checkbox]');if(!c)return;var ad=adlar()[+c.dataset.i];if(ad){if(c.checked)secili[ad]=1;else delete secili[ad]}topluYazi()});
 $('secTum').onclick=function(){var L=adlar(),hepsi=L.every(function(a){return secili[a]});secili={};if(!hepsi)L.forEach(function(a){secili[a]=1});ciz()};
 // Tümünü gerçek PDF dosyası olarak indir
@@ -555,8 +563,9 @@ function pdfYap(L,bt){
   var olcek=n===1?1:(n===2?0.75:0.6);
   L.forEach(function(ad,i){if(i&&i%n===0)doc.addPage();var y=yer[i%n],c=tuval(ad,olcek);doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',y[0],y[1],y[2],y[3],undefined,'FAST')});
   var bl=doc.output('blob'),ad=L.length===1?dosyaAdi(L[0],'pdf'):'Karne Etiketleri - '+(ayar.tema==='balon'?'Balon':'Penguen')+' ('+L.length+' öğrenci).pdf';
-  if(!indirBlob(bl,ad))window.open(URL.createObjectURL(bl),'_blank');
+  pencereGoster(bl,ad,L.length===1?L[0]+' · PDF':L.length+' etiket · PDF');
  }catch(err){alert('PDF oluşturulamadı: '+err.message)}bt.disabled=false;bt.textContent=eski},30)})};
+if(UYGULAMA_ICI){var u=$('uygUyari');u.hidden=false;u.innerHTML='⚠️ Bu sayfa bir uygulamanın içinde açıldı; dosya indirme çalışmayabilir. Sağ üstteki ⋮ ya da ••• menüsünden <b>'+(IOS?'“Safari’de aç”':'“Chrome’da aç”')+'</b> seçin.'+(ANDROID?' <a style="font-weight:800" href="intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end">Chrome’da aç →</a>':'')}
 ciz();
 })();
 </script>
