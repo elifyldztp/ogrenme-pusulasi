@@ -58,7 +58,10 @@ window.ETKINLIKLER = {
     pdf: [], cevrimdisi: [] },
   'hafiza-ormani': { ad: 'Hafıza Ormanı – Eşleştirme Oyunu (12 Seviye, Sesli)', hazirlayan: 'Yusuf KAYA',
     eski: '',
-    pdf: [], cevrimdisi: [['Hafıza Ormanı (tek dosya)', 'Hafiza_Ormani.html']] }
+    pdf: [], cevrimdisi: [['Hafıza Ormanı (tek dosya)', 'Hafiza_Ormani.html']] },
+  'sakinlesme-kosesi': { ad: 'Sakinleşme Köşesi – Nefes Balonu ve Baloncuklar (Sesli)', hazirlayan: 'Elif Yıldıztepe',
+    eski: '',
+    pdf: [], cevrimdisi: [] }
 };
 // Sitede kalmış eski claude.ai bağlantılarını site içi adrese çevirir.
 window.etkinlikAdresi = function (u) {

@@ -51,7 +51,8 @@ const EK={
 'ara-tatil-dijital-ortaokul':'ortaokul ara tatil kitapcik tatil',
 'ara-tatil-dijital-lise':'lise ara tatil kitapcik tatil',
 'yerli-yolculuk':'yerli yolculuk teknoloji turkiye sehir harita il kesfet',
-'hafiza-ormani':'hafiza eslestirme dikkat kart oyun bellek otizm'
+'hafiza-ormani':'hafiza eslestirme dikkat kart oyun bellek otizm',
+'sakinlesme-kosesi':'sakinlesme sakin nefes nefes egzersizi rahatlama ofke kriz kaygi otizm duygu duzenleme baloncuk mola'
 };
 // Ziyaretçinin kendi kelimesi → sitedeki karşılığı
 const ES={
@@ -59,7 +60,7 @@ odev:'odev ev odevi qr',ev:'ev odevi',okuma:'okuma hece harf basara kitapcik',ya
 harf:'harf hece basara',hece:'hece basara okuma',ses:'ses hece basara',matematik:'matematik sayi islem',sayi:'sayi rakam matematik',rakam:'rakam sayi',
 toplama:'toplama matematik islem',cikarma:'cikarma matematik islem',oyun:'oyun yapboz eslestirme',eglence:'oyun yapboz',puzzle:'yapboz',
 karne:'karne pano belge',tatil:'tatil ara tatil karne',yariyil:'karne tatil pano',pano:'pano karne',sertifika:'basari belgesi',belge:'basari belgesi',
-duygu:'duygu hikaye kalp pusulasi',davranis:'duygu hikaye',hikaye:'hikaye masal',masal:'masal hikaye',otizm:'dikkat eslestirme gunluk plan bep',
+duygu:'duygu hikaye kalp pusulasi sakinlesme',davranis:'duygu hikaye sakinlesme',ofke:'sakinlesme nefes',kriz:'sakinlesme nefes',sinir:'sakinlesme nefes',kaygi:'sakinlesme nefes hikaye',rahatlama:'sakinlesme nefes',nefes:'nefes sakinlesme',hikaye:'hikaye masal',masal:'masal hikaye',otizm:'sakinlesme nefes dikkat eslestirme bep',
 dikkat:'dikkat hafiza eslestirme',hafiza:'hafiza eslestirme',bep:'bep hedefi ogretmen araci',plan:'gunluk plan bep',rapor:'rapor degerlendirme',
 form:'gozlem formu',akilli:'akilli tahta',tahta:'akilli tahta',etkilesimli:'etkilesimli etkinlik',
 hareket:'hareket oyun hareketle guclen',spor:'hareket oyun',beden:'hareket oyun',fen:'dunya gece gunduz',sosyal:'hayat bilgisi',

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Sakinleşme Köşesi – Nefes Balonu ve Baloncuklar</title>
+<meta name="description" content="Otizm ve özel eğitim sınıfları için sakinleşme köşesi: nefes balonu, yavaş baloncuklar ve duygu kontrolü. Sesli, az uyaranlı, süre baskısı yok.">
+<style>
+:root{--zemin1:#e6f4f1;--zemin2:#dceaf7;--koyu:#24425e;--yumusak:#5b7a94;--balon:#7cc6b6;--balon2:#a9dccf;--vurgu:#f2c66d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--koyu);background:linear-gradient(160deg,var(--zemin1),var(--zemin2));user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.ekran{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:70px 16px 40px;text-align:center}
+.ekran.acik{display:flex}
+#ust{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;justify-content:space-between;z-index:5}
+#ust .grup{display:flex;gap:8px}
+.kucuk{border:0;background:#ffffffcc;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:700;box-shadow:0 2px 8px #24425e14}
+.kucuk[aria-pressed="false"]{opacity:.6}
+h1{font-size:clamp(28px,5vw,48px);margin:0 0 6px;font-weight:800}
+.alt{font-size:clamp(16px,2.4vw,22px);color:var(--yumusak);margin:0 0 26px}
+.secimler{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;width:min(900px,100%)}
+.secim{border:0;background:#fff;border-radius:28px;padding:26px 16px;box-shadow:0 6px 20px #24425e14;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:clamp(20px,2.6vw,26px);font-weight:800;transition:transform .3s}
+.secim:active{transform:scale(.97)}
+.secim small{display:block;font-size:15px;font-weight:600;color:var(--yumusak);margin-top:4px}
+.secim svg{width:96px;height:96px}
+/* Nefes */
+#balonAlan{position:relative;width:min(46vmin,420px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+#balon{width:100%;height:100%;transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out}
+#yonerge{font-size:clamp(30px,6vw,56px);font-weight:800;margin:14px 0 4px;min-height:1.3em}
+#sayac{font-size:clamp(18px,2.6vw,24px);color:var(--yumusak);min-height:1.4em}
+.noktalar{display:flex;gap:12px;margin:14px 0 18px}
+.noktalar span{width:20px;height:20px;border-radius:50%;background:#ffffffaa;border:2px solid var(--balon);transition:background .6s}
+.noktalar span.dolu{background:var(--balon)}
+.satir{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.dugme{border:0;background:#fff;border-radius:999px;padding:14px 26px;font-size:20px;font-weight:800;box-shadow:0 4px 14px #24425e18}
+.dugme.ana{background:var(--balon);color:#fff}
+/* Baloncuk */
+#tuval{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#bAlt{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:12px;pointer-events:none}
+#bAlt .dugme{pointer-events:auto}
+#bUst{position:absolute;top:70px;left:0;right:0;font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--yumusak);pointer-events:none}
+/* Duygu */
+.yuzler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(780px,100%)}
+.yuz{border:0;background:#fff;border-radius:26px;padding:18px 8px;box-shadow:0 6px 18px #24425e14;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:clamp(16px,2.4vw,22px);font-weight:800}
+.yuz svg{width:min(22vw,130px);height:auto}
+#cevap{font-size:clamp(20px,3vw,28px);font-weight:700;max-width:720px;margin:22px 0 16px;min-height:2.6em;line-height:1.35}
+#imza{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#5b7a94aa;pointer-events:none}
+details{position:fixed;bottom:28px;right:12px;max-width:360px;background:#fff;border-radius:14px;padding:8px 14px;font-size:14px;text-align:left;box-shadow:0 4px 16px #24425e18;z-index:4}
+details summary{cursor:pointer;font-weight:700}
+details p{margin:6px 0;line-height:1.45}
+#ev{overflow-y:auto;justify-content:safe center}
+@media(max-width:640px){
+ .ekran{padding-top:64px}
+ details{left:10px;right:auto;max-width:calc(100vw - 20px);bottom:26px;padding:6px 12px;font-size:13px}
+ details[open]{right:10px}
+ .secimler{gap:10px}
+ .secim{flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:20px;gap:14px;font-size:20px}
+ .secim svg{width:60px;height:60px;flex:none}
+ .secim small{display:block;font-size:14px}
+ .secim span{display:flex;flex-direction:column}
+ #ev .alt{margin-bottom:14px}
+ #ev{padding-bottom:80px}
+ .kucuk{padding:8px 12px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.secim{transition:none}}
+</style></head><body>
+<div id="ust"><button class="kucuk" id="evBtn" hidden>← Ana menü</button><span></span>
+<div class="grup"><button class="kucuk" id="hizBtn" aria-label="Nefes hızı">🐢 Yavaş</button><button class="kucuk" id="sesBtn" aria-pressed="true">🔊 Ses açık</button></div></div>
+
+<section class="ekran acik" id="ev">
+<h1>Sakinleşme Köşesi</h1>
+<p class="alt">Ne yapmak istersin?</p>
+<div class="secimler">
+<button class="secim" data-git="nefes"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="42" rx="30" ry="34" fill="#7cc6b6"/><ellipse cx="40" cy="30" rx="8" ry="11" fill="#fff" opacity=".45"/><path d="M50 76l-5 7h10z" fill="#5fae9d"/><path d="M50 83c-4 6 4 10 0 16" stroke="#5b7a94" stroke-width="2" fill="none"/></svg><span>Nefes Balonu<small>Balonla birlikte nefes al</small></span></button>
+<button class="secim" data-git="baloncuk"><svg viewBox="0 0 100 100"><circle cx="38" cy="58" r="24" fill="#bfe3f5" stroke="#8cc7e6" stroke-width="3"/><circle cx="70" cy="34" r="16" fill="#d7ecf8" stroke="#8cc7e6" stroke-width="3"/><circle cx="74" cy="72" r="10" fill="#e6f3fb" stroke="#8cc7e6" stroke-width="3"/><circle cx="31" cy="50" r="6" fill="#fff" opacity=".8"/></svg><span>Baloncuklar<small>Yavaşça dokun</small></span></button>
+<button class="secim" data-git="duygu"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f6dc93"/><circle cx="37" cy="44" r="4.5" fill="#24425e"/><circle cx="63" cy="44" r="4.5" fill="#24425e"/><path d="M35 60q15 12 30 0" stroke="#24425e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span>Nasıl hissediyorum?<small>Duygunu seç</small></span></button>
+</div>
+</section>
+
+<section class="ekran" id="nefes">
+<div id="balonAlan"><svg id="balon" viewBox="0 0 200 230"><defs><radialGradient id="bg" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#bfe8dc"/><stop offset="1" stop-color="#6dbba9"/></radialGradient></defs><ellipse cx="100" cy="95" rx="82" ry="92" fill="url(#bg)"/><ellipse cx="72" cy="60" rx="18" ry="26" fill="#fff" opacity=".4"/><path d="M100 187l-9 13h18z" fill="#5fae9d"/><path d="M100 200c-8 10 8 16 0 28" stroke="#5b7a94" stroke-width="3" fill="none"/></svg></div>
+<div id="yonerge">Hazır mısın?</div><div id="sayac"></div>
+<div class="noktalar" id="noktalar"></div>
+<div class="satir"><button class="dugme ana" id="nefesBasla">Başla</button><button class="dugme" id="nefesDur" hidden>Durdur</button></div>
+</section>
+
+<section class="ekran" id="baloncuk" style="padding:0">
+<canvas id="tuval"></canvas>
+<div id="bUst">Baloncuklara yavaşça dokun</div>
+<div id="bAlt"><button class="dugme" id="bBitti">Bitti, nasıl hissediyorum?</button></div>
+</section>
+
+<section class="ekran" id="duygu">
+<h1 style="font-size:clamp(24px,4vw,40px)">Şimdi nasıl hissediyorsun?</h1>
+<div class="yuzler" style="margin-top:18px">
+<button class="yuz" data-d="sakin"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#a9dccf"/><path d="M31 44q6-5 12 0M57 44q6-5 12 0" stroke="#24425e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36 62q14 10 28 0" stroke="#24425e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Sakinim</button>
+<button class="yuz" data-d="biraz"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#f6dc93"/><circle cx="37" cy="44" r="4.5" fill="#24425e"/><circle cx="63" cy="44" r="4.5" fill="#24425e"/><path d="M38 64q12 5 24 0" stroke="#24425e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Biraz daha iyiyim</button>
+<button class="yuz" data-d="zor"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#c9d7ea"/><circle cx="37" cy="46" r="4.5" fill="#24425e"/><circle cx="63" cy="46" r="4.5" fill="#24425e"/><path d="M30 40l12-5M70 40l-12-5" stroke="#24425e" stroke-width="3.5" stroke-linecap="round"/><path d="M37 68q13-9 26 0" stroke="#24425e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Hâlâ zor</button>
+</div>
+<div id="cevap"></div>
+<div class="satir" id="cevapDug" hidden><button class="dugme ana" data-git="nefes">🎈 Nefes balonu</button><button class="dugme" data-git="baloncuk">🫧 Baloncuklar</button><button class="dugme" data-git="ev">Ana menü</button></div>
+</section>
+
+<details><summary>Öğretmen ve aile için</summary>
+<p><b>Nefes Balonu:</b> Balon büyürken burundan nefes alınır, kısa tutulur, küçülürken ağızdan yavaşça verilir. 5 nefes sürer. Çocuk hazır olunca "Başla"ya basın; ilk günlerde siz de birlikte nefes alın.</p>
+<p><b>Baloncuklar:</b> Puan ve süre yoktur; amaç dikkati yavaş bir harekete vermektir.</p>
+<p><b>Nasıl hissediyorum?</b> Çocuğun duygusunu adlandırmasına yardım eder. "Hâlâ zor" seçilirse yanına gidin.</p>
+<p>Uyaran azdır, ani ses yoktur; sesi sağ üstten kapatabilirsiniz. Kriz anında değil, kriz başlamadan önce ya da ders aralarında rutin olarak kullanıldığında daha etkilidir.</p></details>
+<div id="imza">Hazırlayan: Elif Yıldıztepe · ogrenmepusulasi.com</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sesAcik=true,yavas=true,calan=null,ac=null;
+function soyle(k){if(!sesAcik)return;try{if(calan){calan.pause();}calan=new Audio('ses/'+k+'.mp3');calan.volume=.9;calan.play().catch(function(){})}catch(e){}}
+function sus(){try{if(calan)calan.pause()}catch(e){}}
+function sesAc(){if(ac||!sesAcik)return;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+function ton(f){if(!sesAcik||!ac)return;try{var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.07,ac.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+1.2);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1.3)}catch(e){}}
+$('sesBtn').onclick=function(){sesAcik=!sesAcik;this.setAttribute('aria-pressed',sesAcik);this.textContent=sesAcik?'🔊 Ses açık':'🔇 Ses kapalı';if(!sesAcik)sus()};
+$('hizBtn').onclick=function(){yavas=!yavas;this.textContent=yavas?'🐢 Yavaş':'🐇 Orta'};
+function goster(id){document.querySelectorAll('.ekran').forEach(function(e){e.classList.toggle('acik',e.id===id)});$('evBtn').hidden=id==='ev';
+ nefesDurdur();bDurdur();sus();
+ if(id==='nefes'){hazirla();setTimeout(function(){soyle('basla')},300)}
+ if(id==='baloncuk'){bBasla();soyle('baloncuk')}
+ if(id==='duygu'){$('cevap').textContent='';$('cevapDug').hidden=true;soyle('nasil')}
+ if(id==='ev')soyle('secim')}
+document.addEventListener('click',function(e){sesAc();var b=e.target.closest('[data-git]');if(b)goster(b.dataset.git)});
+$('evBtn').onclick=function(){goster('ev')};
+
+// ---- Nefes balonu ----
+var NEFES=5,tur=0,zaman=[],calisiyor=false,balon=$('balon');
+function sureler(){return yavas?{al:4,tut:2,ver:6}:{al:3,tut:1,ver:4}}
+function hazirla(){tur=0;$('yonerge').textContent='Hazır mısın?';$('sayac').textContent='';balon.style.transitionDuration='1s';balon.style.transform='scale(.55)';
+ $('noktalar').innerHTML=new Array(NEFES+1).join('<span></span>');$('nefesBasla').hidden=false;$('nefesBasla').textContent='Başla';$('nefesDur').hidden=true}
+function bekle(fn,ms){zaman.push(setTimeout(fn,ms))}
+function sayGoster(n){var i=n;$('sayac').textContent=i;var t=setInterval(function(){i--;if(i<=0||!calisiyor){clearInterval(t);$('sayac').textContent='';return}$('sayac').textContent=i},1000);zaman.push(t)}
+function birTur(){if(!calisiyor)return;var s=sureler();
+ $('yonerge').textContent='Nefes al…';soyle('al');sayGoster(s.al);balon.style.transitionDuration=s.al+'s';balon.style.transform='scale(1)';
+ bekle(function(){$('yonerge').textContent='Tut…';soyle('tut');sayGoster(s.tut);
+  bekle(function(){$('yonerge').textContent='Yavaşça ver…';soyle('ver');sayGoster(s.ver);balon.style.transitionDuration=s.ver+'s';balon.style.transform='scale(.55)';
+   bekle(function(){tur++;var n=$('noktalar').children[tur-1];if(n)n.classList.add('dolu');
+    if(tur>=NEFES){calisiyor=false;$('yonerge').textContent='Aferin!';soyle('bitti');ton(523);bekle(function(){ton(659)},350);$('nefesDur').hidden=true;$('nefesBasla').hidden=false;$('nefesBasla').textContent='Bir kez daha';bekle(function(){goster('duygu')},4200)}
+    else bekle(birTur,700)},s.ver*1000)},s.tut*1000)},s.al*1000)}
+function nefesDurdur(){calisiyor=false;zaman.forEach(function(t){clearTimeout(t);clearInterval(t)});zaman=[]}
+$('nefesBasla').onclick=function(){if($('nefesBasla').textContent==='Bir kez daha')hazirla();nefesDurdur();calisiyor=true;this.hidden=true;$('nefesDur').hidden=false;
+ if(tur===0)$('noktalar').querySelectorAll('span').forEach(function(s){s.classList.remove('dolu')});birTur()};
+$('nefesDur').onclick=function(){nefesDurdur();sus();$('yonerge').textContent='Durdu';$('sayac').textContent='';balon.style.transitionDuration='1.5s';balon.style.transform='scale(.55)';this.hidden=true;$('nefesBasla').hidden=false;$('nefesBasla').textContent='Devam'};
+
+// ---- Baloncuklar ----
+var cv=$('tuval'),cx=cv.getContext('2d'),W=0,H=0,dpr=1,B=[],P=[],anim=null,son=0;
+var NOTA=[392,440,523,587,659,784];
+function boyut(){dpr=Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function yeni(alttan){var r=28+Math.random()*Math.min(46,W*.07);var renk=['#bfe3f5','#c8ecdf','#e3d9f5','#f8e2c8','#d4ecf9'][Math.floor(Math.random()*5)];
+ return{x:r+Math.random()*(W-2*r),y:alttan?H+r+Math.random()*H*.6:Math.random()*H,r:r,v:.25+Math.random()*.35,s:Math.random()*6.28,renk:renk}}
+function bBasla(){boyut();B=[];P=[];var n=Math.max(6,Math.min(12,Math.round(W*H/90000)));for(var i=0;i<n;i++)B.push(yeni(false));son=performance.now();cancelAnimationFrame(anim);anim=requestAnimationFrame(kare)}
+function bDurdur(){cancelAnimationFrame(anim);anim=null}
+function kare(t){var dt=Math.min(50,t-son)/16.7;son=t;cx.clearRect(0,0,W,H);
+ for(var i=0;i<B.length;i++){var b=B[i];b.y-=b.v*dt;b.s+=.01*dt;var x=b.x+Math.sin(b.s)*10;if(b.y<-b.r-10){B[i]=yeni(true);continue}
+  cx.beginPath();cx.arc(x,b.y,b.r,0,6.283);cx.fillStyle=b.renk+'cc';cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#ffffffcc';cx.stroke();
+  cx.beginPath();cx.arc(x-b.r*.35,b.y-b.r*.35,b.r*.18,0,6.283);cx.fillStyle='#ffffffdd';cx.fill();b.cx=x}
+ for(var j=P.length-1;j>=0;j--){var p=P[j];p.k+=.04*dt;if(p.k>=1){P.splice(j,1);continue}
+  cx.beginPath();cx.arc(p.x,p.y,p.r*(1+p.k*.6),0,6.283);cx.strokeStyle='rgba(255,255,255,'+(1-p.k)+')';cx.lineWidth=3;cx.stroke()}
+ anim=requestAnimationFrame(kare)}
+cv.addEventListener('pointerdown',function(e){sesAc();var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(var i=B.length-1;i>=0;i--){var b=B[i],dx=x-(b.cx||b.x),dy=y-b.y;if(dx*dx+dy*dy<(b.r+14)*(b.r+14)){P.push({x:b.cx||b.x,y:b.y,r:b.r,k:0});ton(NOTA[Math.floor(Math.random()*NOTA.length)]);B[i]=yeni(true);break}}});
+window.addEventListener('resize',function(){if($('baloncuk').classList.contains('acik'))boyut()});
+$('bBitti').onclick=function(){goster('duygu')};
+
+// ---- Duygu ----
+var CEVAP={sakin:['Harika! Sakinleştin. Hazır olduğunda derse dönebilirsin.','sakincevap'],biraz:['Çok güzel. İstersen bir kez daha nefes alalım.','birazcevap'],zor:['Sorun değil. Öğretmenine söyleyebilirsin. Birlikte tekrar nefes alalım.','zorcevap']};
+document.querySelectorAll('.yuz').forEach(function(y){y.onclick=function(){sesAc();var c=CEVAP[y.dataset.d];document.querySelectorAll('.yuz').forEach(function(z){z.style.outline=z===y?'5px solid #7cc6b6':'none'});$('cevap').textContent=c[0];$('cevapDug').hidden=false;soyle(c[1])}});
+})();
+</script>
+</body></html>
