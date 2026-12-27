@@ -115,7 +115,7 @@
   }
   // Ana sayfanın üstünde "Yeni eklenenler" şeridi: en yeni 6 içerik, yanıp sönen rozetle
   function serit() {
-    const yeni = [...box.querySelectorAll('article.pd-isnew')].slice(0, 10);
+    const yeni = [...box.querySelectorAll('article.pd-isnew')].slice(0, 15);
     let sr = document.getElementById('yeniSerit');
     if (!yeni.length) { if (sr) sr.remove(); return; }
     const hero = document.querySelector('main .hero');
