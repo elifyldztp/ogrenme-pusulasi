@@ -74,7 +74,11 @@ window.ETKINLIKLER = {
   'sakinlesme-kosesi': { ad: 'Sakinleşme Köşesi – Nefes Balonu ve Baloncuklar (Sesli)', hazirlayan: 'Elif Yıldıztepe',
     aciklama: 'Otizm ve özel eğitim sınıfları için sesli, az uyaranlı sakinleşme köşesi: nefes balonu ile nefes egzersizi, yavaş baloncuklar ve duygu kontrolü. Öz düzenleme, nefes kontrolü ve duyguyu adlandırma becerilerini destekler.',
     eski: '',
-    pdf: [], cevrimdisi: [] }
+    pdf: [], cevrimdisi: [] },
+  'zaman-carkim': { ad: 'Zaman Çarkım – Günler, Aylar, Mevsimler (Sesli Çark)', hazirlayan: 'Yusuf KAYA',
+    aciklama: 'Günleri, ayları ve mevsimleri öğreten sesli ve resimli çark: çevir ve söyle, bul bakalım, önce mi sonra mı, sıraya diz ve hangi mevsim oyunları. Yanlışta ipucu verilir. Kes-yap çarklı 15 sayfalık PDF’si de vardır.',
+    eski: '',
+    pdf: [['Zaman Çarkım (15 sayfa, kes-yap çarklar ve kartlar)', 'Zaman_Carkim.pdf']], cevrimdisi: [['Zaman Çarkım (tek dosya)', 'Zaman_Carkim.html']] }
 };
 // Sitede kalmış eski claude.ai bağlantılarını site içi adrese çevirir.
 window.etkinlikAdresi = function (u) {
