@@ -82,12 +82,13 @@ button:disabled{opacity:.5;cursor:default}
     </div>
     <div class="onizle" id="onizle"></div>
     <label class="secenek" id="birlestirSatir" hidden><input type="checkbox" id="birlestir" checked><span>Fotoğrafları sırasıyla tek bir PDF yap (çok sayfalı çalışma kâğıdı için önerilir)</span></label>
-    <p class="not">En çok 20 MB. Fotoğraflar küçültülür, konum ve cihaz bilgileri silinir.</p>
+    <p class="not">En çok 50 MB. Fotoğraflar küçültülür, konum ve cihaz bilgileri silinir.</p>
     <p class="not" id="oyunNot" hidden>🎮 Etkileşimli oyun: tek parça <b>.html</b> dosyası seçin (resim ve sesler dosyanın içinde olmalı). Onaylandıktan sonra ziyaretçiler oyunu sitenin içinde açar; ayrıca internetsiz indirebilir. Oyun güvenli bir kutuda çalışır, sitedeki hesaplara erişemez.</p>
     <label class="secenek"><input type="checkbox" id="kvkk" required><span><b>Kişisel veri yok:</b> Dosyada öğrenci adı, yüzü, numarası ya da başka bir kişisel bilgi bulunmuyor.</span></label>
   </div>
   <button id="gonder" type="submit" style="width:100%">Onaya gönder</button>
   <div class="bar" id="barKutu" hidden><i id="bar"></i></div>
+  <p id="durumAlt" role="status" aria-live="polite" style="min-height:1.5em;font-weight:700;margin:10px 0 0"></p>
 </form>
 
 <div class="kart" id="benimKutu" hidden>
@@ -114,8 +115,8 @@ button:disabled{opacity:.5;cursor:default}
 <script>
 (() => {
 const $ = id => document.getElementById(id);
-const KOVA = 'ogretmen-paylasimlari', MAX = 20 * 1024 * 1024;
-const durum = (m, c) => { $('durum').textContent = m; $('durum').className = c || ''; };
+const KOVA = 'ogretmen-paylasimlari', MAX = 50 * 1024 * 1024;
+const durum = (m, c) => { for (const id of ['durum', 'durumAlt']) { const e = $(id); if (e) { e.textContent = m; e.className = c || ''; } } };
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 let db, cfg, oturum, ben = null;
 const dosyalar = []; // {file, tur:'pdf'|'img', url}
@@ -149,14 +150,14 @@ function ekle(list) {
     const html = /\.html?$/i.test(f.name) || f.type === 'text/html';
     if (html) {
       if (!ben || ben.rol !== 'yonetici') { durum('Etkileşimli oyunları yalnızca ana yöneticiler yükleyebilir.', 'hata'); continue; }
-      if (f.size > MAX) { durum(f.name + ' çok büyük (en çok 20 MB).', 'hata'); continue; }
+      if (f.size > MAX) { durum(f.name + ' çok büyük (en çok 50 MB). Daha küçük bir PDF deneyin ya da dosyayı ikiye bölün.', 'hata'); continue; }
       if (dosyalar.length) { durum('Oyunu tek başına, ayrı bir paylaşım olarak gönderin.', 'hata'); continue; }
       dosyalar.push({ file: f, tur: 'html' }); continue;
     }
     if (dosyalar.some(x => x.tur === 'html')) { durum('Oyunu tek başına, ayrı bir paylaşım olarak gönderin.', 'hata'); continue; }
-    const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name) || /pdf/i.test(f.type);
     if (!pdf && !/^image\//.test(f.type)) { durum('Yalnızca PDF, fotoğraf ya da HTML oyun eklenebilir.', 'hata'); continue; }
-    if (f.size > (pdf ? MAX : 40 * 1024 * 1024)) { durum(f.name + ' çok büyük (en çok 20 MB).', 'hata'); continue; }
+    if (f.size > (pdf ? MAX : 40 * 1024 * 1024)) { durum(f.name + ' çok büyük (en çok 50 MB). Daha küçük bir PDF deneyin ya da dosyayı ikiye bölün.', 'hata'); continue; }
     if (pdf && dosyalar.some(x => x.tur === 'pdf')) { durum('Bir paylaşımda tek PDF olabilir. Diğer PDF için ayrı paylaşım yapın.', 'hata'); continue; }
     if (pdf && dosyalar.some(x => x.tur === 'img') || !pdf && dosyalar.some(x => x.tur === 'pdf')) { durum('PDF ile fotoğrafları ayrı paylaşımlarda gönderin.', 'hata'); continue; }
     dosyalar.push(pdf ? { file: f, tur: 'pdf' } : { file: f, tur: 'img', url: URL.createObjectURL(f) });
@@ -196,7 +197,7 @@ function yukle(yol, blob, tur, ilerle) {
     x.setRequestHeader('Authorization', 'Bearer ' + oturum.access_token); x.setRequestHeader('apikey', cfg.key);
     x.setRequestHeader('Content-Type', tur); x.setRequestHeader('x-upsert', 'false'); x.setRequestHeader('cache-control', 'max-age=3600');
     x.upload.onprogress = e => { if (e.lengthComputable) ilerle(e.loaded / e.total); };
-    x.onload = () => x.status >= 200 && x.status < 300 ? ok() : no(Error(/size|large|413/i.test(x.responseText) || x.status === 413 ? 'Dosya çok büyük (en çok 20 MB).' : x.status === 403 || x.status === 401 ? 'Bu hesabın yükleme yetkisi yok.' : 'Dosya yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'));
+    x.onload = () => x.status >= 200 && x.status < 300 ? ok() : no(Error(/size|large|413/i.test(x.responseText) || x.status === 413 ? 'Dosya çok büyük (en çok 50 MB). Daha küçük bir PDF deneyin ya da dosyayı ikiye bölün.' : x.status === 403 || x.status === 401 ? 'Bu hesabın yükleme yetkisi yok.' : 'Dosya yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.'));
     x.onerror = () => no(Error('Bağlantı koptu. Tekrar deneyin.'));
     x.send(blob);
   });
@@ -214,14 +215,14 @@ $('form').addEventListener('submit', async e => {
     const { data } = await db.auth.getSession(); oturum = data.session; if (!oturum) throw Error('Oturum kapandı. Yeniden giriş yapın.');
     const isler = []; // {blob, tur, ek, baslik}
     const pdfler = dosyalar.filter(x => x.tur === 'pdf'), fotolar = dosyalar.filter(x => x.tur === 'img');
-    for (const p of pdfler) isler.push({ blob: p.file, tur: 'application/pdf', ek: 'pdf', baslik });
+    for (const p of pdfler) isler.push({ blob: p.file.type === 'application/pdf' ? p.file : new Blob([await p.file.arrayBuffer()], { type: 'application/pdf' }), tur: 'application/pdf', ek: 'pdf', baslik });
     for (const o of dosyalar.filter(x => x.tur === 'html')) isler.push({ blob: new Blob([await o.file.arrayBuffer()], { type: 'text/html' }), tur: 'text/html', ek: 'html', baslik });
     if (fotolar.length) {
       if (fotolar.length > 1 && $('birlestir').checked) { durum('Fotoğraflar PDF’e çevriliyor…'); isler.push({ blob: await fotoPdf(fotolar), tur: 'application/pdf', ek: 'pdf', baslik }); }
       else for (let i = 0; i < fotolar.length; i++) { durum('Fotoğraf hazırlanıyor…'); const { blob } = await kucult(fotolar[i].file); isler.push({ blob, tur: 'image/jpeg', ek: 'jpg', baslik: baslik + (fotolar.length > 1 ? ' (' + (i + 1) + ')' : '') }); }
     }
     for (let i = 0; i < isler.length; i++) {
-      const s = isler[i]; if (s.blob.size > MAX) throw Error('Dosya 20 MB’tan büyük. Daha az sayfa ya da daha küçük dosya deneyin.');
+      const s = isler[i]; if (s.blob.size > MAX) throw Error('Dosya 50 MB’tan büyük. Daha az sayfa ya da daha küçük dosya deneyin.');
       const yol = oturum.user.id + '/' + rastgele() + '.' + s.ek;
       durum(`Yükleniyor… (${i + 1}/${isler.length})`);
       await yukle(yol, s.blob, s.tur, p => bar((i + p * 0.95) / isler.length));
