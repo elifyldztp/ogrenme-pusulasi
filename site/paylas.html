@@ -50,6 +50,7 @@ button:disabled{opacity:.5;cursor:default}
 .sekmeler{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
 .sekmeler button[aria-pressed=true]{background:#12334c;color:#fff}.sekmeler button{background:#e3edf2;color:#12334c}
 @media(max-width:620px){.secimler{grid-template-columns:1fr 1fr}.iki{grid-template-columns:1fr}}
+.sec[hidden],.not[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -77,10 +78,12 @@ button:disabled{opacity:.5;cursor:default}
       <label class="sec"><input type="file" id="fKamera" accept="image/*" capture="environment"><b>📷</b>Kamerayla çek<small>Etkinlik fotoğrafı</small></label>
       <label class="sec acik"><input type="file" id="fGaleri" accept="image/jpeg,image/png,image/webp" multiple><b>🖼️</b>Galeriden seç<small>Bir ya da birden çok</small></label>
       <label class="sec acik"><input type="file" id="fKagit" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp"><b>📝</b>Çalışma kâğıdı<small>PDF ya da fotoğraf</small></label>
+      <label class="sec acik" id="oyunSec" hidden><input type="file" id="fOyun" accept=".html,.htm,text/html"><b>🎮</b>Etkileşimli oyun<small>HTML dosyası · sitede açılır</small></label>
     </div>
     <div class="onizle" id="onizle"></div>
     <label class="secenek" id="birlestirSatir" hidden><input type="checkbox" id="birlestir" checked><span>Fotoğrafları sırasıyla tek bir PDF yap (çok sayfalı çalışma kâğıdı için önerilir)</span></label>
     <p class="not">En çok 20 MB. Fotoğraflar küçültülür, konum ve cihaz bilgileri silinir.</p>
+    <p class="not" id="oyunNot" hidden>🎮 Etkileşimli oyun: tek parça <b>.html</b> dosyası seçin (resim ve sesler dosyanın içinde olmalı). Onaylandıktan sonra ziyaretçiler oyunu sitenin içinde açar; ayrıca internetsiz indirebilir. Oyun güvenli bir kutuda çalışır, sitedeki hesaplara erişemez.</p>
     <label class="secenek"><input type="checkbox" id="kvkk" required><span><b>Kişisel veri yok:</b> Dosyada öğrenci adı, yüzü, numarası ya da başka bir kişisel bilgi bulunmuyor.</span></label>
   </div>
   <button id="gonder" type="submit" style="width:100%">Onaya gönder</button>
@@ -131,8 +134,9 @@ function ciz() {
     const o = document.createElement('div'); o.className = 'oz';
     const g = document.createElement('div');
     if (d.tur === 'img') { const im = document.createElement('img'); im.src = d.url; im.alt = 'Ön izleme'; g.append(im); }
+    else if (d.tur === 'html') { g.textContent = '🎮'; g.style.cssText = 'display:grid;place-items:center;font-size:48px;min-height:120px;background:#e7f5ee'; }
     else { const c = document.createElement('canvas'); g.append(c); d.url = d.url || URL.createObjectURL(d.file); pdfKucuk(d.url, g).then(n => { if (n) ad.textContent = d.file.name + ' · ' + n + ' sayfa'; }); }
-    const ad = document.createElement('div'); ad.className = 'ad'; ad.textContent = d.tur === 'img' ? (i + 1) + '. fotoğraf' : d.file.name;
+    const ad = document.createElement('div'); ad.className = 'ad'; ad.textContent = d.tur === 'img' ? (i + 1) + '. fotoğraf' : d.file.name + (d.tur === 'html' ? ' · ' + (d.file.size / 1048576).toFixed(1) + ' MB' : '');
     const ar = document.createElement('div'); ar.className = 'ar';
     if (i > 0) { const y = document.createElement('button'); y.type = 'button'; y.textContent = '◀'; y.setAttribute('aria-label', 'Öne al'); y.onclick = () => { [dosyalar[i - 1], dosyalar[i]] = [dosyalar[i], dosyalar[i - 1]]; ciz(); }; ar.append(y); }
     const s = document.createElement('button'); s.type = 'button'; s.textContent = 'Kaldır'; s.onclick = () => { if (d.url) URL.revokeObjectURL(d.url); dosyalar.splice(i, 1); ciz(); }; ar.append(s);
@@ -142,8 +146,16 @@ function ciz() {
 }
 function ekle(list) {
   for (const f of list) {
+    const html = /\.html?$/i.test(f.name) || f.type === 'text/html';
+    if (html) {
+      if (!ben || ben.rol !== 'yonetici') { durum('Etkileşimli oyunları yalnızca ana yöneticiler yükleyebilir.', 'hata'); continue; }
+      if (f.size > MAX) { durum(f.name + ' çok büyük (en çok 20 MB).', 'hata'); continue; }
+      if (dosyalar.length) { durum('Oyunu tek başına, ayrı bir paylaşım olarak gönderin.', 'hata'); continue; }
+      dosyalar.push({ file: f, tur: 'html' }); continue;
+    }
+    if (dosyalar.some(x => x.tur === 'html')) { durum('Oyunu tek başına, ayrı bir paylaşım olarak gönderin.', 'hata'); continue; }
     const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
-    if (!pdf && !/^image\//.test(f.type)) { durum('Yalnızca PDF ya da fotoğraf eklenebilir.', 'hata'); continue; }
+    if (!pdf && !/^image\//.test(f.type)) { durum('Yalnızca PDF, fotoğraf ya da HTML oyun eklenebilir.', 'hata'); continue; }
     if (f.size > (pdf ? MAX : 40 * 1024 * 1024)) { durum(f.name + ' çok büyük (en çok 20 MB).', 'hata'); continue; }
     if (pdf && dosyalar.some(x => x.tur === 'pdf')) { durum('Bir paylaşımda tek PDF olabilir. Diğer PDF için ayrı paylaşım yapın.', 'hata'); continue; }
     if (pdf && dosyalar.some(x => x.tur === 'img') || !pdf && dosyalar.some(x => x.tur === 'pdf')) { durum('PDF ile fotoğrafları ayrı paylaşımlarda gönderin.', 'hata'); continue; }
@@ -151,7 +163,7 @@ function ekle(list) {
   }
   ciz();
 }
-['fPdf', 'fKamera', 'fGaleri', 'fKagit'].forEach(id => $(id).addEventListener('change', e => { ekle(e.target.files); e.target.value = ''; }));
+['fPdf', 'fKamera', 'fGaleri', 'fKagit', 'fOyun'].forEach(id => $(id).addEventListener('change', e => { ekle(e.target.files); e.target.value = ''; }));
 
 // Fotoğrafı küçült ve yeniden kodla (EXIF/konum bilgisi silinir)
 function kucult(file) {
@@ -195,7 +207,7 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const baslik = $('baslik').value.trim();
   if (baslik.length < 2) { durum('Başlık yazın.', 'hata'); $('baslik').focus(); return; }
-  if (!dosyalar.length) { durum('Bir PDF ya da fotoğraf ekleyin.', 'hata'); return; }
+  if (!dosyalar.length) { durum('Bir PDF, fotoğraf ya da oyun dosyası ekleyin.', 'hata'); return; }
   if (!$('kvkk').checked) { durum('Kişisel veri onay kutusunu işaretleyin.', 'hata'); return; }
   $('gonder').disabled = true; $('barKutu').hidden = false; const bar = p => $('bar').style.width = Math.round(p * 100) + '%'; bar(0);
   try {
@@ -203,6 +215,7 @@ $('form').addEventListener('submit', async e => {
     const isler = []; // {blob, tur, ek, baslik}
     const pdfler = dosyalar.filter(x => x.tur === 'pdf'), fotolar = dosyalar.filter(x => x.tur === 'img');
     for (const p of pdfler) isler.push({ blob: p.file, tur: 'application/pdf', ek: 'pdf', baslik });
+    for (const o of dosyalar.filter(x => x.tur === 'html')) isler.push({ blob: new Blob([await o.file.arrayBuffer()], { type: 'text/html' }), tur: 'text/html', ek: 'html', baslik });
     if (fotolar.length) {
       if (fotolar.length > 1 && $('birlestir').checked) { durum('Fotoğraflar PDF’e çevriliyor…'); isler.push({ blob: await fotoPdf(fotolar), tur: 'application/pdf', ek: 'pdf', baslik }); }
       else for (let i = 0; i < fotolar.length; i++) { durum('Fotoğraf hazırlanıyor…'); const { blob } = await kucult(fotolar[i].file); isler.push({ blob, tur: 'image/jpeg', ek: 'jpg', baslik: baslik + (fotolar.length > 1 ? ' (' + (i + 1) + ')' : '') }); }
@@ -228,7 +241,7 @@ async function imzali(yollar) { if (!yollar.length) return {}; const { data } = 
 function satir(r, url, dugmeler) {
   const o = document.createElement('div'); o.className = 'oge';
   const k = document.createElement('div'); k.className = 'k';
-  if (/^image\//.test(r.dosya_turu) && url) { const im = document.createElement('img'); im.src = url; im.alt = ''; k.append(im); } else k.textContent = 'PDF';
+  if (/^image\//.test(r.dosya_turu) && url) { const im = document.createElement('img'); im.src = url; im.alt = ''; k.append(im); } else k.textContent = r.dosya_turu === 'text/html' ? '🎮' : 'PDF';
   const s = document.createElement('div');
   const b = document.createElement('b'); b.textContent = r.title;
   const rz = document.createElement('span'); rz.className = 'rozet ' + (r.approved ? 'yayinda' : 'bekliyor'); rz.textContent = r.approved ? 'Yayında' : 'Onay bekliyor'; b.append(rz);
@@ -236,7 +249,8 @@ function satir(r, url, dugmeler) {
   s.append(b, m);
   if (r.description) { const a = document.createElement('div'); a.className = 'm'; a.textContent = r.description; s.append(a); }
   const d = document.createElement('div'); d.className = 'd';
-  if (url) { const a = document.createElement('a'); a.className = 'sec acik'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ön izle ↗'; d.append(a); }
+  if (r.dosya_turu === 'text/html') { const a = document.createElement('a'); a.className = 'sec acik'; a.href = '/etkinlik.html?p=' + encodeURIComponent(r.id); a.target = '_blank'; a.rel = 'noopener'; a.textContent = '▶ Sitede dene ↗'; d.append(a); }
+  else if (url) { const a = document.createElement('a'); a.className = 'sec acik'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ön izle ↗'; d.append(a); }
   d.append(...dugmeler); s.append(d); o.append(k, s); return o;
 }
 const dugme = (t, sinif, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (sinif) b.className = sinif; b.onclick = async () => { b.disabled = true; try { await f(); } catch (e) { durum(e.message || 'İşlem yapılamadı.', 'hata'); } b.disabled = false; }; return b; };
@@ -303,7 +317,7 @@ $('oYayinda').onclick = () => { oSekme = 'yayinda'; $('oYayinda').setAttribute('
     const cik = document.createElement('a'); cik.href = '#'; cik.textContent = 'Çıkış'; cik.onclick = async e => { e.preventDefault(); await db.auth.signOut(); location.reload(); }; $('kim').append(cik);
     const { data: o } = await db.from('pusula_ogretmenler').select('ad,rol').maybeSingle();
     if (!o) { durum('Bu Google hesabı paylaşım yetkisine sahip değil. Ana yöneticiyle iletişime geçin.', 'hata'); return; }
-    ben = o; $('form').hidden = false; $('paylasan').textContent = 'Paylaşan: ' + o.ad + (o.rol === 'yonetici' ? ' (ana yönetici)' : ' (editör)');
+    ben = o; $('form').hidden = false; $('oyunSec').hidden = $('oyunNot').hidden = o.rol !== 'yonetici'; $('paylasan').textContent = 'Paylaşan: ' + o.ad + (o.rol === 'yonetici' ? ' (ana yönetici)' : ' (editör)');
     durum('Hoş geldiniz, ' + o.ad + '.', 'ok'); listele(); onerileriListele();
   } catch (e) { durum(e.message || 'Bağlantı kurulamadı.', 'hata'); }
 })();

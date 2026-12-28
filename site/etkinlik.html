@@ -59,6 +59,7 @@ html,body{margin:0;height:100%;background:#eef4f7;font:16px/1.4 system-ui,-apple
 (() => {
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search), kod = q.get('e') || '', E = (window.ETKINLIKLER || {})[kod];
+if (q.get('p')) { paylasimOyunu(q.get('p')); return; }
 if (!E) { document.body.innerHTML = '<div id="yok"><h1>Etkinlik bulunamadı</h1><p>Aradığınız etkinlik taşınmış olabilir.</p><p><a class="b dolu" href="/">Ana sayfaya dön</a></p></div>'; return; }
 const kok = '/etkinlik/' + kod + '/';
 document.title = E.ad + ' · Özel Eğitim Etkinliği · Öğrenme Pusulası';
@@ -121,6 +122,38 @@ async function pdfAc(ad, url) {
 const kapat = () => { $('pdfKatman').hidden = true; sira++; };
 $('pdfKapat').onclick = kapat;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('pdfKatman').hidden) kapat(); });
+
+// Öğretmen panelinden yüklenen etkileşimli oyun (HTML): yalnızca onaylı olanlar ziyaretçiye açılır.
+// Oyun, site hesaplarına ve çerezlerine erişemeyen yalıtılmış bir çerçevede (sandbox) çalışır.
+async function paylasimOyunu(id) {
+  const $ = x => document.getElementById(x), cer = $('cerceve');
+  $('pdfDugme').parentNode.hidden = true;
+  const hata = m => { document.body.innerHTML = '<div id="yok"><h1>Oyun açılamadı</h1><p></p><p><a class="b dolu" href="/">Ana sayfaya dön</a></p></div>'; document.querySelector('#yok p').textContent = m; };
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return hata('Bağlantı hatalı.');
+  try {
+    await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    const cfg = await (await fetch('/api/content?config=1')).json();
+    const db = supabase.createClient(cfg.url, cfg.key);
+    const { data: r } = await db.from('pusula_paylasimlar').select('id,title,description,file_path,ogretmen,dosya_turu,approved').eq('id', id).maybeSingle();
+    if (!r || r.dosya_turu !== 'text/html') return hata('Bu oyun bulunamadı ya da henüz yayımlanmadı.');
+    const { data: im } = await db.storage.from('ogretmen-paylasimlari').createSignedUrl(r.file_path, 3600);
+    if (!im || !im.signedUrl) return hata('Oyun dosyasına ulaşılamadı.');
+    const yanit = await fetch(im.signedUrl); if (!yanit.ok) return hata('Oyun dosyası indirilemedi.');
+    const html = await yanit.text();
+    document.title = r.title + ' · Etkileşimli Oyun · Öğrenme Pusulası';
+    $('ad').firstChild.textContent = r.title + (r.approved ? '' : ' (önizleme – henüz yayında değil)');
+    $('alt').textContent = r.ogretmen ? 'Hazırlayan: ' + r.ogretmen : '';
+    cer.setAttribute('sandbox', 'allow-scripts allow-popups allow-forms allow-modals allow-downloads allow-pointer-lock');
+    const ac = () => { cer.srcdoc = html; };
+    ac();
+    $('yenile').onclick = ac;
+    const cd = $('cdDugme'); cd.parentNode.hidden = false;
+    const ind = document.createElement('a'); ind.className = 'b'; ind.innerHTML = '⬇ <span class="y">İnternetsiz indir</span>';
+    ind.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); ind.download = r.title.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) + '.html';
+    cd.parentNode.replaceWith(ind);
+    $('tam').onclick = async () => { const k = $('kap'); try { if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; } if (k.requestFullscreen) await k.requestFullscreen(); else if (k.webkitRequestFullscreen) k.webkitRequestFullscreen(); } catch (_) {} };
+  } catch (e) { hata('Bağlantı kurulamadı. Sayfayı yenileyip tekrar deneyin.'); }
+}
 })();
 </script>
 </body>
