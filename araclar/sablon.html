@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Telefon Numaramı Öğreniyorum – 3D Sesli Telefon | Öğrenme Pusulası</title>
+<meta name="description" content="Özel eğitim için 3D sesli telefon oyunu: çocuk kendi telefon numarasını kırmızı telefonda çevirerek öğrenir. Kartla çevir, hatırla ve 112 acil çağrı bölümleri. Hazırlayan: Elif Yıldıztepe.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#2b1b12;font-family:"Nunito","Baloo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2a1a10;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#sahne{position:fixed;inset:0;display:block;width:100%;height:100%}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid #ffcf3a;outline-offset:2px}
+/* Üst: numara kartı */
+#ust{position:fixed;left:0;right:0;top:0;padding:10px 10px 0;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:5}
+#kisiler{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+#kisiler button{border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:15px;background:rgba(255,255,255,.75);color:#5b2a17;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#kisiler button[aria-pressed=true]{background:#d7261e;color:#fff}
+#kart{pointer-events:auto;max-width:98vw;background:linear-gradient(#fffdf8,#f4eee4);border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.06);padding:10px 14px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:min(96vw,760px)}
+#kartBaslik{display:flex;align-items:center;gap:8px;font-weight:900;font-size:17px;color:#b3261e}
+#kartBaslik svg{width:30px;height:20px}
+#rakamlar{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:clamp(2px,.8vw,6px)}
+.kutu{width:clamp(22px,6.3vw,52px);height:clamp(32px,8.8vw,66px);border-radius:10px;background:#fff;border:3px solid #d9cfc2;display:grid;place-items:center;font-weight:900;font-size:clamp(18px,5.4vw,42px);color:#3a2418;transition:transform .15s,background .2s,border-color .2s}
+.kutu.bosluk{width:clamp(4px,1.6vw,12px);background:none;border:0}
+.kutu.sira{border-color:#f0a400;background:#fff6d6;transform:translateY(-4px) scale(1.08);box-shadow:0 0 0 4px rgba(240,164,0,.35)}
+.kutu.dogru{background:#dff6e5;border-color:#2e9b4f;color:#1d6b35}
+.kutu.gizli{color:#b9a995}
+.kutu.salla{animation:salla .35s}
+.kutu.parla{background:#fff6d6;border-color:#f0a400}
+@keyframes salla{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+#ipucu{font-weight:800;font-size:clamp(15px,3.8vw,20px);color:#5b3a24;text-align:center;min-height:1.3em}
+/* Alt: bölümler */
+#alt{position:fixed;left:0;right:0;bottom:0;padding:0 8px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5;pointer-events:none}
+#bolumler,#araclar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
+#bolumler button{border:0;border-radius:16px;padding:10px 14px;min-height:52px;font-weight:900;font-size:16px;background:rgba(255,253,248,.92);color:#5b2a17;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;align-items:center;gap:6px}
+#bolumler button[aria-pressed=true]{background:#d7261e;color:#fff}
+#araclar button{border:0;border-radius:12px;padding:8px 12px;min-height:44px;font-weight:800;font-size:14.5px;background:rgba(40,24,14,.72);color:#fff3e6;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#yildiz{position:fixed;right:10px;top:10px;z-index:6;background:rgba(255,253,248,.9);border-radius:999px;padding:6px 12px;font-weight:900;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#sesDugme{position:fixed;left:10px;top:10px;z-index:6;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;background:rgba(255,253,248,.9);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+/* Pencereler */
+.perde{position:fixed;inset:0;z-index:20;background:rgba(25,14,8,.72);display:grid;place-items:center;padding:14px}
+.perde[hidden]{display:none}
+.pencere{background:#fffdf8;border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pencere h1{margin:0 0 6px;font-size:clamp(24px,6vw,34px);color:#b3261e;line-height:1.15}
+.pencere h2{margin:0 0 10px;font-size:22px;color:#b3261e}
+.pencere p{margin:6px 0;font-size:16.5px;line-height:1.5}
+.pencere .kucuk{font-size:14px;color:#6a5646}
+.buyuk{border:0;border-radius:16px;padding:14px 26px;font-weight:900;font-size:22px;background:#d7261e;color:#fff;box-shadow:0 5px 0 #8f1712;margin-top:12px}
+.buyuk:active{transform:translateY(3px);box-shadow:0 2px 0 #8f1712}
+.ikincil{border:2px solid #5b2a17;border-radius:12px;padding:10px 16px;font-weight:800;font-size:16px;background:#fff;color:#5b2a17;margin-top:10px}
+.satir{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.satir label{font-weight:800}
+.satir input[type=tel]{font:inherit;font-size:24px;font-weight:800;letter-spacing:2px;padding:10px 12px;border-radius:12px;border:3px solid #d9cfc2;width:100%}
+.secenek{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15.5px}
+.secenek input{width:24px;height:24px;flex:none;margin-top:2px}
+.dugmeler{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#tebrik{position:fixed;inset:0;z-index:15;pointer-events:none;display:grid;place-items:center}
+#tebrik div{background:rgba(255,253,248,.95);border-radius:24px;padding:18px 28px;font-weight:900;font-size:clamp(26px,7vw,48px);color:#1d6b35;box-shadow:0 14px 40px rgba(0,0,0,.4);transform:scale(.6);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s;text-align:center}
+#tebrik.acik div{transform:scale(1);opacity:1}
+#konfeti{position:fixed;inset:0;z-index:14;pointer-events:none}
+/* 3D çalışmazsa düz tuş takımı */
+#duzTus{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:22px;background:#d7261e;border-radius:28px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+#duzTus[hidden]{display:none}
+#duzTus button{width:clamp(64px,17vw,90px);height:clamp(56px,14vw,78px);border:0;border-radius:16px;background:#fbe9e3;color:#b3261e;font-weight:900;font-size:34px;box-shadow:0 5px 0 #b99a90}
+#duzTus button.isik{background:#fff2b8}
+/* Yazdırma: yalnızca numara kartı */
+#yazdirKart{display:none}
+@media print{
+  body>*:not(#yazdirKart){display:none!important}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #yazdirKart{display:block;font-family:"Nunito",system-ui,sans-serif;color:#222;padding:10mm}
+  .yk{border:3px dashed #999;border-radius:8mm;padding:8mm;margin:0 auto 10mm;width:180mm;text-align:center;break-inside:avoid}
+  .yk h3{margin:0 0 4mm;font-size:22pt;color:#b3261e}
+  .yk .r{display:flex;justify-content:center;gap:2mm}
+  .yk .r span{width:13mm;height:17mm;border:2px solid #555;border-radius:2mm;display:grid;place-items:center;font-size:24pt;font-weight:900}
+  .yk .r span.b{border:0;width:4mm}
+  .yk p{margin:4mm 0 0;font-size:11pt}
+}
+@media (max-width:640px){#ust{padding-top:60px}#kart{padding:8px 8px 10px}.kutu{border-width:2px;border-radius:8px}}
+@media (max-height:560px) and (orientation:landscape){#ust{flex-direction:row;justify-content:center;align-items:flex-start}#bolumler button{min-height:44px;padding:6px 10px;font-size:14px}}
+</style>
+</head>
+<body>
+<canvas id="sahne" aria-label="Üç boyutlu kırmızı telefon. Tuşlara dokunarak numara çevirebilirsiniz."></canvas>
+<canvas id="konfeti"></canvas>
+
+<button id="sesDugme" type="button" aria-label="Sesi kapat">🔊</button>
+<div id="yildiz" aria-live="polite">⭐ <span id="yildizSay">0</span></div>
+
+<div id="ust">
+  <div id="kisiler" role="group" aria-label="Kimin numarası"></div>
+  <div id="kart" role="group" aria-label="Numara kartı">
+    <div id="kartBaslik"><svg viewBox="0 0 30 20" aria-hidden="true"><path d="M2 9c3-6 23-6 26 0l-1 4c-.3 1.3-1.6 2-2.9 1.6l-3.6-1.2c-1-.3-1.6-1.3-1.4-2.3l.3-1.6c-2.6-.9-5.6-.9-8.2 0l.3 1.6c.2 1-.4 2-1.4 2.3l-3.6 1.2C4.6 15 3.3 14.3 3 13z" fill="#d7261e"/></svg><span id="kartAd">Benim numaram</span></div>
+    <div id="rakamlar" aria-live="polite"></div>
+  </div>
+  <div id="ipucu" role="status" aria-live="polite"></div>
+</div>
+
+<div id="duzTus" hidden role="group" aria-label="Tuş takımı"></div>
+
+<div id="alt">
+  <div id="bolumler" role="group" aria-label="Bölümler">
+    <button type="button" data-b="tani" aria-pressed="false">🔢 Tanı</button>
+    <button type="button" data-b="cevir" aria-pressed="true">📞 Kartla çevir</button>
+    <button type="button" data-b="hatirla" aria-pressed="false">🧠 Hatırla</button>
+    <button type="button" data-b="acil" aria-pressed="false">🚑 112</button>
+  </div>
+  <div id="araclar">
+    <button type="button" id="dinle">👂 Numarayı dinle</button>
+    <button type="button" id="numaraDugme">✏️ Numara yaz</button>
+    <button type="button" id="yazdir">🖨 Kartı yazdır</button>
+    <button type="button" id="hakkinda">ℹ️ Oyun hakkında</button>
+  </div>
+</div>
+
+<div id="tebrik" aria-hidden="true"><div id="tebrikYazi">Aferin!</div></div>
+
+<!-- Başlangıç -->
+<div class="perde" id="giris">
+  <div class="pencere" style="text-align:center">
+    <div style="font-size:64px;line-height:1">☎️</div>
+    <h1>Telefon Numaramı Öğreniyorum</h1>
+    <p>Kırmızı telefonun tuşlarına dokun, numaranı sırayla çevir. Doğru çevirince telefon açılır!</p>
+    <p class="kucuk">Öğretmen ya da veli: “✏️ Numara yaz” ile çocuğun ve ailesinin numarasını ekleyin. Numaralar internete gönderilmez.</p>
+    <div class="dugmeler" style="justify-content:center">
+      <button type="button" class="buyuk" id="basla">▶ Başla</button>
+      <button type="button" class="ikincil" id="girisNumara">✏️ Önce numara yaz</button>
+    </div>
+    <p class="kucuk" style="margin-top:14px">Hazırlayan: Elif Yıldıztepe</p>
+  </div>
+</div>
+
+<!-- Numara yazma -->
+<div class="perde" id="numaraPerde" hidden>
+  <form class="pencere" id="numaraForm" autocomplete="off">
+    <h2>✏️ Numaraları yazın</h2>
+    <p class="kucuk">Yalnızca rakam yazın. Örnek: 05xx xxx xx xx. Boş bırakılan satırlar oyunda görünmez.</p>
+    <div id="numaraSatirlar"></div>
+    <label class="secenek"><input type="checkbox" id="hatirlaKutu"><span><b>Bu cihazda hatırla.</b> İşaretlemezseniz numaralar sayfa kapanınca silinir. Okuldaki ortak akıllı tahtada işaretlemeyin.</span></label>
+    <p class="kucuk">🔒 Numaralar yalnızca bu cihazda tutulur; sunucuya, siteye ya da başka bir yere gönderilmez.</p>
+    <div class="dugmeler">
+      <button type="submit" class="buyuk" style="font-size:19px">Kaydet ve oyna</button>
+      <button type="button" class="ikincil" id="numaraSil">🗑 Hepsini sil</button>
+      <button type="button" class="ikincil" id="numaraKapat">Vazgeç</button>
+    </div>
+  </form>
+</div>
+
+<!-- Hakkında -->
+<div class="perde" id="bilgiPerde" hidden>
+  <div class="pencere">
+    <h2>ℹ️ Oyun hakkında</h2>
+    <p><b>Amaç:</b> Çocuğun kendi telefon numarasını ve yakınlarının numarasını tanıması, sırayla çevirmesi ve ezberlemesi; acil durumda 112’yi araması.</p>
+    <p><b>🔢 Tanı:</b> Tuşlara serbestçe dokunur, rakamın adını duyar.</p>
+    <p><b>📞 Kartla çevir:</b> Karttaki numarayı sırayla çevirir. Sıradaki rakam parlar; iki yanlışta doğru tuş ışıkla gösterilir.</p>
+    <p><b>🧠 Hatırla:</b> Her turda karttaki rakamların bir kısmı saklanır; üçüncü turda numaranın tamamı ezberden çevrilir.</p>
+    <p><b>🚑 112:</b> Acil durumda 112’nin arandığını öğrenir. 112 yalnızca gerçek acil durumlarda aranır.</p>
+    <p><b>🖨 Kartı yazdır:</b> Numarayı büyük kart olarak yazdırır; kesip telefon modelinin yanına koyabilirsiniz.</p>
+    <p class="kucuk">Akıllı tahta, tablet, telefon ve bilgisayarda çalışır. Klavyedeki rakam tuşlarıyla da oynanır. Numaralar yalnızca kullanılan cihazda tutulur.</p>
+    <p class="kucuk"><b>Hazırlayan: Elif Yıldıztepe</b></p>
+    <button type="button" class="buyuk" id="bilgiKapat" style="font-size:19px">Tamam</button>
+  </div>
+</div>
+
+<div id="yazdirKart"></div>
+
+<script>/*OYUN*/</script>
+</body>
+</html>
