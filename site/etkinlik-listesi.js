@@ -78,7 +78,11 @@ window.ETKINLIKLER = {
   'zaman-carkim': { ad: 'Zaman Çarkım – Günler, Aylar, Mevsimler (Sesli Çark)', hazirlayan: 'Yusuf KAYA',
     aciklama: 'Günleri, ayları ve mevsimleri öğreten sesli ve resimli çark: çevir ve söyle, bul bakalım, önce mi sonra mı, sıraya diz ve hangi mevsim oyunları. Yanlışta ipucu verilir. Kes-yap çarklı 15 sayfalık PDF’si de vardır.',
     eski: '',
-    pdf: [['Zaman Çarkım (15 sayfa, kes-yap çarklar ve kartlar)', 'Zaman_Carkim.pdf']], cevrimdisi: [['Zaman Çarkım (tek dosya)', 'Zaman_Carkim.html']] }
+    pdf: [['Zaman Çarkım (15 sayfa, kes-yap çarklar ve kartlar)', 'Zaman_Carkim.pdf']], cevrimdisi: [['Zaman Çarkım (tek dosya)', 'Zaman_Carkim.html']] },
+  'telefon-numaram': { ad: 'Telefon Numaramı Öğreniyorum – 3D Sesli Telefon', hazirlayan: 'Elif Yıldıztepe',
+    aciklama: 'Kırmızı 3D telefonda çocuk kendi telefon numarasını ve yakınlarının numarasını çevirerek öğrenir: tanı, kartla çevir, hatırla (3 tur) ve 112 acil çağrı bölümleri. Numaralar yalnızca kullanılan cihazda tutulur; numara kartı yazdırılabilir.',
+    eski: '',
+    pdf: [], cevrimdisi: [['Telefon Numaramı Öğreniyorum (tek dosya)', 'Telefon_Numaram.html']] }
 };
 // Sitede kalmış eski claude.ai bağlantılarını site içi adrese çevirir.
 window.etkinlikAdresi = function (u) {
