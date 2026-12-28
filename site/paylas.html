@@ -78,12 +78,12 @@ button:disabled{opacity:.5;cursor:default}
       <label class="sec"><input type="file" id="fKamera" accept="image/*" capture="environment"><b>📷</b>Kamerayla çek<small>Etkinlik fotoğrafı</small></label>
       <label class="sec acik"><input type="file" id="fGaleri" accept="image/jpeg,image/png,image/webp" multiple><b>🖼️</b>Galeriden seç<small>Bir ya da birden çok</small></label>
       <label class="sec acik"><input type="file" id="fKagit" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp"><b>📝</b>Çalışma kâğıdı<small>PDF ya da fotoğraf</small></label>
-      <label class="sec acik" id="oyunSec" hidden><input type="file" id="fOyun" accept=".html,.htm,text/html"><b>🎮</b>Etkileşimli oyun<small>HTML dosyası · sitede açılır</small></label>
+      <label class="sec acik" id="oyunSec" hidden><input type="file" id="fOyun" accept=".html,.htm,.zip,text/html,application/zip,application/x-zip-compressed"><b>🎮</b>Etkileşimli oyun<small>HTML ya da ZIP paketi · sitede açılır</small></label>
     </div>
     <div class="onizle" id="onizle"></div>
     <label class="secenek" id="birlestirSatir" hidden><input type="checkbox" id="birlestir" checked><span>Fotoğrafları sırasıyla tek bir PDF yap (çok sayfalı çalışma kâğıdı için önerilir)</span></label>
     <p class="not">En çok 50 MB. Fotoğraflar küçültülür, konum ve cihaz bilgileri silinir.</p>
-    <p class="not" id="oyunNot" hidden>🎮 Etkileşimli oyun: tek parça <b>.html</b> dosyası seçin (resim ve sesler dosyanın içinde olmalı). Onaylandıktan sonra ziyaretçiler oyunu sitenin içinde açar; ayrıca internetsiz indirebilir. Oyun güvenli bir kutuda çalışır, sitedeki hesaplara erişemez.</p>
+    <p class="not" id="oyunNot" hidden>🎮 Etkileşimli oyun: oyunun <b>.html</b> dosyasını ya da resim ve sesleriyle birlikte <b>.zip</b> paketini seçin. ZIP paketi otomatik olarak tek dosyaya çevrilir. Onaylandıktan sonra ziyaretçiler oyunu sitenin içinde açar; ayrıca internetsiz indirebilir. Oyun güvenli bir kutuda çalışır, sitedeki hesaplara erişemez.</p>
     <label class="secenek"><input type="checkbox" id="kvkk" required><span><b>Kişisel veri yok:</b> Dosyada öğrenci adı, yüzü, numarası ya da başka bir kişisel bilgi bulunmuyor.</span></label>
   </div>
   <button id="gonder" type="submit" style="width:100%">Onaya gönder</button>
@@ -147,12 +147,13 @@ function ciz() {
 }
 function ekle(list) {
   for (const f of list) {
-    const html = /\.html?$/i.test(f.name) || f.type === 'text/html';
+    const zip = /\.zip$/i.test(f.name) || /zip/i.test(f.type);
+    const html = zip || /\.html?$/i.test(f.name) || f.type === 'text/html';
     if (html) {
       if (!ben || ben.rol !== 'yonetici') { durum('Etkileşimli oyunları yalnızca ana yöneticiler yükleyebilir.', 'hata'); continue; }
       if (f.size > MAX) { durum(f.name + ' çok büyük (en çok 50 MB). Daha küçük bir PDF deneyin ya da dosyayı ikiye bölün.', 'hata'); continue; }
       if (dosyalar.length) { durum('Oyunu tek başına, ayrı bir paylaşım olarak gönderin.', 'hata'); continue; }
-      dosyalar.push({ file: f, tur: 'html' }); continue;
+      dosyalar.push({ file: f, tur: 'html', zip }); continue;
     }
     if (dosyalar.some(x => x.tur === 'html')) { durum('Oyunu tek başına, ayrı bir paylaşım olarak gönderin.', 'hata'); continue; }
     const pdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name) || /pdf/i.test(f.type);
@@ -202,6 +203,43 @@ function yukle(yol, blob, tur, ilerle) {
     x.send(blob);
   });
 }
+
+// ZIP oyun paketini tek HTML dosyasına çevirir: resim, ses, CSS ve JS dosyaları sayfanın içine gömülür.
+const betikYukle = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => no(Error('ZIP aracı yüklenemedi. İnternet bağlantınızı kontrol edin.')); document.head.append(e); });
+const TURLER = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml', ico: 'image/x-icon', bmp: 'image/bmp', avif: 'image/avif',
+  mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', m4a: 'audio/mp4', aac: 'audio/aac', mp4: 'video/mp4', webm: 'video/webm',
+  woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf', otf: 'font/otf', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', txt: 'text/plain', pdf: 'application/pdf' };
+const METIN = /\.(css|js|mjs|json|svg|txt)$/i;
+const b64Metin = t => { const b = new TextEncoder().encode(t); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+function yollariDegistir(metin, liste) { for (const [yol, url] of liste) { for (const v of new Set([yol, encodeURI(yol)])) { if (metin.includes(v)) metin = metin.split('../' + v).join(url).split('./' + v).join(url).split(v).join(url); } } return metin; }
+async function zipTekDosya(file) {
+  if (!window.JSZip) await betikYukle('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
+  let z; try { z = await JSZip.loadAsync(file); } catch (_) { throw Error('ZIP dosyası açılamadı. Dosya bozuk olabilir.'); }
+  const hepsi = Object.values(z.files).filter(x => !x.dir && !/(^|\/)(__MACOSX\/|\.)/.test(x.name));
+  const htmller = hepsi.filter(x => /\.html?$/i.test(x.name)).sort((a, b) => a.name.split('/').length - b.name.split('/').length || (/index\.html?$/i.test(b.name) - /index\.html?$/i.test(a.name)));
+  if (!htmller.length) throw Error('ZIP paketinin içinde .html dosyası bulunamadı.');
+  const ana = htmller.find(x => /(^|\/)index\.html?$/i.test(x.name) && x.name.split('/').length === htmller[0].name.split('/').length) || htmller[0];
+  const kok = ana.name.includes('/') ? ana.name.slice(0, ana.name.lastIndexOf('/') + 1) : '';
+  const varlik = hepsi.filter(x => x !== ana && x.name.startsWith(kok)).map(x => ({ x, yol: x.name.slice(kok.length) })).sort((a, b) => b.yol.length - a.yol.length);
+  const tur = y => TURLER[(y.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+  const ikili = [];
+  for (const v of varlik.filter(v => !METIN.test(v.yol))) ikili.push([v.yol, 'data:' + tur(v.yol) + ';base64,' + await v.x.async('base64')]);
+  const metinler = [];
+  // Önce JSON/SVG/metin, sonra CSS/JS: böylece JS içindeki veri dosyası yolları da gömülür
+  for (const v of varlik.filter(v => METIN.test(v.yol)).sort((a, b) => /\.(css|m?js)$/i.test(a.yol) - /\.(css|m?js)$/i.test(b.yol))) {
+    let t = await v.x.async('string');
+    const liste = [...metinler, ...ikili].sort((a, b) => b[0].length - a[0].length);
+    const klasor = v.yol.includes('/') ? v.yol.slice(0, v.yol.lastIndexOf('/') + 1) : '';
+    if (klasor) t = yollariDegistir(t, liste.filter(([y]) => y.startsWith(klasor)).map(([y, u]) => [y.slice(klasor.length), u]));
+    t = yollariDegistir(t, liste);
+    metinler.push([v.yol, 'data:' + tur(v.yol) + ';charset=utf-8;base64,' + b64Metin(t)]);
+  }
+  let html = await ana.async('string');
+  html = yollariDegistir(html, [...metinler, ...ikili].sort((a, b) => b[0].length - a[0].length));
+  const blob = new Blob([html], { type: 'text/html' });
+  if (blob.size > MAX) throw Error('Paket tek dosyaya çevrilince 50 MB’ı geçiyor. Ses ya da resim dosyalarını küçültüp tekrar deneyin.');
+  return blob;
+}
 const rastgele = () => Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
 
 $('form').addEventListener('submit', async e => {
@@ -216,7 +254,7 @@ $('form').addEventListener('submit', async e => {
     const isler = []; // {blob, tur, ek, baslik}
     const pdfler = dosyalar.filter(x => x.tur === 'pdf'), fotolar = dosyalar.filter(x => x.tur === 'img');
     for (const p of pdfler) isler.push({ blob: p.file.type === 'application/pdf' ? p.file : new Blob([await p.file.arrayBuffer()], { type: 'application/pdf' }), tur: 'application/pdf', ek: 'pdf', baslik });
-    for (const o of dosyalar.filter(x => x.tur === 'html')) isler.push({ blob: new Blob([await o.file.arrayBuffer()], { type: 'text/html' }), tur: 'text/html', ek: 'html', baslik });
+    for (const o of dosyalar.filter(x => x.tur === 'html')) { if (o.zip) durum('ZIP paketi hazırlanıyor… (büyük paketlerde biraz sürebilir)'); isler.push({ blob: o.zip ? await zipTekDosya(o.file) : new Blob([await o.file.arrayBuffer()], { type: 'text/html' }), tur: 'text/html', ek: 'html', baslik }); }
     if (fotolar.length) {
       if (fotolar.length > 1 && $('birlestir').checked) { durum('Fotoğraflar PDF’e çevriliyor…'); isler.push({ blob: await fotoPdf(fotolar), tur: 'application/pdf', ek: 'pdf', baslik }); }
       else for (let i = 0; i < fotolar.length; i++) { durum('Fotoğraf hazırlanıyor…'); const { blob } = await kucult(fotolar[i].file); isler.push({ blob, tur: 'image/jpeg', ek: 'jpg', baslik: baslik + (fotolar.length > 1 ? ' (' + (i + 1) + ')' : '') }); }
