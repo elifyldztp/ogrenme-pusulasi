@@ -58,6 +58,7 @@ button:disabled{opacity:.5;cursor:default}
 <h1>Öğretmen paylaşım paneli</h1>
 <p class="not">Yetkili öğretmenler PDF, çalışma kâğıdı ve etkinlik fotoğrafı paylaşır. Paylaşımlar <b>ana yönetici onayladıktan sonra</b> sitede görünür.</p>
 <p id="durum" role="status" aria-live="polite">Bağlantı kontrol ediliyor…</p>
+<div class="kart" id="oneriUyari" hidden style="background:#fff6d6;border:2px solid #f0a400;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="font-size:19px">💬 <span id="oneriUyariSay"></span> yeni ziyaretçi önerisi var</b><button type="button" id="oneriGit" class="acik">Önerileri göster ↓</button></div>
 <div id="giris" hidden><button id="girisDugme" type="button">Google ile giriş yap</button></div>
 
 <form id="form" hidden>
@@ -323,6 +324,7 @@ async function onerileriListele() {
   $('oneriKutu').hidden = false;
   const { count } = await db.from('pusula_oneriler').select('id', { count: 'exact', head: true }).eq('onayli', false);
   $('oneriSay').hidden = !count; $('oneriSay').textContent = count + ' bekliyor';
+  $('oneriUyari').hidden = !count; $('oneriUyariSay').textContent = count;
   const { data, error } = await db.from('pusula_oneriler').select('*').eq('onayli', oSekme === 'yayinda').order('created_at', { ascending: false }).limit(200);
   if (error) { $('oneriler').replaceChildren(Object.assign(document.createElement('p'), { className: 'hata', textContent: 'Öneriler yüklenemedi: ' + error.message })); return; }
   $('oneriler').replaceChildren(...(data.length ? data.map(r => {
@@ -340,6 +342,7 @@ async function onerileriListele() {
     o.append(Object.assign(document.createElement('div'), {}), ); o.firstChild.append(b, m, t, y, d); return o;
   }) : [Object.assign(document.createElement('p'), { className: 'not', textContent: oSekme === 'yayinda' ? 'Yayında öneri yok.' : 'Onay bekleyen öneri yok.' })]));
 }
+$('oneriGit').onclick = () => { oSekme = 'bekleyen'; $('oBekleyen').setAttribute('aria-pressed', 'true'); $('oYayinda').setAttribute('aria-pressed', 'false'); onerileriListele(); $('oneriKutu').scrollIntoView({ behavior: 'smooth' }); };
 $('oBekleyen').onclick = () => { oSekme = 'bekleyen'; $('oBekleyen').setAttribute('aria-pressed', 'true'); $('oYayinda').setAttribute('aria-pressed', 'false'); onerileriListele(); };
 $('oYayinda').onclick = () => { oSekme = 'yayinda'; $('oYayinda').setAttribute('aria-pressed', 'true'); $('oBekleyen').setAttribute('aria-pressed', 'false'); onerileriListele(); };
 
