@@ -63,6 +63,7 @@ const CSS=`
 #konu-ara .ka-yakin{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 `;
 // A4 kâğıdın kendi stili (ekranda ve yazdırmada aynı)
+const DKCSS=`.izgara.dikler{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}.sor.dik{display:flex;justify-content:center;padding:6px 0;break-inside:avoid}.dk{display:inline-flex;flex-direction:column;font:700 26px/1 'Andika','Okul',sans-serif;color:#1a1a1a}.dk .dr{display:flex;justify-content:flex-end;gap:3px}.dk .dr span{width:28px;height:32px;display:grid;place-items:center}.dk .bas span{height:18px;font-size:13px;color:#777;font-weight:700}.dk .op{color:#c2271f}.dk .dc{border-top:3px solid #222;margin:4px 0 5px}.dk .kt{border:2px dashed #9a9a9a;border-radius:6px}.dk .kt.c{border-style:solid;border-color:#2e9b4f;color:#1d6b35}`;
 const KCSS=`
 .kg{font-family:'Okul','Nunito','Segoe UI',Arial,sans-serif;color:#1d2733;padding:14mm 14mm 12mm;box-sizing:border-box;font-size:14pt;line-height:1.35}
 .kg *{box-sizing:border-box}
@@ -183,7 +184,7 @@ const AND='https://cdn.jsdelivr.net/npm/@fontsource/andika@5.3.1/files/andika-';
 const FONT="@font-face{font-family:'Okul';font-weight:100 900;font-display:swap;src:url('"+location.origin+"/okul.woff2') format('woff2')}"+
  "@font-face{font-family:'Andika';font-display:swap;src:url('"+AND+"latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"+
  "@font-face{font-family:'Andika';font-display:swap;src:url('"+AND+"latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}";
-document.head.append(h('style',{text:FONT+CSS+KCSS}));
+document.head.append(h('style',{text:FONT+CSS+KCSS+DKCSS}));
 
 // ---------- Hazır şablonlar ----------
 const NES=[['🍎','elma'],['🍌','muz'],['🍐','armut'],['🍇','üzüm'],['🍓','çilek'],['🍊','portakal'],['🚗','araba'],['⚽','top'],['🐱','kedi'],['🐶','köpek'],['🐟','balık'],['🌸','çiçek'],['⭐','yıldız'],['🎈','balon'],['📚','kitap'],['✏️','kalem'],['🐝','arı'],['🦆','ördek']];
@@ -193,17 +194,17 @@ const sec=(dogru,yanlis)=>{const s=karis([dogru,...yanlis]);return {secenekler:s
 const yakin=(n,max,k)=>{const set=new Set();let g=0;while(set.size<k&&g++<200){const v=n+rnd(5)-2;if(v!==n&&v>=0&&v<=max+2)set.add(v)}return [...set]};
 const SABLON=[
  {ad:'Toplama',k:/topla|toplam|\+/,
-  uret(d,n){const q=tr(KA_SON||''),tek=/tek basamak/.test(q),eldesiz=/eldesiz/.test(q),eldeli=/eldeli/.test(q),iki=eldesiz||eldeli||/iki basamak/.test(q);
+  uret(d,n){const q=tr(KA_SON||''),tek=/tek basamak/.test(q),eldesiz=/eldesiz/.test(q),eldeli=/eldeli/.test(q),iki=eldesiz||eldeli||/iki basamak/.test(q),dik=/alt ?alta|dikey|basamak tablosu/.test(q);
    if(tek||iki){const is=[],yz=[],es=[],gor=new Set();let g=0;while(yz.length<n&&g++<500){let a,b;
      if(tek){a=1+rnd(9);b=1+rnd(9);if(d==='kolay'&&a+b>10)continue}
      else{a=10+rnd(d==='kolay'?40:80);b=10+rnd(d==='kolay'?40:80);const bir=a%10+b%10,on=Math.floor(a/10)+Math.floor(b/10);if(eldesiz&&(bir>9||on>9))continue;if(eldeli&&(bir<10||a+b>99))continue;if(!eldeli&&!eldesiz&&a+b>99)continue}
      const kk=a+'+'+b;if(gor.has(kk))continue;gor.add(kk);const c=a+b;
      is.push({soru:`${a} + ${b} = ?`,...sec(c,[...new Set([c+1,c-1,c+10,c-10,c+2])].filter(v=>v>0&&v!==c).sort(()=>Math.random()-.5).slice(0,d==='ileri'?3:2))});
-     yz.push({soru:`${a} + ${b} = ____`,cevap:String(c)});es.push({sol:`${a} + ${b}`,sag:String(c)})}
+     yz.push({soru:`${a} + ${b} = ____`,cevap:String(c),...(dik?{dikey:[a,b,'+']}:{})});es.push({sol:`${a} + ${b}`,sag:String(c)})}
     const kaz=tek?'Tek basamaklı doğal sayılarla toplama işlemi yapar.':eldesiz?'İki basamaklı doğal sayılarla eldesiz toplama işlemi yapar.':eldeli?'İki basamaklı doğal sayılarla eldeli toplama işlemi yapar.':'İki basamaklı doğal sayılarla toplama işlemi yapar.';
-    return {baslik:tek?'Tek basamaklı sayılarla toplama':eldesiz?'Eldesiz toplama yapalım':eldeli?'Eldeli toplama yapalım':'Toplama yapalım',kazanim:kaz,isaretle:is,yaz:yz,eslestir:uniq(es)}}
+    return {baslik:(dik?'Alt alta ':'')+(tek?'tek basamaklı sayılarla toplama':eldesiz?'eldesiz toplama yapalım':eldeli?'eldeli toplama yapalım':'toplama yapalım').replace(/^./,x=>dik?x:x.toLocaleUpperCase('tr')),kazanim:dik?kaz.replace(/(eldesiz |eldeli )?toplama işlemi/,m=>'alt alta '+m):kaz,isaretle:is,yaz:yz,eslestir:uniq(es)}}
    const m=SINIR[d];const is=[],yz=[],es=[];for(let i=0;i<n;i++){const a=1+rnd(Math.max(1,m-1)),b=1+rnd(Math.max(1,m-a)),c=a+b,[e]=NES[rnd(6)];
-   is.push({soru:`${e.repeat(a)} + ${e.repeat(b)} = ?`,...sec(c,yakin(c,m,d==='ileri'?3:2))});yz.push({soru:`${a} + ${b} = ____`,cevap:String(c)});es.push({sol:`${a} + ${b}`,sag:String(c)})}
+   is.push({soru:`${e.repeat(a)} + ${e.repeat(b)} = ?`,...sec(c,yakin(c,m,d==='ileri'?3:2))});yz.push({soru:`${a} + ${b} = ____`,cevap:String(c),...(/alt ?alta|dikey/.test(tr(KA_SON||''))?{dikey:[a,b,'+']}:{})});es.push({sol:`${a} + ${b}`,sag:String(c)})}
    return {baslik:'Toplama yapalım',kazanim:`${m} içinde toplama işlemi yapar.`,isaretle:is,yaz:yz,eslestir:uniq(es)}}},
  {ad:'Çıkarma',k:/çıkar|eksilt|fark/,
   uret(d,n){const m=SINIR[d];const is=[],yz=[],es=[];for(let i=0;i<n;i++){const a=2+rnd(m-1),b=1+rnd(a-1),c=a-b,[e]=NES[rnd(6)];
@@ -266,7 +267,7 @@ function sablonBul(konu){KA_SON=konu;const k=tr(konu);let en=null,ep=0;
  for(const s of SABLON){const m=k.match(s.k);let p=m?m[0].length:0;if(p&&(s.ad==='Toplama'||s.ad==='Çıkarma')&&!/problem/.test(k))p+=10;if(p>ep){ep=p;en=s}}
  const E=window.KA_KONULAR;if(E)for(const t of E.liste){const p=E.puan(t,konu);if(p>ep){ep=p;en=t}}
  return en}
-function sablonKagit(s,d,n,turler,konu){const lim=parseInt((String(konu).match(/\d+/)||[])[0],10),eski=SINIR[d];if(lim>=3&&lim<=100)SINIR[d]=lim;let r;try{const adet=Math.max(3,n);r=s.uret(d,adet);r.eslestir=r.eslestir||[];r.dy=turler.includes('dy')?(s.uret(d,adet).isaretle||[]):[];for(let i=0;i<6&&r.eslestir.length&&r.eslestir.length<Math.min(6,adet);i++){const sag=new Set(r.eslestir.map(x=>x.sag)),sol=new Set(r.eslestir.map(x=>x.sol));for(const x of (s.uret(d,adet).eslestir||[]))if(!sag.has(x.sag)&&!sol.has(x.sol)){r.eslestir.push(x);sag.add(x.sag);sol.add(x.sol)}}}finally{SINIR[d]=eski}
+function sablonKagit(s,d,n,turler,konu){if(/alt ?alta|dikey/.test(tr(String(konu||'')))&&(s.ad==='Toplama'))turler=['yaz',...turler.filter(t=>t!=='yaz')];const lim=parseInt((String(konu).match(/\d+/)||[])[0],10),eski=SINIR[d];if(lim>=3&&lim<=100)SINIR[d]=lim;let r;try{const adet=Math.max(3,n);r=s.uret(d,adet);r.eslestir=r.eslestir||[];r.dy=turler.includes('dy')?(s.uret(d,adet).isaretle||[]):[];for(let i=0;i<6&&r.eslestir.length&&r.eslestir.length<Math.min(6,adet);i++){const sag=new Set(r.eslestir.map(x=>x.sag)),sol=new Set(r.eslestir.map(x=>x.sol));for(const x of (s.uret(d,adet).eslestir||[]))if(!sag.has(x.sag)&&!sol.has(x.sol)){r.eslestir.push(x);sag.add(x.sag);sol.add(x.sol)}}}finally{SINIR[d]=eski}
  const b=[];const Y={isaretle:'Doğru olanı yuvarlak içine al.',eslestir:'Eşleştir.',yaz:'Boşlukları doldur.',dy:DYY};
  if(r.okuma)b.push({tur:'okuma',yonerge:'Metni oku. Soruları cevapla.',metin:r.okuma.metin,sorular:r.okuma.sorular});
  for(const t of turler){if(t==='okuma')continue;if(t==='dy'){const gor=new Set((turler.includes('isaretle')?r.isaretle||[]:[]).map(x=>x.soru));const ad=r.dy.filter(x=>x.secenekler&&x.secenekler.length>1);const q=[...ad.filter(x=>!gor.has(x.soru)),...ad.filter(x=>gor.has(x.soru))].slice(0,Math.max(3,n));if(q.length){const o=rnd(2);b.push({tur:'dy',yonerge:DYY,sorular:q.map((x,i)=>dyYap(x,(i+o)%2===0))})}continue}if(r.okuma&&t==='yaz')continue;if(t==='eslestir'){if(r.eslestir.length>=2)b.push({tur:t,yonerge:Y[t],ciftler:r.eslestir.slice(0,Math.min(6,Math.max(3,n)))})}else if(r[t]&&r[t].length)b.push({tur:t,yonerge:Y[t],sorular:r[t]})}
@@ -300,6 +301,7 @@ const BAS={isaretle:'İşaretle',eslestir:'Eşleştir',yaz:'Yaz',okuma:'Oku ve c
 // Soru tek bir resimle başlıyorsa resmi büyük kart olarak öne al
 function basResim(t){const m=String(t).match(/^\s*(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|\p{Emoji_Modifier})*|[\u{1F1E6}-\u{1F1FF}]{2})\s+(?=\p{L})/u);return m?[m[1],String(t).slice(m[0].length)]:[null,String(t)]}
 function resimKart(e){return h('span',{class:'rk'},emResim(e))}
+function dikeyCiz([a,b,op],cvp){const A=String(a),B=String(b),C=String(op==='+'?a+b:a-b),w=Math.max(A.length,B.length,C.length),pad=x=>Array(w-x.length).fill('').concat([...x]);const sat=(cl,ilk,ds,kutu)=>h('div',{class:'dr '+cl},h('span',{class:ilk==='+'||ilk==='−'?'op':'',text:ilk}),...ds.map(x=>h('span',{class:kutu?'kt'+(cvp?' c':''):'',text:kutu?(cvp?x:''):x})));const bas=['Y','O','B'].slice(3-w);return h('div',{class:'dk','aria-label':`${a} ${op} ${b}`},sat('bas','',Array(w-bas.length).fill('').concat(bas),false),sat('',' ',pad(A),false),sat('',op==='+'?'+':'−',pad(B),false),h('div',{class:'dc'}),sat('','',cvp?pad(C):Array(w).fill(''),true))}
 function soruMetni(s){const [e,r]=basResim(s);const p=h('p',{class:'q'});r.split(/_{2,}/).forEach((x,i)=>{if(i)p.append(h('span',{class:'bos'},'\u00a0'));p.append(zengin(x,1))});return e?h('div',{class:'qr'},resimKart(e),p):p}
 const DYY='Doğruysa D, yanlışsa Y harfini yuvarlak içine al.';
 function dyYap(q,dt){const dg=q.secenekler[q.dogru],yan=q.secenekler.filter((_,i)=>i!==q.dogru),t=!yan.length||(dt==null?Math.random()<.5:dt),sc=t?dg:yan[rnd(yan.length)],so=String(q.soru);let on,son='';
@@ -379,10 +381,10 @@ function kagitCiz(k,o){
  kg.append(h('div',{class:'bant'},h('div',{class:'bl'},h('small',{text:'Öğrenme Pusulası · Çalışma kâğıdı'}),h('h1',{},k.baslik||o.konu,o.duzey?h('span',{class:'dz '+o.duzey,text:DZ[o.duzey]}):null),k.kazanim?h('p',{class:'kaz',text:'🎯 Hedef: '+k.kazanim}):null),h('div',{class:'br'},resimSec(k).map(e=>emResim(e)))));
  kg.append(h('div',{class:'kim'},h('span',{},h('b',{text:'Adım Soyadım:'})),h('span',{class:'k2'},h('b',{text:'Sınıfım:'})),h('span',{class:'k2'},h('b',{text:'Tarih:'}),' ___ / ___ / 20___')));
  k.bolumler.slice(bas,bas+SB).forEach((b,j)=>{const i=bas+j;const [rk,rt]=RENK[i%RENK.length];const bol=h('section',{class:'bol',style:`--c:${rk};--t:${rt}`},h('h2',{},h('span',{class:'no',text:i+1}),h('span',{class:'ik','aria-hidden':'true'},zengin(IKON[b.tur]||'')),(b.yonerge||BAS[b.tur])));
-  if(b.tur==='isaretle'||b.tur==='yaz'){bol.append(h('div',{class:'izgara'+(b.sorular.length<2||b.sorular.some(q=>String(q.soru).length>48)?' tek':'')}))}
+  if(b.tur==='isaretle'||b.tur==='yaz'){const dk=b.tur==='yaz'&&b.sorular.every(q=>q.dikey);bol.append(h('div',{class:'izgara'+(dk?' dikler':(b.sorular.length<2||b.sorular.some(q=>String(q.soru).length>48)?' tek':''))}))}
   const hedef=bol.querySelector('.izgara')||bol;
   if(b.tur==='isaretle')b.sorular.forEach(q=>hedef.append(h('div',{class:'sor'},soruMetni(q.soru),h('div',{class:'sec'},q.secenekler.map(s=>zSpan(s))))));
-  else if(b.tur==='yaz')b.sorular.forEach(q=>{const d=h('div',{class:'sor'},soruMetni(q.soru));if(!/_{2,}/.test(q.soru))d.append(h('div',{class:'izg'}));hedef.append(d)});
+  else if(b.tur==='yaz')b.sorular.forEach(q=>{if(q.dikey){hedef.append(h('div',{class:'sor dik'},dikeyCiz(q.dikey,false)));return}const d=h('div',{class:'sor'},soruMetni(q.soru));if(!/_{2,}/.test(q.soru))d.append(h('div',{class:'izg'}));hedef.append(d)});
   else if(b.tur==='dy')b.sorular.forEach(q=>{const [e0,on0]=basResim(q.on);const p=h('p',{class:'q'});p.append(zengin(on0,1));const bb=h('b');bb.append(zengin(q.sec,1));p.append(bb);if(q.son)p.append(zengin(q.son,1));bol.append(h('div',{class:'sor dy'},e0?h('div',{class:'qr'},resimKart(e0),p):p,h('span',{class:'dyk'},h('span',{text:'D'}),h('span',{text:'Y'}))))});
   else if(b.tur==='noktali')b.kelimeler.forEach(w=>bol.append(h('div',{class:'nyb'},noktaliSatir(w),noktaliSatir('',true))));
   else if(b.tur==='avi')bol.append(avCiz(b,false));
@@ -533,7 +535,7 @@ function kur(){
 function yazdir(mod){
  if(!son)return;const f=h('iframe',{title:'Yazdırma',style:'position:fixed;right:0;bottom:0;width:0;height:0;border:0'});document.body.append(f);
  const d=f.contentDocument;d.open();d.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+(son.baslik||'Çalışma kâğıdı').replace(/[<&]/g,'')+'</title></head><body style="margin:0"></body></html>');d.close();
- d.head.append(Object.assign(d.createElement('style'),{textContent:FONT+KCSS}));
+ d.head.append(Object.assign(d.createElement('style'),{textContent:FONT+KCSS+DKCSS}));
  mod=mod||'hepsi';const on=document.querySelector('#konu-ara .ka-onizle');[...on.querySelectorAll(':scope>.kg')].filter(p=>mod==='hepsi'||(mod==='cevap')===p.classList.contains('cvp')).forEach(p=>{const c=d.importNode(p,true);c.style.zoom='';c.style.width='';c.style.maxWidth='';d.body.append(c)});
  const bas=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};
  Promise.race([Promise.all([d.fonts?Promise.all([d.fonts.load("16px Okul"),d.fonts.load("16px Andika","abcçğış")]).then(()=>d.fonts.ready):Promise.resolve(),...[...d.images].map(im=>im.complete?0:new Promise(r=>{im.addEventListener('load',r);im.addEventListener('error',r)}))]),new Promise(r=>setTimeout(r,6000))]).then(()=>setTimeout(bas,150),()=>setTimeout(bas,150))}
