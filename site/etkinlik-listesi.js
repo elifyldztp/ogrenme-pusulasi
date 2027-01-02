@@ -86,7 +86,11 @@ window.ETKINLIKLER = {
   'tatil-ekspresi': { ad: 'Tatil Ekspresi – Karne Çantası (Yazdır, Kes, Katla)', hazirlayan: 'Elif Yıldıztepe',
     aciklama: 'Karlı dağlarda ilerleyen tren temalı karne çantası kalıbı: tek parça (57×70 cm) ya da ayrı kapaklı (57×39 cm) seçenek ve adım adım montaj rehberi.',
     eski: '',
-    pdf: [['Tek parça kalıp (57×70 cm)', 'Tatil_Ekspresi_Tek_Parca.pdf'], ['Ayrı kapaklar (57×39 cm, 2 sayfa)', 'Tatil_Ekspresi_Ayri_Kapaklar.pdf'], ['Montaj rehberi', 'Tatil_Ekspresi_Montaj.pdf']], cevrimdisi: [] }
+    pdf: [['Tek parça kalıp (57×70 cm)', 'Tatil_Ekspresi_Tek_Parca.pdf'], ['Ayrı kapaklar (57×39 cm, 2 sayfa)', 'Tatil_Ekspresi_Ayri_Kapaklar.pdf'], ['Montaj rehberi', 'Tatil_Ekspresi_Montaj.pdf']], cevrimdisi: [] },
+  'kisa-bir-ara-canta': { ad: 'Kısa Bir Ara – Karne Çantası (Lila Orman ve Pembe Ev)', hazirlayan: 'Elif Yıldıztepe',
+    aciklama: 'İki temalı karne çantası kalıbı: kardan adamlı Lila Orman ve pembe kış evli Pembe Ev. Tek parça (57×70 cm) ya da ayrı kapaklı (57×39 cm) seçenek ve montaj rehberi.',
+    eski: '',
+    pdf: [['Lila Orman – Tek parça', 'Lila_Orman_Tek_Parca.pdf'], ['Lila Orman – Ayrı kapaklar', 'Lila_Orman_Ayri_Kapaklar.pdf'], ['Pembe Ev – Tek parça', 'Pembe_Ev_Tek_Parca.pdf'], ['Pembe Ev – Ayrı kapaklar', 'Pembe_Ev_Ayri_Kapaklar.pdf'], ['Montaj rehberi', 'Kisa_Bir_Ara_Montaj.pdf']], cevrimdisi: [] }
 };
 // Sitede kalmış eski claude.ai bağlantılarını site içi adrese çevirir.
 window.etkinlikAdresi = function (u) {
