@@ -82,7 +82,11 @@ window.ETKINLIKLER = {
   'telefon-numaram': { ad: 'Telefon Numaramı Öğreniyorum – 3D Sesli Telefon', hazirlayan: 'Elif Yıldıztepe',
     aciklama: 'Kırmızı 3D telefonda çocuk kendi telefon numarasını ve yakınlarının numarasını çevirerek öğrenir: tanı, kartla çevir, hatırla (3 tur) ve 112 acil çağrı bölümleri. Numaralar yalnızca kullanılan cihazda tutulur; numara kartı yazdırılabilir.',
     eski: '',
-    pdf: [], cevrimdisi: [['Telefon Numaramı Öğreniyorum (tek dosya)', 'Telefon_Numaram.html']] }
+    pdf: [], cevrimdisi: [['Telefon Numaramı Öğreniyorum (tek dosya)', 'Telefon_Numaram.html']] },
+  'tatil-ekspresi': { ad: 'Tatil Ekspresi – Karne Çantası (Yazdır, Kes, Katla)', hazirlayan: 'Elif Yıldıztepe',
+    aciklama: 'Karlı dağlarda ilerleyen tren temalı karne çantası kalıbı: tek parça (57×70 cm) ya da ayrı kapaklı (57×39 cm) seçenek ve adım adım montaj rehberi.',
+    eski: '',
+    pdf: [['Tek parça kalıp (57×70 cm)', 'Tatil_Ekspresi_Tek_Parca.pdf'], ['Ayrı kapaklar (57×39 cm, 2 sayfa)', 'Tatil_Ekspresi_Ayri_Kapaklar.pdf'], ['Montaj rehberi', 'Tatil_Ekspresi_Montaj.pdf']], cevrimdisi: [] }
 };
 // Sitede kalmış eski claude.ai bağlantılarını site içi adrese çevirir.
 window.etkinlikAdresi = function (u) {
